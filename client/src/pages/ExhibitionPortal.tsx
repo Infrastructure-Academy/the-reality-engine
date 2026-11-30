@@ -34,6 +34,7 @@ import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
 import { PlanetOpening } from "@/components/PlanetOpening";
 import { beginHallStoryForPath } from "@/lib/hallStory";
 import { beginFireBedFromGesture } from "@/lib/firePlayback";
+import { WALK_PATH } from "@shared/hallPlan";
 
 type Sound = "idle" | "on" | "blocked" | "failed";
 
@@ -147,6 +148,10 @@ export default function ExhibitionPortal() {
   const [run, setRun] = useState(0);
 
   useEffect(() => {
+    void import("./HallWalk");
+  }, []);
+
+  useEffect(() => {
     const station = new URLSearchParams(window.location.search).get("station");
     if (!station) return;
     const turn = turnFromHall(station);
@@ -225,6 +230,19 @@ export default function ExhibitionPortal() {
               <p className="text-amber-50" style={EXHIBITION_PLATE_TYPE}>{EPISODE_ONE.line}</p>
               <p className="text-amber-100" style={EXHIBITION_PLATE_TYPE}>{EPISODE_ONE.state}</p>
             </>
+          }
+          dock={
+            <Link
+              href={WALK_PATH}
+              data-testid="portal-enter-halls"
+              onPointerDown={() => {
+                void import("./HallWalk");
+              }}
+              className="inline-flex min-h-12 w-full touch-manipulation items-center justify-center rounded-xl border border-amber-200 bg-amber-300/20 px-3 text-center text-amber-50"
+              style={EXHIBITION_PLATE_TYPE}
+            >
+              Enter the twelve halls
+            </Link>
           }
           below={
             <div className="px-3 pb-8">

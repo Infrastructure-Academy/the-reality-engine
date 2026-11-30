@@ -140,6 +140,7 @@ export function PlanetOpening({
   onReset,
   onReturn,
   lead,
+  dock,
   below,
 }: {
   reduced: boolean;
@@ -151,6 +152,8 @@ export function PlanetOpening({
   onReturn: (id: string) => void;
   /** Printed episode line, painted on the fire. */
   lead?: ReactNode;
+  /** Public way into the twelve halls. Sits under the fire, on the first screen. */
+  dock?: ReactNode;
   /** Manuscript, plate, and halls. Sits above the arrival film. */
   below?: ReactNode;
 }) {
@@ -271,6 +274,7 @@ export function PlanetOpening({
         <p className="bg-[#140c08] px-3 py-1 text-center text-amber-50" style={EXHIBITION_PLATE_TYPE}>
           Hear the fire
         </p>
+        {dock ? <div className="bg-[#140c08] px-3 pb-3">{dock}</div> : null}
       </div>
       <div ref={shaftWrapRef} className="min-w-0 px-2 pt-3">
         <div
