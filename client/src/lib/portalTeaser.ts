@@ -8,8 +8,11 @@ export const PORTAL_TEASER_ID = "portal-teaser-bed";
 export type TeaserFace = "pending" | "audible" | "blocked";
 
 let gestureAttempt: Promise<boolean> | null = null;
+/** True after a real tap has already called play(). A cold visit stays false. */
+let gestureSeen = false;
 let slot: HTMLElement | null = null;
 const faceListeners = new Set<(face: TeaserFace) => void>();
+let faceNow: TeaserFace = "pending";
 const slotListeners = new Set<(node: HTMLElement | null) => void>();
 
 function video(): HTMLVideoElement | null {
@@ -30,11 +33,13 @@ export function subscribePortalTeaserSlot(listener: (node: HTMLElement | null) =
 }
 
 function notify(face: TeaserFace): void {
+  faceNow = face;
   faceListeners.forEach((listener) => listener(face));
 }
 
 export function subscribePortalTeaserFace(listener: (face: TeaserFace) => void): () => void {
   faceListeners.add(listener);
+  listener(faceNow);
   return () => faceListeners.delete(listener);
 }
 
@@ -49,6 +54,7 @@ function audible(node: HTMLVideoElement): boolean {
  */
 export function beginPortalTeaserFromGesture(): Promise<boolean> {
   const node = video();
+  gestureSeen = true;
   if (!node) return Promise.resolve(false);
   declareStoryPlayback();
   if (audible(node)) return Promise.resolve(true);
@@ -69,7 +75,13 @@ export function beginPortalTeaserFromGesture(): Promise<boolean> {
   return done;
 }
 
-/** Arrival. Reuses the gesture play() when one is already in flight. */
+/**
+ * Arrival. Reuses the gesture play() when one is already in flight.
+ * A later effect must not call play() again on a cold visit: that would pull
+ * the whole teaser before the tap and stall the first screen.
+ * Returns true when nothing more should call play(). Returns false when a
+ * door tap already tried audible play and the muted fallback is still owed.
+ */
 export function claimPortalArrival(): Promise<boolean> {
   const node = video();
   if (!node) return Promise.resolve(false);
@@ -78,10 +90,12 @@ export function claimPortalArrival(): Promise<boolean> {
     return Promise.resolve(true);
   }
   if (gestureAttempt) return gestureAttempt;
-  return beginPortalTeaserFromGesture();
+  if (gestureSeen) return Promise.resolve(false);
+  notify("blocked");
+  return Promise.resolve(true);
 }
 
-/** Cold visit only. The picture may move while the one tap is still owed. */
+/** Muted fallback after a tap whose audible play() was blocked. */
 export function keepPictureMoving(): void {
   const node = video();
   if (!node || audible(node)) return;
@@ -95,6 +109,7 @@ export function keepPictureMoving(): void {
 export function pausePortalTeaser(): void {
   video()?.pause();
   gestureAttempt = null;
+  gestureSeen = false;
 }
 
 export function portalTeaserSrc(): string {

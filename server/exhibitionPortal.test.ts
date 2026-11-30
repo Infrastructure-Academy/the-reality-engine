@@ -34,6 +34,7 @@ import {
   v6HeldClips,
 } from "../shared/exhibitionPortal";
 import { EARLIER_CUTS, LA_MENARA_BYTES, LA_MENARA_PUBLIC_SRC, LA_MENARA_SHA256, LA_MENARA_SRC, LA_MENARA_TITLE, laMenaraPageHref } from "../shared/laMenara";
+import { absoluteDocumentHref, manuscriptFileHref, manuscriptOpeningDocument } from "../shared/manuscriptOpen";
 
 const source = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const sha256 = (path: string) => createHash("sha256").update(readFileSync(new URL(`../${path}`, import.meta.url))).digest("hex");
@@ -237,6 +238,8 @@ describe("exhibition portal first cut", () => {
     expect(bed).toContain("loop = true");
     expect(bed).toContain("playsInline = true");
     expect(host).toContain("src={TEASER_SRC}");
+    expect(host).toContain('preload="none"');
+    expect(host).not.toContain('preload="auto"');
     expect(host).toContain("playsInline");
     expect(host).toContain("portal-entrance-teaser");
     expect(host).toContain("pointerdown");
@@ -245,6 +248,21 @@ describe("exhibition portal first cut", () => {
     expect(host).not.toContain("13_close");
     expect(bed).toContain("A later effect must not call play() again");
     expect(bed).toContain("if (gestureAttempt && !node.muted) return gestureAttempt");
+    const claim = bed.slice(bed.indexOf("export function claimPortalArrival"), bed.indexOf("export function keepPictureMoving"));
+    expect(claim).not.toContain("beginPortalTeaserFromGesture");
+    expect(claim).toContain('notify("blocked")');
+    expect(manuscriptFileHref(LA_MENARA_PUBLIC_SRC)).toBe(true);
+    expect(manuscriptFileHref(`${LA_MENARA_PUBLIC_SRC}#page=5`)).toBe(true);
+    expect(manuscriptFileHref("https://infrastructure-academy.com/pages/la-menara.html")).toBe(false);
+    const openingPage = manuscriptOpeningDocument(`${LA_MENARA_PUBLIC_SRC}#page=5`, LA_MENARA_TITLE);
+    expect(openingPage).toContain("Opening the manuscript");
+    expect(openingPage).toContain("Page 5");
+    expect(openingPage).toContain(LA_MENARA_TITLE);
+    expect(openingPage).toContain(`${LA_MENARA_PUBLIC_SRC}#page=5`);
+    expect(absoluteDocumentHref(LA_MENARA_SRC, "https://app.infrastructure-academy.com")).toBe(
+      `https://app.infrastructure-academy.com${LA_MENARA_SRC}`,
+    );
+    expect(page).toContain("manuscriptOpeningDocument");
     expect(bed).toContain('path === "/portal"');
     expect(isPortalDoorHref("/portal")).toBe(true);
     expect(isPortalDoorHref("/portal/")).toBe(true);

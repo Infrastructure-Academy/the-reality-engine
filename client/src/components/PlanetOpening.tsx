@@ -5,7 +5,7 @@ import { FirePit } from "@/components/FirePit";
 import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
 import { beginHallStoryForPath } from "@/lib/hallStory";
 import { beginFireBedFromGesture } from "@/lib/firePlayback";
-import { beginPortalTeaserFromGesture, pausePortalTeaser, setPortalTeaserSlot, subscribePortalTeaserFace, type TeaserFace } from "@/lib/portalTeaser";
+import { beginPortalTeaserFromGesture, keepPictureMoving, pausePortalTeaser, setPortalTeaserSlot, subscribePortalTeaserFace, type TeaserFace } from "@/lib/portalTeaser";
 
 /**
  * Episode 1 opening. The teaser plays the whole exhibition as you arrive:
@@ -123,7 +123,7 @@ function HallSlot({
       ref={(node) => {
         shaftRefs.current[index] = node;
       }}
-      className="w-[4.6rem] shrink-0 touch-pan-x"
+      className="w-[calc((100cqw-3rem)/4)] shrink-0 touch-pan-x"
       style={{ height }}
     >
       <HallMark hall={hall} onReturn={onReturn} />
@@ -140,6 +140,7 @@ export function PlanetOpening({
   onReset,
   onReturn,
   lead,
+  state,
   dock,
   below,
 }: {
@@ -150,11 +151,13 @@ export function PlanetOpening({
   onRisen: (count: number) => void;
   onReset: () => void;
   onReturn: (id: string) => void;
-  /** Printed episode line, painted on the fire. */
+  /** Episode title and line. Sits on the fire, in normal flow. */
   lead?: ReactNode;
-  /** Public way into the twelve halls. Sits under the fire, on the first screen. */
+  /** Episode state, on the same row as Hear the fire. */
+  state?: ReactNode;
+  /** Public way into the twelve halls. Leads to the walk. */
   dock?: ReactNode;
-  /** Manuscript, plate, and halls. Sits above the arrival film. */
+  /** Manuscript. Sits under the halls, above the arrival film. */
   below?: ReactNode;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -166,6 +169,25 @@ export function PlanetOpening({
   const [arrived, setArrived] = useState(reduced);
   const [face, setFace] = useState<TeaserFace>("pending");
   const [silenced, setSilenced] = useState(false);
+  const [moreHalls, setMoreHalls] = useState(true);
+
+  function hearTeaser() {
+    void beginPortalTeaserFromGesture().then((ok) => {
+      if (!ok) keepPictureMoving();
+    });
+  }
+
+  function syncHallPeek() {
+    const row = shaftWrapRef.current?.querySelector("[data-testid='portal-hall-row']");
+    if (!(row instanceof HTMLElement)) return;
+    setMoreHalls(row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+  }
+
+  function revealLaterHalls() {
+    const row = shaftWrapRef.current?.querySelector("[data-testid='portal-hall-row']");
+    if (!(row instanceof HTMLElement)) return;
+    row.scrollBy({ left: Math.max(72, row.clientWidth * 0.72), behavior: "smooth" });
+  }
 
   useLayoutEffect(() => {
     setPortalTeaserSlot(slotRef.current);
@@ -258,6 +280,7 @@ export function PlanetOpening({
     <div ref={rootRef} data-testid="portal-planet-sequence" data-beat={beat} data-settled={arrived ? "true" : "false"}>
       <div
         data-testid="portal-fire"
+        className="relative"
         onPointerDown={() => {
           pausePortalTeaser();
           const attempt = beginFireBedFromGesture();
@@ -265,37 +288,18 @@ export function PlanetOpening({
           void attempt.ambience.catch(() => undefined);
         }}
       >
-        <div className="relative">
-          <FirePit caption="" frameClassName="block h-[200px] w-full bg-[#140c08]" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#050912] via-[#050912]/80 to-transparent px-3 pb-8 pt-2">
-            {lead}
-          </div>
-        </div>
-        <p className="bg-[#140c08] px-3 py-1 text-center text-amber-50" style={EXHIBITION_PLATE_TYPE}>
-          Hear the fire
-        </p>
-        {dock ? <div className="bg-[#140c08] px-3 pb-3">{dock}</div> : null}
-      </div>
-      <div ref={shaftWrapRef} className="min-w-0 px-2 pt-3">
-        <div
-          data-testid="portal-hall-row"
-          className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain pb-1"
-        >
-          <div className="flex w-max items-end gap-1 pe-2">
-            {halls.map((hall, index) => (
-              <HallSlot
-                key={hall.id}
-                hall={hall}
-                index={index}
-                height={76}
-                shaftRefs={shaftRefs}
-                onReturn={onReturn}
-              />
-            ))}
+        <FirePit caption="" frameClassName="pointer-events-none absolute inset-0 block h-full w-full bg-[#140c08]" />
+        <div className="relative z-10 bg-gradient-to-b from-[#050912]/88 via-[#050912]/55 to-[#140c08]/35 px-0 pb-1 pt-1">
+          {lead}
+          <div className="flex items-center justify-between gap-3" data-testid="portal-fire-caption">
+            <div className="min-w-0">{state}</div>
+            <p className="shrink-0 text-right text-amber-50" style={EXHIBITION_PLATE_TYPE}>
+              Hear the fire
+            </p>
           </div>
         </div>
       </div>
-      <div className="flex justify-center py-3">
+      <div ref={shaftWrapRef} className="flex min-w-0 items-stretch gap-1 px-1 pt-1">
         <button
           ref={zeroRef}
           type="button"
@@ -303,11 +307,44 @@ export function PlanetOpening({
           data-face="quiet"
           onClick={onReset}
           aria-label="0. The planet. Planetary Engine. Boundary-condition reset to explore."
-          className="flex min-h-16 min-w-16 touch-manipulation flex-col items-center justify-center rounded-full border border-amber-100/50 bg-[#07111c] px-4 font-heading text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          className="flex h-[3.75rem] w-[4.6rem] shrink-0 touch-manipulation flex-col items-center justify-center rounded-full border border-amber-100/50 bg-[#07111c] px-1 font-heading text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
         >
-          <span className="text-2xl leading-none">0</span>
-          <span className="mt-0.5 text-[10px] tracking-wide">Planetary Engine</span>
+          <span className="text-xl leading-none">0</span>
+          <span className="mt-0.5 text-center text-[10px] leading-tight">Planetary Engine</span>
         </button>
+        <div className="relative min-w-0 flex-1" style={{ containerType: "inline-size" }}>
+          <div
+            data-testid="portal-hall-row"
+            aria-label="Halls. Scroll sideways for later halls. The last card is the epilogue, not a thirteenth hall."
+            onScroll={syncHallPeek}
+            className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain pb-1"
+          >
+            <div className="flex w-max items-end gap-1 pe-10">
+              {halls.map((hall, index) => (
+                <HallSlot
+                  key={hall.id}
+                  hall={hall}
+                  index={index}
+                  height={60}
+                  shaftRefs={shaftRefs}
+                  onReturn={onReturn}
+                />
+              ))}
+            </div>
+          </div>
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#050912] via-[#050912]/85 to-transparent" />
+          {moreHalls ? (
+            <button
+              type="button"
+              data-testid="portal-hall-more"
+              aria-label="Later halls"
+              onClick={revealLaterHalls}
+              className="absolute right-0 top-1/2 z-10 flex h-11 w-8 -translate-y-1/2 touch-manipulation items-center justify-center text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+            >
+              <span aria-hidden className="text-2xl leading-none">›</span>
+            </button>
+          ) : null}
+        </div>
       </div>
       {below}
       <div className="overflow-hidden rounded-2xl border border-amber-200/35 bg-[#070b16]">
@@ -327,7 +364,7 @@ export function PlanetOpening({
                   if (!(node instanceof HTMLVideoElement)) return;
                   if (node.muted || node.paused) {
                     setSilenced(false);
-                    void beginPortalTeaserFromGesture();
+                    hearTeaser();
                     return;
                   }
                   node.muted = true;
@@ -344,10 +381,10 @@ export function PlanetOpening({
             <button
               type="button"
               onPointerDown={() => {
-                void beginPortalTeaserFromGesture();
+                hearTeaser();
               }}
               onClick={() => {
-                void beginPortalTeaserFromGesture();
+                hearTeaser();
               }}
               className="absolute inset-x-3 top-3 min-h-12 touch-manipulation rounded-xl border border-amber-200/50 bg-[#070b16]/80 px-3 font-heading text-sm text-amber-50"
             >
@@ -359,6 +396,7 @@ export function PlanetOpening({
       <p data-testid="portal-beat" className="mt-2 text-center text-sm leading-snug text-amber-50">
         {BEAT_LINE[beat]}
       </p>
+      {dock ? <div className="px-1 pt-3">{dock}</div> : null}
     </div>
   );
 }
