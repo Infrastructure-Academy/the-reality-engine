@@ -307,7 +307,7 @@ export function PlanetOpening({
           data-face="quiet"
           onClick={onReset}
           aria-label="0. The planet. Planetary Engine. Boundary-condition reset to explore."
-          className="flex h-12 w-[4.6rem] shrink-0 touch-manipulation flex-col items-center justify-center rounded-full border border-amber-100/50 bg-[#07111c] px-1 font-heading text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          className="flex h-10 w-[4.6rem] shrink-0 touch-manipulation flex-col items-center justify-center rounded-full border border-amber-100/50 bg-[#07111c] px-1 font-heading text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
         >
           <span className="text-lg leading-none">0</span>
           <span className="mt-0.5 text-center text-[10px] leading-none">Planetary Engine</span>
@@ -326,7 +326,7 @@ export function PlanetOpening({
                     key={hall.id}
                     hall={hall}
                     index={index}
-                    height={48}
+                    height={40}
                     shaftRefs={shaftRefs}
                     onReturn={onReturn}
                   />
@@ -348,6 +348,19 @@ export function PlanetOpening({
         </div>
       </div>
       {below}
+      {face === "blocked" ? (
+        <button
+          type="button"
+          data-testid="portal-hear-teaser"
+          onPointerDown={() => {
+            hearTeaser();
+          }}
+          className="block w-full touch-manipulation px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          style={EXHIBITION_OPENING_TYPE}
+        >
+          Tap to hear the film
+        </button>
+      ) : null}
       <div className="overflow-hidden rounded-2xl border border-amber-200/35 bg-[#070b16]">
         <div className="relative">
           <div ref={slotRef} data-testid="portal-teaser-slot" />
@@ -378,20 +391,6 @@ export function PlanetOpening({
               </button>
             ) : null}
           </div>
-          {face === "blocked" ? (
-            <button
-              type="button"
-              onPointerDown={() => {
-                hearTeaser();
-              }}
-              onClick={() => {
-                hearTeaser();
-              }}
-              className="absolute inset-x-3 top-3 min-h-12 touch-manipulation rounded-xl border border-amber-200/50 bg-[#070b16]/80 px-3 font-heading text-sm text-amber-50"
-            >
-              Tap to hear the film
-            </button>
-          ) : null}
         </div>
       </div>
       <p data-testid="portal-beat" className="mt-2 text-center text-sm leading-snug text-amber-50">

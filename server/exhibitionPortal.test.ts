@@ -247,7 +247,7 @@ describe("exhibition portal first cut", () => {
     expect(host).toContain("if (cancel || ok) return");
     expect(host).not.toContain("13_close");
     expect(bed).toContain("A later effect must not call play() again");
-    expect(bed).toContain("if (gestureAttempt && !node.muted) return gestureAttempt");
+    expect(bed).toContain("if (gestureAttempt) return gestureAttempt");
     const claim = bed.slice(bed.indexOf("export function claimPortalArrival"), bed.indexOf("export function keepPictureMoving"));
     expect(claim).not.toContain("beginPortalTeaserFromGesture");
     expect(claim).toContain('notify("blocked")');

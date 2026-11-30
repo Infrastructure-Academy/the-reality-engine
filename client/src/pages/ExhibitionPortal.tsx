@@ -263,7 +263,7 @@ export default function ExhibitionPortal() {
             </Link>
           }
           below={
-            <div className="px-0 pb-1 pt-0">
+            <div className="px-0 pt-0">
               <section aria-label={LA_MENARA_TITLE} data-testid="portal-manuscript">
                 <DocumentLink href={LA_MENARA_PUBLIC_SRC} testId="portal-manuscript-file">
                   {LA_MENARA_TITLE}

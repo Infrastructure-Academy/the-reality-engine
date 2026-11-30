@@ -10,6 +10,8 @@ export type TeaserFace = "pending" | "audible" | "blocked";
 let gestureAttempt: Promise<boolean> | null = null;
 /** True after a real tap has already called play(). A cold visit stays false. */
 let gestureSeen = false;
+/** Ignores the click that follows the pointerdown of the same tap. */
+let tapLock = 0;
 let slot: HTMLElement | null = null;
 const faceListeners = new Set<(face: TeaserFace) => void>();
 let faceNow: TeaserFace = "pending";
@@ -58,19 +60,45 @@ export function beginPortalTeaserFromGesture(): Promise<boolean> {
   if (!node) return Promise.resolve(false);
   declareStoryPlayback();
   if (audible(node)) return Promise.resolve(true);
-  if (gestureAttempt && !node.muted) return gestureAttempt;
-  node.muted = false;
+  // A second event from the same tap must not start another play().
+  // That second call was unmuting again and aborting the fallback.
+  if (gestureAttempt) return gestureAttempt;
+  if (Date.now() - tapLock < 800) return Promise.resolve(false);
+  tapLock = Date.now();
   node.loop = true;
   node.playsInline = true;
+  node.setAttribute("playsinline", "");
+  node.setAttribute("webkit-playsinline", "");
   if (node.ended) node.currentTime = 0;
-  const pending = node.play();
-  const done = (pending ?? Promise.resolve())
+  if (node.networkState === HTMLMediaElement.NETWORK_EMPTY) node.load();
+
+  const start = (muted: boolean) => {
+    node.muted = muted;
+    const pending = node.play();
+    return pending ?? Promise.resolve();
+  };
+
+  const done = start(false)
     .then(() => audible(node))
-    .catch(() => false);
+    .catch(() => false)
+    .then((sound) => {
+      if (sound) {
+        notify("audible");
+        return true;
+      }
+      return start(true)
+        .then(() => {
+          notify(audible(node) ? "audible" : "blocked");
+          return audible(node);
+        })
+        .catch(() => {
+          notify("blocked");
+          return false;
+        });
+    });
   gestureAttempt = done;
-  void done.then((ok) => {
+  void done.finally(() => {
     if (gestureAttempt === done) gestureAttempt = null;
-    notify(ok ? "audible" : "blocked");
   });
   return done;
 }
