@@ -239,7 +239,8 @@ export type V6ClipPlace =
   | { kind: "portal-floor" }
   | { kind: "explore"; hall: "fire" | "tree" }
   | { kind: "halls"; hallIds: readonly string[] }
-  | { kind: "film" };
+  | { kind: "film" }
+  | { kind: "held" };
 
 export type V6Clip = {
   id: string;
@@ -296,7 +297,7 @@ export const V6_CLIPS: readonly V6Clip[] = [
     bytes: 24448696,
     label: "Stone and wheel (provisional)",
     note: "Pyramid and millstone. The plaque is held as written.",
-    place: { kind: "halls", hallIds: ["horse"] },
+    place: { kind: "held" },
   },
   {
     id: "05_forge",
@@ -305,7 +306,7 @@ export const V6_CLIPS: readonly V6Clip[] = [
     bytes: 15359978,
     label: "Forge (provisional)",
     note: "Furnace, anvil, and molten metal. The plaque is held as written.",
-    place: { kind: "halls", hallIds: ["ships"] },
+    place: { kind: "held" },
   },
   {
     id: "06_road",
@@ -323,7 +324,7 @@ export const V6_CLIPS: readonly V6Clip[] = [
     bytes: 26999450,
     label: "RELAY 7: GUNPOWDER - 1605",
     note: "The film plaque, as written.",
-    place: { kind: "halls", hallIds: ["loom"] },
+    place: { kind: "held" },
   },
   {
     id: "08_rail_steam",
@@ -341,7 +342,7 @@ export const V6_CLIPS: readonly V6Clip[] = [
     bytes: 12702351,
     label: "RELAY 9: 9: STEEL \u2013 1869",
     note: "Pedestal lettering, as shown. Steel is the plaque. It is not recut.",
-    place: { kind: "halls", hallIds: ["engine"] },
+    place: { kind: "held" },
   },
   {
     id: "10_11_modern_orbit",
@@ -385,6 +386,11 @@ export function v6HallClip(hallId: string): V6Clip | null {
     if (clip.place.kind === "halls" && clip.place.hallIds.includes(hallId)) return clip;
   }
   return null;
+}
+
+/** Provisional plaques. Held as written. Not recut onto an official hall. */
+export function v6HeldClips(): readonly V6Clip[] {
+  return V6_CLIPS.filter((clip) => clip.place.kind === "held");
 }
 
 function requiredClip(id: string): V6Clip {

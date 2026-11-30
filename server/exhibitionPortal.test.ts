@@ -31,7 +31,9 @@ import {
   turnFromHall,
   v6ClipSrc,
   v6HallClip,
+  v6HeldClips,
 } from "../shared/exhibitionPortal";
+import { EARLIER_CUTS, LA_MENARA_BYTES, LA_MENARA_PUBLIC_SRC, LA_MENARA_SHA256, LA_MENARA_SRC, LA_MENARA_TITLE, laMenaraPageHref } from "../shared/laMenara";
 
 const source = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const sha256 = (path: string) => createHash("sha256").update(readFileSync(new URL(`../${path}`, import.meta.url))).digest("hex");
@@ -307,12 +309,18 @@ describe("exhibition portal first cut", () => {
     expect(V6_FIRE).toMatchObject({ file: "01_fire.mp4", label: "Fire", place: { kind: "explore", hall: "fire" } });
     expect(V6_TREE).toMatchObject({ file: "02_tree.mp4", label: "Tree", place: { kind: "explore", hall: "tree" } });
     expect(v6HallClip("river")?.file).toBe("03_river.mp4");
-    expect(v6HallClip("horse")).toMatchObject({ file: "04_stone_wheel.mp4", label: "Stone and wheel (provisional)" });
-    expect(v6HallClip("ships")).toMatchObject({ file: "05_forge.mp4", label: "Forge (provisional)" });
+    expect(v6HallClip("horse")).toBeNull();
+    expect(v6HallClip("ships")).toBeNull();
+    expect(v6HallClip("loom")).toBeNull();
+    expect(v6HallClip("engine")).toBeNull();
+    expect(v6HeldClips().map((clip) => `${clip.file}|${clip.label}`)).toEqual([
+      "04_stone_wheel.mp4|Stone and wheel (provisional)",
+      "05_forge.mp4|Forge (provisional)",
+      "07_gunpowder.mp4|RELAY 7: GUNPOWDER - 1605",
+      "09_steel.mp4|RELAY 9: 9: STEEL \u2013 1869",
+    ]);
     expect(v6HallClip("roads")).toMatchObject({ file: "06_road.mp4", label: "RELAY 6: ROAD - 2000 BC" });
-    expect(v6HallClip("loom")).toMatchObject({ file: "07_gunpowder.mp4", label: "RELAY 7: GUNPOWDER - 1605" });
     expect(v6HallClip("rail")?.file).toBe("08_rail_steam.mp4");
-    expect(v6HallClip("engine")).toMatchObject({ file: "09_steel.mp4", label: "RELAY 9: 9: STEEL \u2013 1869" });
     expect(v6HallClip("human-nodes")).toMatchObject({ label: "RELAY 12 PROGRAMMABLE HUMANS - NOW" });
     expect(v6HallClip("aaa-triad")).toBe(v6HallClip("orbit"));
     expect(v6HallClip("aaa-triad")?.file).toBe("10_11_modern_orbit.mp4");
@@ -332,7 +340,8 @@ describe("exhibition portal first cut", () => {
     const app = source("client/src/App.tsx");
     expect(page).toContain("portal-v6-intro");
     expect(page).toContain("portal-v6-floor");
-    expect(page).toContain("<ExhibitionWalk");
+    expect(page).not.toContain("ExhibitionWalk");
+    expect(page).not.toContain("exhibition-walk");
     expect(source("client/src/components/ExhibitionWalk.tsx")).toContain('data-testid="exhibition-walk"');
     expect(page).not.toContain("v6HallClip(hall.id)");
     expect(relay).toContain("IssuedHallPlate");
@@ -349,6 +358,30 @@ describe("exhibition portal first cut", () => {
     expect(player).toContain("v6ClipSrc(clip.file)");
     expect(player).not.toContain("http");
     expect(video).toContain('fontSize: "20pt"');
+    expect(page).toContain("portal-manuscript-file");
+    expect(page).toContain("LA_MENARA_PUBLIC_SRC");
+    expect(page).toContain("LA_MENARA_SRC");
+    expect(page).toContain("LA_MENARA_TITLE");
+    expect(page).toContain("LA_MENARA_SAME_ORIGIN_NOTE");
+    expect(page).toContain("Earlier cuts");
+    expect(page).toContain("{cut.note}");
+    expect(EARLIER_CUTS.every((cut) => cut.note === "Earlier cut. Not this manuscript.")).toBe(true);
+    expect(LA_MENARA_PUBLIC_SRC).toBe(
+      "https://infrastructure-academy.com/site-media/assets/La_Menara_The_Remarkable_Relays_Complete_Compendium_28_March_2026.pdf",
+    );
+    expect(laMenaraPageHref(10)).toBe(`${LA_MENARA_PUBLIC_SRC}#page=10`);
+    expect(laMenaraPageHref(5)).toBe(`${LA_MENARA_PUBLIC_SRC}#page=5`);
+    expect(laMenaraPageHref(240)).toBe(`${LA_MENARA_PUBLIC_SRC}#page=240`);
+    expect(LA_MENARA_SRC).toBe("/portal/la-menara-28-march-2026.pdf");
+    expect(LA_MENARA_TITLE).toContain("La Menara — The Remarkable Relays");
+    expect(EARLIER_CUTS.map((cut) => cut.href)).not.toContain(LA_MENARA_SRC);
+    expect(EARLIER_CUTS.map((cut) => cut.href)).not.toContain(LA_MENARA_PUBLIC_SRC);
+    for (const root of ["client/public", "docs"]) {
+      const path = `${root}${LA_MENARA_SRC}`;
+      expect(sha256(path)).toBe(LA_MENARA_SHA256);
+      expect(statSync(new URL(`../${path}`, import.meta.url)).size).toBe(LA_MENARA_BYTES);
+    }
+    expect(LA_MENARA_SHA256).toBe("efcd63a46cb0bffa5eafe669d6a2e2f3fa5f868878b3b05baae1e31003f39d6a");
     expect(video).toContain("playsInline");
     expect(video).toContain("Watch Intro");
     const fireStage = relay.slice(relay.indexOf('data-testid="fire-stage"'), relay.indexOf('data-testid="tree-stage"'));

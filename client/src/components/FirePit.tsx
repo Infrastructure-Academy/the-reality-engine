@@ -114,7 +114,7 @@ function paintChamber(
   context.restore();
 }
 
-export function FirePit({ caption }: { caption: string }) {
+export function FirePit({ caption, frameClassName }: { caption: string; frameClassName?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -176,14 +176,16 @@ export function FirePit({ caption }: { caption: string }) {
         ref={canvasRef}
         data-testid="fire-flames"
         aria-label="Fire hall. Cave walls, a stone fire pit with flickering flames, and cave paintings of bison and handprints."
-        className="block h-[68svh] min-h-[420px] w-full bg-[#140c08]"
+        className={frameClassName ?? "block h-[68svh] min-h-[420px] w-full bg-[#140c08]"}
       />
+      {caption ? (
       <figcaption
         data-testid="fire-caption"
         className="bg-[#140c08] px-4 py-3 text-center font-sans text-base not-italic leading-relaxed tracking-normal text-amber-50"
       >
         {caption}
       </figcaption>
+      ) : null}
     </figure>
   );
 }

@@ -43,8 +43,8 @@ function openHall(href: string | null) {
 }
 
 /**
- * A walk through the thirteen halls, Fire first.
- * The issued plate stays beside this. The walk is the room, not the plate.
+ * A CSS perspective card walk. It is not the exhibition twin.
+ * The twin is the unamended floor plan. This component is not the portal door.
  */
 export function ExhibitionWalk() {
   const [index, setIndex] = useState(0);
