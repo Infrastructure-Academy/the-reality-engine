@@ -5,7 +5,13 @@
  * Shorter Academy files already live elsewhere. They are earlier cuts.
  */
 
+/** Public Academy file. The exhibit calls on this URL. */
+export const LA_MENARA_PUBLIC_SRC =
+  "https://infrastructure-academy.com/site-media/assets/La_Menara_The_Remarkable_Relays_Complete_Compendium_28_March_2026.pdf";
+
+/** Same-origin copy of that exact file. Not a different cut. */
 export const LA_MENARA_SRC = "/portal/la-menara-28-march-2026.pdf";
+export const LA_MENARA_SAME_ORIGIN_NOTE = "Same-origin copy of this manuscript.";
 export const LA_MENARA_SHA256 = "efcd63a46cb0bffa5eafe669d6a2e2f3fa5f868878b3b05baae1e31003f39d6a";
 export const LA_MENARA_BYTES = 18337766;
 export const LA_MENARA_PAGES = 254;
@@ -52,7 +58,7 @@ export const LA_MENARA_TORUS = {
 } as const;
 
 export function laMenaraPageHref(page: number): string {
-  return `${LA_MENARA_SRC}#page=${page}`;
+  return `${LA_MENARA_PUBLIC_SRC}#page=${page}`;
 }
 
 /**

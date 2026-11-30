@@ -21,7 +21,9 @@ import {
   EARLIER_CUTS,
   LA_MENARA_PAGES,
   LA_MENARA_PROLOGUE,
+  LA_MENARA_PUBLIC_SRC,
   LA_MENARA_RELAYS,
+  LA_MENARA_SAME_ORIGIN_NOTE,
   LA_MENARA_SRC,
   LA_MENARA_TITLE,
   LA_MENARA_TORUS,
@@ -230,12 +232,15 @@ export default function ExhibitionPortal() {
                 The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.
               </p>
               <section className="mt-4" aria-label={LA_MENARA_TITLE} data-testid="portal-manuscript">
-                <DocumentLink href={LA_MENARA_SRC} testId="portal-manuscript-file">
+                <DocumentLink href={LA_MENARA_PUBLIC_SRC} testId="portal-manuscript-file">
                   {LA_MENARA_TITLE}
                 </DocumentLink>
                 <p className="mt-1 text-amber-100" style={EXHIBITION_PLATE_TYPE}>
                   {`${LA_MENARA_PAGES} pages. 28 March 2026.`}
                 </p>
+                <DocumentLink href={LA_MENARA_SRC} testId="portal-manuscript-same-origin">
+                  {LA_MENARA_SAME_ORIGIN_NOTE}
+                </DocumentLink>
                 <DocumentLink href={laMenaraPageHref(LA_MENARA_PROLOGUE.page)} testId="portal-manuscript-prologue">
                   {LA_MENARA_PROLOGUE.title}
                 </DocumentLink>

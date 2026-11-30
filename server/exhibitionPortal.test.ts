@@ -33,7 +33,7 @@ import {
   v6HallClip,
   v6HeldClips,
 } from "../shared/exhibitionPortal";
-import { EARLIER_CUTS, LA_MENARA_BYTES, LA_MENARA_SHA256, LA_MENARA_SRC, LA_MENARA_TITLE } from "../shared/laMenara";
+import { EARLIER_CUTS, LA_MENARA_BYTES, LA_MENARA_PUBLIC_SRC, LA_MENARA_SHA256, LA_MENARA_SRC, LA_MENARA_TITLE, laMenaraPageHref } from "../shared/laMenara";
 
 const source = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const sha256 = (path: string) => createHash("sha256").update(readFileSync(new URL(`../${path}`, import.meta.url))).digest("hex");
@@ -359,14 +359,23 @@ describe("exhibition portal first cut", () => {
     expect(player).not.toContain("http");
     expect(video).toContain('fontSize: "20pt"');
     expect(page).toContain("portal-manuscript-file");
+    expect(page).toContain("LA_MENARA_PUBLIC_SRC");
     expect(page).toContain("LA_MENARA_SRC");
     expect(page).toContain("LA_MENARA_TITLE");
+    expect(page).toContain("LA_MENARA_SAME_ORIGIN_NOTE");
     expect(page).toContain("Earlier cuts");
     expect(page).toContain("{cut.note}");
     expect(EARLIER_CUTS.every((cut) => cut.note === "Earlier cut. Not this manuscript.")).toBe(true);
+    expect(LA_MENARA_PUBLIC_SRC).toBe(
+      "https://infrastructure-academy.com/site-media/assets/La_Menara_The_Remarkable_Relays_Complete_Compendium_28_March_2026.pdf",
+    );
+    expect(laMenaraPageHref(10)).toBe(`${LA_MENARA_PUBLIC_SRC}#page=10`);
+    expect(laMenaraPageHref(5)).toBe(`${LA_MENARA_PUBLIC_SRC}#page=5`);
+    expect(laMenaraPageHref(240)).toBe(`${LA_MENARA_PUBLIC_SRC}#page=240`);
     expect(LA_MENARA_SRC).toBe("/portal/la-menara-28-march-2026.pdf");
     expect(LA_MENARA_TITLE).toContain("La Menara — The Remarkable Relays");
     expect(EARLIER_CUTS.map((cut) => cut.href)).not.toContain(LA_MENARA_SRC);
+    expect(EARLIER_CUTS.map((cut) => cut.href)).not.toContain(LA_MENARA_PUBLIC_SRC);
     for (const root of ["client/public", "docs"]) {
       const path = `${root}${LA_MENARA_SRC}`;
       expect(sha256(path)).toBe(LA_MENARA_SHA256);
