@@ -103,7 +103,7 @@ export default function HallWalk() {
       className="fixed inset-0 z-[80] flex flex-col bg-[#07060a] text-amber-50"
       style={{ touchAction: "none" }}
     >
-      <header className="flex max-h-[32vh] items-start gap-2 overflow-y-auto px-2 pt-[max(0.35rem,env(safe-area-inset-top))]">
+      <header className="flex shrink-0 items-start gap-2 overflow-visible px-2 pb-3 pt-[max(0.35rem,env(safe-area-inset-top))]">
         <Link
           href="/portal"
           data-testid="hall-walk-back"
@@ -112,14 +112,14 @@ export default function HallWalk() {
           Back
         </Link>
         <div className="min-w-0 flex-1">
-          <h1 data-testid="hall-walk-label" className="text-amber-50" style={EXHIBITION_PLATE_TYPE}>
+          <h1 data-testid="hall-walk-label" className="text-amber-50" style={{ ...EXHIBITION_PLATE_TYPE, overflowWrap: "break-word" }}>
             {face.title}
           </h1>
-          <p className="text-amber-100" style={EXHIBITION_PLATE_TYPE}>
+          <p data-testid="hall-walk-detail" className="text-amber-100" style={{ ...EXHIBITION_PLATE_TYPE, overflowWrap: "break-word" }}>
             {notice ?? face.detail}
           </p>
           {face.plate ? (
-            <p data-testid="hall-walk-plate" className="text-amber-200/90" style={EXHIBITION_PLATE_TYPE}>
+            <p data-testid="hall-walk-plate" className="text-amber-200/90" style={{ ...EXHIBITION_PLATE_TYPE, overflowWrap: "break-word" }}>
               {`Issued plate: ${face.plate}`}
             </p>
           ) : null}

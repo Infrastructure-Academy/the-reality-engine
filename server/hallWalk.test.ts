@@ -142,6 +142,10 @@ describe("twelve-hall walk", () => {
     expect(source("client/src/pages/Home.tsx")).toContain('data-testid="home-enter-halls"');
     expect(source("client/src/components/DoorFilmBay.tsx")).toContain('data-testid="door-enter-halls"');
     expect(source("client/src/pages/HallWalk.tsx")).toContain("EXHIBITION_PLATE_TYPE");
+    expect(source("client/src/pages/HallWalk.tsx")).not.toContain("max-h-[32vh]");
+    expect(source("client/src/pages/HallWalk.tsx")).not.toContain("overflow-y-auto");
+    expect(source("client/src/pages/HallWalk.tsx")).toContain('data-testid="hall-walk-plate"');
+    expect(source("client/src/pages/HallWalk.tsx")).toContain('data-testid="hall-walk-detail"');
     expect(source("client/src/components/ExplorerVideo.tsx")).toContain('fontSize: "20pt"');
   });
 });
