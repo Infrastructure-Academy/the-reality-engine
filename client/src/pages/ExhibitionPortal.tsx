@@ -32,9 +32,9 @@ import {
 import { ExhibitionClip } from "@/components/ExhibitionClip";
 import { EXHIBITION_OPENING_TYPE, EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
 import { PlanetOpening } from "@/components/PlanetOpening";
+import { PortalWalkFirst } from "@/components/PortalWalkFirst";
 import { beginHallStoryForPath } from "@/lib/hallStory";
 import { beginFireBedFromGesture } from "@/lib/firePlayback";
-import { WALK_PATH } from "@shared/hallPlan";
 import { absoluteDocumentHref, manuscriptFileHref, manuscriptOpeningDocument } from "@shared/manuscriptOpen";
 
 type Sound = "idle" | "on" | "blocked" | "failed";
@@ -215,15 +215,6 @@ export default function ExhibitionPortal() {
 
   return (
     <div className="mobile-content-pad min-h-screen overflow-x-hidden bg-[#050912] text-amber-50" data-testid="portal-cut">
-      <header className="mx-auto flex max-w-5xl items-center px-1 py-0">
-        <Link
-          href="/"
-          className="inline-flex touch-manipulation items-center py-0 text-sm leading-tight text-amber-100 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-        >
-          Back to the landing
-        </Link>
-      </header>
-
       <div className="mx-auto max-w-5xl">
         <h1 className="sr-only">Exhibition portal</h1>
         {notice ? (
@@ -231,6 +222,28 @@ export default function ExhibitionPortal() {
             <ReturnNotice notice={notice} onClose={() => setNotice(null)} />
           </div>
         ) : null}
+
+        <PortalWalkFirst />
+
+        <div className="px-1 pt-4">
+          <section aria-label={LA_MENARA_TITLE} data-testid="portal-manuscript">
+            <DocumentLink href={LA_MENARA_PUBLIC_SRC} testId="portal-manuscript-file">
+              {LA_MENARA_TITLE}
+            </DocumentLink>
+            <p className="text-amber-100" style={EXHIBITION_OPENING_TYPE} data-testid="portal-manuscript-pages">
+              {`${LA_MENARA_PAGES} pages. 28 March 2026.`}
+            </p>
+            <DocumentLink href={LA_MENARA_SRC} testId="portal-manuscript-same-origin">
+              {LA_MENARA_SAME_ORIGIN_NOTE}
+            </DocumentLink>
+            <DocumentLink href={laMenaraPageHref(LA_MENARA_PROLOGUE.page)} testId="portal-manuscript-prologue">
+              {LA_MENARA_PROLOGUE.title}
+            </DocumentLink>
+          </section>
+          <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-cut-line">
+            The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.
+          </p>
+        </div>
 
         <PlanetOpening
           reduced={reduced}
@@ -249,40 +262,6 @@ export default function ExhibitionPortal() {
             </>
           }
           state={<p className="text-amber-100" style={EXHIBITION_OPENING_TYPE}>{EPISODE_ONE.state}</p>}
-          dock={
-            <Link
-              href={WALK_PATH}
-              data-testid="portal-enter-halls"
-              onPointerDown={() => {
-                void import("./HallWalk");
-              }}
-              className="inline-flex min-h-12 w-full touch-manipulation items-center justify-center rounded-xl border border-amber-200 bg-amber-300/20 px-3 text-center text-amber-50"
-              style={EXHIBITION_PLATE_TYPE}
-            >
-              Enter the twelve halls
-            </Link>
-          }
-          below={
-            <div className="px-0 pt-0">
-              <section aria-label={LA_MENARA_TITLE} data-testid="portal-manuscript">
-                <DocumentLink href={LA_MENARA_PUBLIC_SRC} testId="portal-manuscript-file">
-                  {LA_MENARA_TITLE}
-                </DocumentLink>
-                <p className="text-amber-100" style={EXHIBITION_OPENING_TYPE} data-testid="portal-manuscript-pages">
-                  {`${LA_MENARA_PAGES} pages. 28 March 2026.`}
-                </p>
-                <DocumentLink href={LA_MENARA_SRC} testId="portal-manuscript-same-origin">
-                  {LA_MENARA_SAME_ORIGIN_NOTE}
-                </DocumentLink>
-                <DocumentLink href={laMenaraPageHref(LA_MENARA_PROLOGUE.page)} testId="portal-manuscript-prologue">
-                  {LA_MENARA_PROLOGUE.title}
-                </DocumentLink>
-              </section>
-              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-cut-line">
-                The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.
-              </p>
-            </div>
-          }
         />
 
         <div className="px-1 pb-8">

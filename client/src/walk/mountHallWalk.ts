@@ -47,10 +47,16 @@ import { declareStoryPlayback } from "@/lib/storyAudio";
 
 export type HallWalkHandle = {
   stop: () => void;
-  hear: () => void;
+  /** Starts the recorded voice. Resolves true only when that voice is actually audible. */
+  hear: () => Promise<boolean>;
   hold: (control: "forward" | "back" | "left" | "right" | "lookLeft" | "lookRight", down: boolean) => void;
   look: (dx: number, dy: number) => void;
   stick: (x: number, y: number) => void;
+};
+
+export type HallWalkOptions = {
+  /** Film element already in the document. A tap may have started it. Do not play() again. */
+  film?: HTMLVideoElement;
 };
 
 type Change = { zoneId: string; notice: string | null };
@@ -102,6 +108,7 @@ function makeVideo(src: string, testId: string): HTMLVideoElement {
 export function mountHallWalk(
   canvas: HTMLCanvasElement,
   onChange: (change: Change) => void,
+  options?: HallWalkOptions,
 ): HallWalkHandle {
   const world = buildWorld();
   let body: WalkBody = spawnBody(world);
@@ -225,8 +232,11 @@ export function mountHallWalk(
     scene.add(light);
   }
 
-  const film = makeVideo(FILM_SRC, "hall-walk-film");
-  film.muted = true;
+  const givenFilm = options?.film;
+  const externalFilm = givenFilm instanceof HTMLVideoElement;
+  const film = externalFilm ? givenFilm : makeVideo(FILM_SRC, "hall-walk-film");
+  // Cold arrival stays muted. A tap that already started the voice sets walkGesture.
+  if (film.dataset.walkGesture !== "on") film.muted = true;
   const filmTexture = new VideoTexture(film);
   filmTexture.colorSpace = SRGBColorSpace;
   const filmScreen = new Mesh(new PlaneGeometry(10, 5.6), new MeshBasicMaterial({ map: filmTexture }));
@@ -269,7 +279,8 @@ export function mountHallWalk(
   const syncMedia = (id: string) => {
     const wrapper = id === "corridor" || id === "vault";
     if (wrapper) {
-      if (film.paused) void film.play().catch(() => undefined);
+      // A tap that already called play() must not be followed by another one.
+      if (film.dataset.walkGesture !== "on" && film.paused) void film.play().catch(() => undefined);
     } else {
       film.pause();
     }
@@ -364,7 +375,7 @@ export function mountHallWalk(
   };
   publish();
   frame = requestAnimationFrame(tick);
-  void film.play().catch(() => undefined);
+  if (film.dataset.walkGesture !== "on") void film.play().catch(() => undefined);
 
   return {
     stop: () => {
@@ -377,7 +388,7 @@ export function mountHallWalk(
       hallVideo.pause();
       pauseFireBed();
       hallStoryElement()?.pause();
-      film.remove();
+      if (!externalFilm) film.remove();
       hallVideo.remove();
       renderer.dispose();
       materials.forEach((material) => material.dispose());
@@ -388,10 +399,22 @@ export function mountHallWalk(
     hear: () => {
       declareStoryPlayback();
       const id = body.zoneId;
+      let audible: Promise<boolean> = Promise.resolve(id !== "corridor" && id !== "vault");
       if (id === "corridor" || id === "vault") {
-        film.muted = false;
-        film.volume = 1;
-        void film.play().catch(() => undefined);
+        if (!film.paused && !film.muted) {
+          audible = Promise.resolve(true);
+        } else {
+          film.muted = false;
+          film.removeAttribute("muted");
+          film.volume = 1;
+          const pending = film.play();
+          audible = Promise.resolve(pending)
+            .then(() => !film.paused && !film.muted)
+            .catch(() => {
+              film.muted = true;
+              return Promise.resolve(film.play()).then(() => false).catch(() => false);
+            });
+        }
       }
       if (id === "fire") {
         const story = bed(FIRE_STORY_BED_ID);
@@ -413,6 +436,7 @@ export function mountHallWalk(
         hallVideo.muted = false;
         void hallVideo.play().catch(() => undefined);
       }
+      return audible;
     },
     hold: (control, down) => {
       hold[control] = down ? 1 : 0;

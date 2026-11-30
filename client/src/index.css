@@ -298,6 +298,21 @@
     }
   }
 
+  /* First screen of the portal: the walk fills the phone, above the Exhibition tab. */
+  .portal-walk-first {
+    box-sizing: border-box;
+    height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
+    max-height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
+    touch-action: pan-y;
+  }
+  @media (max-width: 767px) {
+    .portal-walk-first {
+      height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
+      max-height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
+      padding-bottom: calc(2.75rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
   /* Animated pulse border */
   .border-pulse-gold {
     animation: borderPulseGold 3s ease-in-out infinite;
