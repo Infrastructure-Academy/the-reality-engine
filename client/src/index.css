@@ -288,6 +288,14 @@
     .mobile-content-pad {
       padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
     }
+    /* The portal's first screen is short. A 44px sticky tab still holds the
+       Exhibition label and leaves the teaser control above it. */
+    body:has([data-testid="portal-cut"]) nav.fixed.bottom-0 > div {
+      height: 2.75rem !important;
+    }
+    body:has([data-testid="portal-cut"]) nav.fixed.bottom-0 button {
+      height: 2.5rem !important;
+    }
   }
 
   /* Animated pulse border */

@@ -11,6 +11,16 @@ export const EXHIBITION_PLATE_TYPE: CSSProperties = {
   textSizeAdjust: "100%",
 };
 
+/**
+ * Same 20pt lock for the portal's first screen. The leading is tighter so the
+ * opening, including the twelve-halls sentence, clears a short phone once the
+ * Exhibition tab is on screen. The font size does not change.
+ */
+export const EXHIBITION_OPENING_TYPE: CSSProperties = {
+  ...EXHIBITION_PLATE_TYPE,
+  lineHeight: 1.08,
+};
+
 interface ExplorerVideoProps {
   videoUrl: string;
   title: string;

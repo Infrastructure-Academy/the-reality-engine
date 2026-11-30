@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import {
   CLOSE_PATH,
@@ -30,11 +30,12 @@ import {
   laMenaraPageHref,
 } from "@shared/laMenara";
 import { ExhibitionClip } from "@/components/ExhibitionClip";
-import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
+import { EXHIBITION_OPENING_TYPE, EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
 import { PlanetOpening } from "@/components/PlanetOpening";
 import { beginHallStoryForPath } from "@/lib/hallStory";
 import { beginFireBedFromGesture } from "@/lib/firePlayback";
 import { WALK_PATH } from "@shared/hallPlan";
+import { absoluteDocumentHref, manuscriptFileHref, manuscriptOpeningDocument } from "@shared/manuscriptOpen";
 
 type Sound = "idle" | "on" | "blocked" | "failed";
 
@@ -56,14 +57,31 @@ function formatFilmTime(totalSeconds: number): string {
 }
 
 function DocumentLink({ href, children, testId }: { href: string; children: ReactNode; testId: string }) {
+  const label = typeof children === "string" ? children : href;
+  function openWithFeedback(event: MouseEvent<HTMLAnchorElement>) {
+    if (!manuscriptFileHref(href)) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const opened = window.open("", "_blank");
+    if (!opened) return;
+    event.preventDefault();
+    const absolute = absoluteDocumentHref(href, window.location.origin);
+    opened.document.write(manuscriptOpeningDocument(absolute, label));
+    opened.document.close();
+    try {
+      opened.opener = null;
+    } catch {
+      /* The new tab can already be sealed. */
+    }
+  }
   return (
     <a
       href={href}
       data-testid={testId}
       target="_blank"
       rel="noopener noreferrer"
-      className="mt-1 block text-amber-50 underline decoration-amber-200/50 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-      style={EXHIBITION_PLATE_TYPE}
+      onClick={openWithFeedback}
+      className="mt-0 block text-amber-50 underline decoration-amber-200/50 underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+      style={EXHIBITION_OPENING_TYPE}
     >
       {children}
     </a>
@@ -197,10 +215,10 @@ export default function ExhibitionPortal() {
 
   return (
     <div className="mobile-content-pad min-h-screen overflow-x-hidden bg-[#050912] text-amber-50" data-testid="portal-cut">
-      <header className="mx-auto flex max-w-5xl items-center px-3 py-2">
+      <header className="mx-auto flex max-w-5xl items-center px-1 py-0">
         <Link
           href="/"
-          className="inline-flex min-h-11 touch-manipulation items-center text-amber-100 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          className="inline-flex touch-manipulation items-center py-0 text-sm leading-tight text-amber-100 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
         >
           Back to the landing
         </Link>
@@ -224,13 +242,13 @@ export default function ExhibitionPortal() {
           onReturn={chooseHall}
           lead={
             <>
-              <p className="text-amber-50" style={EXHIBITION_PLATE_TYPE} data-testid="portal-episode-1">
+              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-episode-1">
                 {`Episode ${EPISODE_ONE.id} · ${EPISODE_ONE.title}`}
               </p>
-              <p className="text-amber-50" style={EXHIBITION_PLATE_TYPE}>{EPISODE_ONE.line}</p>
-              <p className="text-amber-100" style={EXHIBITION_PLATE_TYPE}>{EPISODE_ONE.state}</p>
+              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE}>{EPISODE_ONE.line}</p>
             </>
           }
+          state={<p className="text-amber-100" style={EXHIBITION_OPENING_TYPE}>{EPISODE_ONE.state}</p>}
           dock={
             <Link
               href={WALK_PATH}
@@ -245,15 +263,12 @@ export default function ExhibitionPortal() {
             </Link>
           }
           below={
-            <div className="px-3 pb-8">
-              <p className="text-amber-50" style={EXHIBITION_PLATE_TYPE} data-testid="portal-cut-line">
-                The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.
-              </p>
-              <section className="mt-4" aria-label={LA_MENARA_TITLE} data-testid="portal-manuscript">
+            <div className="px-0 pt-0">
+              <section aria-label={LA_MENARA_TITLE} data-testid="portal-manuscript">
                 <DocumentLink href={LA_MENARA_PUBLIC_SRC} testId="portal-manuscript-file">
                   {LA_MENARA_TITLE}
                 </DocumentLink>
-                <p className="mt-1 text-amber-100" style={EXHIBITION_PLATE_TYPE}>
+                <p className="text-amber-100" style={EXHIBITION_OPENING_TYPE} data-testid="portal-manuscript-pages">
                   {`${LA_MENARA_PAGES} pages. 28 March 2026.`}
                 </p>
                 <DocumentLink href={LA_MENARA_SRC} testId="portal-manuscript-same-origin">
@@ -263,11 +278,14 @@ export default function ExhibitionPortal() {
                   {LA_MENARA_PROLOGUE.title}
                 </DocumentLink>
               </section>
+              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-cut-line">
+                The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.
+              </p>
             </div>
           }
         />
 
-        <div className="px-3 pb-8">
+        <div className="px-1 pb-8">
               <ol className="mt-4 space-y-4" data-testid="portal-manuscript-relays">
                 {LA_MENARA_RELAYS.map((relay) => {
                   const hall = HALL_CARDS.find((card) => card.id === relay.id);
@@ -356,7 +374,7 @@ export default function ExhibitionPortal() {
             src={FILM_SRC}
             playsInline
             controls
-            preload="metadata"
+            preload="none"
             aria-label={FILM_LABEL}
             className="mt-3 aspect-video w-full rounded-xl bg-black"
             onPlaying={() => setSound("on")}
