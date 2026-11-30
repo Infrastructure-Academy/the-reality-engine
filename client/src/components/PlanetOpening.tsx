@@ -123,7 +123,7 @@ function HallSlot({
       ref={(node) => {
         shaftRefs.current[index] = node;
       }}
-      className="w-[calc((100cqw-3rem)/4)] shrink-0 touch-pan-x"
+      className="w-[calc((100cqw-1rem)/5)] shrink-0 touch-pan-x"
       style={{ height }}
     >
       <HallMark hall={hall} onReturn={onReturn} />
