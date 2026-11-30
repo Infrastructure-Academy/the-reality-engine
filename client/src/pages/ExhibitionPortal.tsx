@@ -30,7 +30,7 @@ import {
   laMenaraPageHref,
 } from "@shared/laMenara";
 import { ExhibitionClip } from "@/components/ExhibitionClip";
-import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
+import { EXHIBITION_OPENING_TYPE, EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
 import { PlanetOpening } from "@/components/PlanetOpening";
 import { beginHallStoryForPath } from "@/lib/hallStory";
 import { beginFireBedFromGesture } from "@/lib/firePlayback";
@@ -81,7 +81,7 @@ function DocumentLink({ href, children, testId }: { href: string; children: Reac
       rel="noopener noreferrer"
       onClick={openWithFeedback}
       className="mt-0 block text-amber-50 underline decoration-amber-200/50 underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-      style={EXHIBITION_PLATE_TYPE}
+      style={EXHIBITION_OPENING_TYPE}
     >
       {children}
     </a>
@@ -242,13 +242,13 @@ export default function ExhibitionPortal() {
           onReturn={chooseHall}
           lead={
             <>
-              <p className="text-amber-50" style={EXHIBITION_PLATE_TYPE} data-testid="portal-episode-1">
+              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-episode-1">
                 {`Episode ${EPISODE_ONE.id} · ${EPISODE_ONE.title}`}
               </p>
-              <p className="text-amber-50" style={EXHIBITION_PLATE_TYPE}>{EPISODE_ONE.line}</p>
+              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE}>{EPISODE_ONE.line}</p>
             </>
           }
-          state={<p className="text-amber-100" style={EXHIBITION_PLATE_TYPE}>{EPISODE_ONE.state}</p>}
+          state={<p className="text-amber-100" style={EXHIBITION_OPENING_TYPE}>{EPISODE_ONE.state}</p>}
           dock={
             <Link
               href={WALK_PATH}
@@ -268,7 +268,7 @@ export default function ExhibitionPortal() {
                 <DocumentLink href={LA_MENARA_PUBLIC_SRC} testId="portal-manuscript-file">
                   {LA_MENARA_TITLE}
                 </DocumentLink>
-                <p className="text-amber-100" style={EXHIBITION_PLATE_TYPE} data-testid="portal-manuscript-pages">
+                <p className="text-amber-100" style={EXHIBITION_OPENING_TYPE} data-testid="portal-manuscript-pages">
                   {`${LA_MENARA_PAGES} pages. 28 March 2026.`}
                 </p>
                 <DocumentLink href={LA_MENARA_SRC} testId="portal-manuscript-same-origin">
@@ -278,7 +278,7 @@ export default function ExhibitionPortal() {
                   {LA_MENARA_PROLOGUE.title}
                 </DocumentLink>
               </section>
-              <p className="text-amber-50" style={EXHIBITION_PLATE_TYPE} data-testid="portal-cut-line">
+              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-cut-line">
                 The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.
               </p>
             </div>

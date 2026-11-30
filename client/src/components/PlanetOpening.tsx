@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Link } from "wouter";
 import { CLOSE_PATH, FIRE_HALL_PATH, type HallCard } from "@shared/exhibitionPortal";
 import { FirePit } from "@/components/FirePit";
-import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
+import { EXHIBITION_OPENING_TYPE } from "@/components/ExplorerVideo";
 import { beginHallStoryForPath } from "@/lib/hallStory";
 import { beginFireBedFromGesture } from "@/lib/firePlayback";
 import { beginPortalTeaserFromGesture, keepPictureMoving, pausePortalTeaser, setPortalTeaserSlot, subscribePortalTeaserFace, type TeaserFace } from "@/lib/portalTeaser";
@@ -293,7 +293,7 @@ export function PlanetOpening({
           {lead}
           <div className="flex items-center justify-between gap-3" data-testid="portal-fire-caption">
             <div className="min-w-0">{state}</div>
-            <p className="shrink-0 text-right text-amber-50" style={EXHIBITION_PLATE_TYPE}>
+            <p className="shrink-0 text-right text-amber-50" style={EXHIBITION_OPENING_TYPE}>
               Hear the fire
             </p>
           </div>
