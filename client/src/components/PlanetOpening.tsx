@@ -1,9 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { CLOSE_PATH, FIRE_HALL_PATH, type HallCard } from "@shared/exhibitionPortal";
+import { FirePit } from "@/components/FirePit";
+import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
 import { beginHallStoryForPath } from "@/lib/hallStory";
 import { beginFireBedFromGesture } from "@/lib/firePlayback";
-import { beginPortalTeaserFromGesture, setPortalTeaserSlot, subscribePortalTeaserFace, type TeaserFace } from "@/lib/portalTeaser";
+import { beginPortalTeaserFromGesture, pausePortalTeaser, setPortalTeaserSlot, subscribePortalTeaserFace, type TeaserFace } from "@/lib/portalTeaser";
 
 /**
  * Episode 1 opening. The teaser plays the whole exhibition as you arrive:
@@ -120,52 +122,12 @@ function HallSlot({
     <div
       ref={(node) => {
         shaftRefs.current[index] = node;
-        if (node && node.dataset.posed !== "1") {
-          node.style.transform = "translateY(120%)";
-          node.style.opacity = "0";
-          node.dataset.posed = "1";
-        }
       }}
       className="w-[4.6rem] shrink-0 touch-pan-x"
       style={{ height }}
     >
       <HallMark hall={hall} onReturn={onReturn} />
     </div>
-  );
-}
-
-function PanelRow({ hall, onReturn }: { hall: HallCard; onReturn: (id: string) => void }) {
-  const className =
-    "flex min-h-14 w-full touch-manipulation items-center gap-3 rounded-lg border border-amber-200/45 bg-[#102033] px-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200";
-  const body = (
-    <>
-      <span className="w-8 shrink-0 font-heading text-lg text-amber-100">{hall.number}</span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-heading text-sm text-amber-50">{hall.name}</span>
-        <span className="block text-[11px] text-amber-100/75">{`${hall.plate} · ${hall.when}`}</span>
-      </span>
-      <span className="text-[11px] tracking-wide text-amber-100/80 uppercase">{hall.href ? "Open" : "Entrance"}</span>
-    </>
-  );
-  if (hall.href) {
-    return (
-      <Link
-        href={hall.href}
-        data-testid={`portal-panel-${hall.id}`}
-        className={className}
-        onClick={() => {
-          if (hall.href === FIRE_HALL_PATH) beginFireBedFromGesture();
-          else beginHallStoryForPath(hall.href);
-        }}
-      >
-        {body}
-      </Link>
-    );
-  }
-  return (
-    <button type="button" data-testid={`portal-panel-${hall.id}`} className={className} onClick={() => onReturn(hall.id)}>
-      {body}
-    </button>
   );
 }
 
@@ -177,6 +139,8 @@ export function PlanetOpening({
   onRisen,
   onReset,
   onReturn,
+  lead,
+  below,
 }: {
   reduced: boolean;
   run: number;
@@ -185,6 +149,10 @@ export function PlanetOpening({
   onRisen: (count: number) => void;
   onReset: () => void;
   onReturn: (id: string) => void;
+  /** Printed episode line, painted on the fire. */
+  lead?: ReactNode;
+  /** Manuscript, plate, and halls. Sits above the arrival film. */
+  below?: ReactNode;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const shaftWrapRef = useRef<HTMLDivElement>(null);
@@ -239,11 +207,10 @@ export function PlanetOpening({
         setArrived(true);
       }
       if (shaftWrapRef.current) {
-        const showShafts = nextBeat === "pillars";
-        shaftWrapRef.current.style.opacity = showShafts ? "1" : "0";
-        shaftWrapRef.current.style.pointerEvents = showShafts ? "auto" : "none";
+        shaftWrapRef.current.style.opacity = "1";
+        shaftWrapRef.current.style.pointerEvents = "auto";
         const row = shaftWrapRef.current.querySelector("[data-testid='portal-hall-row']");
-        if (row instanceof HTMLElement) row.style.pointerEvents = showShafts ? "auto" : "none";
+        if (row instanceof HTMLElement) row.style.pointerEvents = "auto";
       }
       if (zeroRef.current) {
         const marked = nextBeat !== "solar";
@@ -258,12 +225,11 @@ export function PlanetOpening({
         lastRisen = risen;
         onRisen(risen);
       }
-      shaftRefs.current.forEach((shaft, index) => {
+      shaftRefs.current.forEach((shaft) => {
         if (!shaft) return;
-        const rise = done ? 1 : riseAt(clock.time, index);
-        shaft.style.transform = `translateY(${(1 - rise) * 120}%)`;
-        shaft.style.opacity = rise < 0.03 ? "0" : "1";
-        shaft.style.pointerEvents = rise < 0.2 ? "none" : "auto";
+        shaft.style.transform = "translateY(0)";
+        shaft.style.opacity = "1";
+        shaft.style.pointerEvents = "auto";
       });
     };
 
@@ -287,6 +253,59 @@ export function PlanetOpening({
 
   return (
     <div ref={rootRef} data-testid="portal-planet-sequence" data-beat={beat} data-settled={arrived ? "true" : "false"}>
+      <div
+        data-testid="portal-fire"
+        onPointerDown={() => {
+          pausePortalTeaser();
+          const attempt = beginFireBedFromGesture();
+          void attempt.story.catch(() => undefined);
+          void attempt.ambience.catch(() => undefined);
+        }}
+      >
+        <div className="relative">
+          <FirePit caption="" frameClassName="block h-[200px] w-full bg-[#140c08]" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#050912] via-[#050912]/80 to-transparent px-3 pb-8 pt-2">
+            {lead}
+          </div>
+        </div>
+        <p className="bg-[#140c08] px-3 py-1 text-center text-amber-50" style={EXHIBITION_PLATE_TYPE}>
+          Hear the fire
+        </p>
+      </div>
+      <div ref={shaftWrapRef} className="min-w-0 px-2 pt-3">
+        <div
+          data-testid="portal-hall-row"
+          className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain pb-1"
+        >
+          <div className="flex w-max items-end gap-1 pe-2">
+            {halls.map((hall, index) => (
+              <HallSlot
+                key={hall.id}
+                hall={hall}
+                index={index}
+                height={76}
+                shaftRefs={shaftRefs}
+                onReturn={onReturn}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="flex justify-center py-3">
+        <button
+          ref={zeroRef}
+          type="button"
+          data-testid="portal-zero"
+          data-face="quiet"
+          onClick={onReset}
+          aria-label="0. The planet. Planetary Engine. Boundary-condition reset to explore."
+          className="flex min-h-16 min-w-16 touch-manipulation flex-col items-center justify-center rounded-full border border-amber-100/50 bg-[#07111c] px-4 font-heading text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+        >
+          <span className="text-2xl leading-none">0</span>
+          <span className="mt-0.5 text-[10px] tracking-wide">Planetary Engine</span>
+        </button>
+      </div>
+      {below}
       <div className="overflow-hidden rounded-2xl border border-amber-200/35 bg-[#070b16]">
         <div className="relative">
           <div ref={slotRef} data-testid="portal-teaser-slot" />
@@ -332,53 +351,10 @@ export function PlanetOpening({
             </button>
           ) : null}
         </div>
-        <div ref={shaftWrapRef} className="min-w-0 px-2 pt-3 opacity-0">
-          <div
-            data-testid="portal-hall-row"
-            className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain pb-1"
-          >
-            <div className="flex w-max items-end gap-1 pe-2">
-            {halls.map((hall, index) => (
-              <HallSlot
-                key={hall.id}
-                hall={hall}
-                index={index}
-                height={76}
-                shaftRefs={shaftRefs}
-                onReturn={onReturn}
-              />
-            ))}
-            </div>
-          </div>
-        </div>
-        <div className="flex justify-center py-3">
-          <button
-            ref={zeroRef}
-            type="button"
-            data-testid="portal-zero"
-            data-face="quiet"
-            onClick={onReset}
-            aria-label="0. The planet. Planetary Engine. Boundary-condition reset to explore."
-            className="flex min-h-16 min-w-16 touch-manipulation flex-col items-center justify-center rounded-full border border-amber-100/50 bg-[#07111c] px-4 font-heading text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-          >
-            <span className="text-2xl leading-none">0</span>
-            <span className="mt-0.5 text-[10px] tracking-wide">Planetary Engine</span>
-          </button>
-        </div>
       </div>
       <p data-testid="portal-beat" className="mt-2 text-center text-sm leading-snug text-amber-50">
         {BEAT_LINE[beat]}
       </p>
-      {arrived ? (
-        <div className="mt-3 flex flex-col gap-2" data-testid="portal-control-panel">
-          <p className="text-sm leading-relaxed text-amber-50">
-            The thirteen are the control panel, held up by the zero. Fire opens the live hall. The other entrances return you to the floor. Nothing is taken away.
-          </p>
-          {halls.map((hall) => (
-            <PanelRow key={hall.id} hall={hall} onReturn={onReturn} />
-          ))}
-        </div>
-      ) : null}
     </div>
   );
 }

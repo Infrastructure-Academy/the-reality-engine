@@ -66,8 +66,10 @@ describe("portal hall row on a phone", () => {
     expect(opening).toContain("min-w-0");
     expect(opening).toContain("touch-pan-x");
     expect(opening).toContain("w-max");
-    expect(opening).toContain('pointerEvents = showShafts ? "auto" : "none"');
+    expect(opening).toContain('pointerEvents = "auto"');
+    expect(opening).not.toContain("opacity-0");
     expect(opening).not.toContain('pointerEvents = "none"');
+    expect(opening).not.toContain("showShafts");
   });
 
   it("scrolls a 390px row far enough to reveal halls 1 through 12", () => {
