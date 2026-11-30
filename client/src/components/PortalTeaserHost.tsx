@@ -69,7 +69,7 @@ export function PortalTeaserHost() {
       preload="none"
       data-testid="portal-entrance-teaser"
       aria-label="The whole exhibition. Halls 1 to 12, connected, on a loop."
-      className={placed ? "h-[42svh] min-h-[240px] w-full bg-[#070b16] object-contain" : "pointer-events-none fixed h-[42svh] min-h-[240px] w-full max-w-3xl"}
+      className={placed ? "h-20 w-full bg-[#070b16] object-cover object-center" : "pointer-events-none fixed h-[42svh] min-h-[240px] w-full max-w-3xl"}
       style={placed ? undefined : { left: "-9999px", top: 0 }}
       onEnded={(event) => {
         const node = event.currentTarget;

@@ -123,7 +123,7 @@ function HallSlot({
       ref={(node) => {
         shaftRefs.current[index] = node;
       }}
-      className="w-[calc((100cqw-1rem)/5)] shrink-0 touch-pan-x"
+      className="w-[calc((100cqw-1.5rem)/5)] shrink-0 touch-pan-x"
       style={{ height }}
     >
       <HallMark hall={hall} onReturn={onReturn} />
@@ -316,9 +316,9 @@ export function PlanetOpening({
               data-testid="portal-hall-row"
               aria-label="Halls. Scroll sideways for later halls. The last card is the epilogue, not a thirteenth hall."
               onScroll={syncHallPeek}
-              className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain"
+              className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              <div className="flex w-max items-end gap-1 pe-1">
+              <div className="flex w-max items-end gap-1">
                 {halls.map((hall, index) => (
                   <HallSlot
                     key={hall.id}
@@ -353,7 +353,7 @@ export function PlanetOpening({
           data-playing="true"
           onClick={() => silencePortalTeaser()}
           aria-label="Silence the film"
-          className="block w-full touch-manipulation px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          className="relative z-20 block w-full touch-manipulation bg-transparent px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
           style={EXHIBITION_OPENING_TYPE}
         >
           Sound
@@ -367,7 +367,7 @@ export function PlanetOpening({
             void unmutePortalTeaser();
           }}
           aria-label="Hear the film"
-          className="block w-full touch-manipulation px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          className="relative z-20 block w-full touch-manipulation bg-transparent px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
           style={EXHIBITION_OPENING_TYPE}
         >
           Hear
@@ -377,13 +377,13 @@ export function PlanetOpening({
           type="button"
           data-testid="portal-hear-teaser"
           onClick={() => hearTeaser()}
-          className="block w-full touch-manipulation px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          className="relative z-20 block w-full touch-manipulation bg-transparent px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
           style={EXHIBITION_OPENING_TYPE}
         >
           Tap to hear the film
         </button>
       )}
-      <div className="overflow-hidden rounded-2xl border border-amber-200/35 bg-[#070b16]">
+      <div className="relative z-0 -mt-[29px] overflow-hidden rounded-2xl border border-amber-200/35 bg-[#070b16]">
         <div className="relative">
           <div ref={slotRef} data-testid="portal-teaser-slot" />
           <div className={`pointer-events-none absolute inset-0 ${WASH[beat]}`} data-testid="portal-wash" />

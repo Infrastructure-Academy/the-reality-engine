@@ -55,9 +55,30 @@ function arm(node: HTMLVideoElement): void {
   if (node.ended) node.currentTime = 0;
 }
 
+/** A presented frame, not merely a play() call. currentTime advances only once a frame is out. */
+function whenFrame(node: HTMLVideoElement): Promise<boolean> {
+  if (!node.paused && node.currentTime > 0) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      node.removeEventListener("timeupdate", onTick);
+      node.removeEventListener("playing", onTick);
+      resolve(ok);
+    };
+    const onTick = () => {
+      if (!node.paused && node.currentTime > 0) finish(true);
+    };
+    node.addEventListener("timeupdate", onTick);
+    node.addEventListener("playing", onTick);
+    window.setTimeout(() => finish(!node.paused && node.currentTime > 0), 4000);
+  });
+}
+
 /** Picture moving is a playing state, including when the browser withheld sound. */
 function mark(node: HTMLVideoElement): boolean {
-  if (node.paused) {
+  if (node.paused || node.currentTime <= 0) {
     notify("blocked");
     return false;
   }
@@ -65,13 +86,18 @@ function mark(node: HTMLVideoElement): boolean {
   return true;
 }
 
-function playMuted(node: HTMLVideoElement): Promise<boolean> {
+function playMuted(node: HTMLVideoElement): Promise<void> {
   node.muted = true;
-  const pending = node.play();
-  return Promise.resolve(pending).then(() => mark(node)).catch(() => {
+  return Promise.resolve(node.play()).then(() => undefined);
+}
+
+async function settle(node: HTMLVideoElement): Promise<boolean> {
+  const framed = await whenFrame(node);
+  if (!framed) {
     notify("blocked");
     return false;
-  });
+  }
+  return mark(node);
 }
 
 function track(done: Promise<boolean>): Promise<boolean> {
@@ -106,13 +132,13 @@ export function beginPortalTeaserFromGesture(): Promise<boolean> {
   }
   arm(node);
   // Unmuted play() first, on this call. play() itself fetches. load() would abort it.
-  // The control leaves "Tap to hear the film" in this same turn, before the promise settles.
+  // The label stays "Tap to hear the film" until a frame is actually presented.
   node.muted = false;
-  notify("picture");
   const unmuted = node.play();
   const done = Promise.resolve(unmuted)
-    .then(() => (audible(node) ? (notify("audible"), true) : playMuted(node)))
-    .catch(() => playMuted(node));
+    .then(() => (audible(node) ? undefined : playMuted(node).catch(() => undefined)))
+    .catch(() => playMuted(node).catch(() => undefined))
+    .then(() => settle(node));
   return track(done);
 }
 
@@ -137,11 +163,11 @@ export function unmutePortalTeaser(): Promise<boolean> {
   if (gestureAttempt) return gestureAttempt;
   arm(node);
   node.muted = false;
-  notify("picture");
   const unmuted = node.play();
   const done = Promise.resolve(unmuted)
-    .then(() => (audible(node) ? (notify("audible"), true) : playMuted(node)))
-    .catch(() => playMuted(node));
+    .then(() => (audible(node) ? undefined : playMuted(node).catch(() => undefined)))
+    .catch(() => playMuted(node).catch(() => undefined))
+    .then(() => settle(node));
   return track(done);
 }
 
