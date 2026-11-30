@@ -74,7 +74,7 @@ function HallMark({
   onReturn: (id: string) => void;
 }) {
   const className =
-    "flex h-full min-h-16 w-full flex-col items-center justify-center rounded-md border border-amber-200/70 bg-[#102033] px-0.5 py-1 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200";
+    "flex h-full w-full flex-col items-center justify-center rounded-md border border-amber-200/70 bg-[#102033] px-0.5 py-0.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200";
   const label = `${hall.number}. ${hall.name}. ${hall.plate}. ${hall.href === CLOSE_PATH ? "Opens the epilogue." : hall.href ? "Opens the live hall." : "Returns you to the floor."}`;
   const body = (
     <>
@@ -289,7 +289,7 @@ export function PlanetOpening({
         }}
       >
         <FirePit caption="" frameClassName="pointer-events-none absolute inset-0 block h-full w-full bg-[#140c08]" />
-        <div className="relative z-10 bg-gradient-to-b from-[#050912]/88 via-[#050912]/55 to-[#140c08]/35 px-0 pb-1 pt-1">
+        <div className="relative z-10 bg-gradient-to-b from-[#050912]/88 via-[#050912]/55 to-[#140c08]/35 px-0 pb-0 pt-0">
           {lead}
           <div className="flex items-center justify-between gap-3" data-testid="portal-fire-caption">
             <div className="min-w-0">{state}</div>
@@ -299,7 +299,7 @@ export function PlanetOpening({
           </div>
         </div>
       </div>
-      <div ref={shaftWrapRef} className="flex min-w-0 items-stretch gap-1 px-1 pt-1">
+      <div ref={shaftWrapRef} className="flex min-w-0 items-stretch gap-1 px-1 pt-0">
         <button
           ref={zeroRef}
           type="button"
@@ -307,17 +307,17 @@ export function PlanetOpening({
           data-face="quiet"
           onClick={onReset}
           aria-label="0. The planet. Planetary Engine. Boundary-condition reset to explore."
-          className="flex h-[3.75rem] w-[4.6rem] shrink-0 touch-manipulation flex-col items-center justify-center rounded-full border border-amber-100/50 bg-[#07111c] px-1 font-heading text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          className="flex h-12 w-[4.6rem] shrink-0 touch-manipulation flex-col items-center justify-center rounded-full border border-amber-100/50 bg-[#07111c] px-1 font-heading text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
         >
-          <span className="text-xl leading-none">0</span>
-          <span className="mt-0.5 text-center text-[10px] leading-tight">Planetary Engine</span>
+          <span className="text-lg leading-none">0</span>
+          <span className="mt-0.5 text-center text-[10px] leading-none">Planetary Engine</span>
         </button>
         <div className="relative min-w-0 flex-1" style={{ containerType: "inline-size" }}>
           <div
             data-testid="portal-hall-row"
             aria-label="Halls. Scroll sideways for later halls. The last card is the epilogue, not a thirteenth hall."
             onScroll={syncHallPeek}
-            className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain pb-1"
+            className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain"
           >
             <div className="flex w-max items-end gap-1 pe-10">
               {halls.map((hall, index) => (
@@ -325,7 +325,7 @@ export function PlanetOpening({
                   key={hall.id}
                   hall={hall}
                   index={index}
-                  height={60}
+                  height={48}
                   shaftRefs={shaftRefs}
                   onReturn={onReturn}
                 />
