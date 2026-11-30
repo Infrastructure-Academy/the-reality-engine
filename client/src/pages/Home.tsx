@@ -21,6 +21,8 @@ import { useLitRelays } from "@/lib/sharedProgress";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
 import { beginPortalTeaserFromGesture } from "@/lib/portalTeaser";
+import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
+import { WALK_PATH } from "@shared/hallPlan";
 
 
 
@@ -1097,6 +1099,20 @@ export default function Home() {
           <span>
             <span className="block font-heading text-sm tracking-wide">Exhibition portal</span>
             <span className="block text-xs text-amber-100/85">Episode 1 · Earthbound Foundations — The Lineage. Planet at zero, the issued film, and 13 halls.</span>
+          </span>
+          <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" aria-hidden="true" />
+        </Link>
+        <Link
+          href={WALK_PATH}
+          data-testid="home-enter-halls"
+          onPointerDown={() => {
+            void import("@/pages/HallWalk");
+          }}
+          className="mx-auto mt-2 flex min-h-14 max-w-6xl touch-manipulation items-center justify-between gap-3 rounded-xl border border-amber-200 bg-[#2a140c] px-4 text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+        >
+          <span>
+            <span className="block" style={EXHIBITION_PLATE_TYPE}>Enter the twelve halls</span>
+            <span className="mt-1 block text-amber-100/85" style={EXHIBITION_PLATE_TYPE}>Fire is first. FILM-0201 is the way in.</span>
           </span>
           <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" aria-hidden="true" />
         </Link>

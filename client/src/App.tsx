@@ -52,6 +52,7 @@ const BridgeHub = lazy(() => import("./pages/BridgeHub"));
 const Resources = lazy(() => import("./pages/Resources"));
 const ExplorerSelect = lazy(() => import("./pages/ExplorerSelect"));
 const DungeonCrawl = lazy(() => import("./pages/DungeonCrawl"));
+const HallWalk = lazy(() => import("./pages/HallWalk"));
 const GreyMatter = lazy(() => import("./pages/GreyMatter"));
 const AppraisalQuestionnaire = lazy(() => import("./pages/AppraisalQuestionnaire"));
 const Prologue = lazy(() => import("./pages/Prologue"));
@@ -140,6 +141,7 @@ function QuestRoutes() {
         <Route path={"/admin/igo"} component={IgoAdmin} />
         <Route path={"/exhibition"} component={IGOUmbrella} />
         <Route path={"/portal/close"} component={ExhibitionClose} />
+        <Route path={"/portal/walk"} component={HallWalk} />
         <Route path={"/portal"} component={ExhibitionPortal} />
         <Route path={"/404"} component={NotFound} />
         <Route component={NotFound} />

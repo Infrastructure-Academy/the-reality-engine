@@ -14,6 +14,7 @@ import {
 } from "@/lib/doorFilmPlayback";
 import { beginPortalTeaserFromGesture } from "@/lib/portalTeaser";
 import { PORTAL_PATH } from "@shared/exhibitionPortal";
+import { WALK_PATH } from "@shared/hallPlan";
 import {
   exploreIntro,
   filmsForDoor,
@@ -115,6 +116,20 @@ export function DoorFilmBay({
         <span>
           <span className="block font-heading tracking-wide" style={EXHIBITION_PLATE_TYPE}>Exhibition portal</span>
           <span className="mt-1 block text-xs text-amber-100/85">Episode 1 · Earthbound Foundations — The Lineage. Planet at zero, the issued film, and 13 halls.</span>
+        </span>
+        <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" aria-hidden="true" />
+      </Link>
+      <Link
+        href={WALK_PATH}
+        data-testid="door-enter-halls"
+        onPointerDown={() => {
+          void import("@/pages/HallWalk");
+        }}
+        className="mb-3 flex min-h-14 w-full touch-manipulation items-center justify-between gap-3 rounded-xl border border-amber-200 bg-[#2a140c] px-4 py-3 text-left text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+      >
+        <span>
+          <span className="block" style={EXHIBITION_PLATE_TYPE}>Enter the twelve halls</span>
+          <span className="mt-1 block text-xs text-amber-100/85">Fire is first. Walk the floor plan.</span>
         </span>
         <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" aria-hidden="true" />
       </Link>
