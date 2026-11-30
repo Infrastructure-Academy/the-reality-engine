@@ -273,7 +273,12 @@ describe("exhibition portal first cut", () => {
     expect(isPortalDoorHref("/")).toBe(false);
     expect(opening).toContain("portal-teaser-slot");
     expect(opening).toContain("beginPortalTeaserFromGesture");
+    expect(opening).toContain("onClick={() => hearTeaser()}");
     expect(opening).toContain("Tap to hear the film");
+    expect(opening).toContain('data-playing="true"');
+    expect(bed).toContain('notify(node.muted ? "picture" : "audible")');
+    expect(bed).not.toContain("tapLock");
+    expect(bed).not.toContain("node.load()");
     expect(opening).not.toContain("video.play()");
     expect(opening).toContain("The whole exhibition");
     expect(opening).toContain("Halls 1 to 12, connected");

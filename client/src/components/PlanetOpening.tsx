@@ -5,7 +5,7 @@ import { FirePit } from "@/components/FirePit";
 import { EXHIBITION_OPENING_TYPE } from "@/components/ExplorerVideo";
 import { beginHallStoryForPath } from "@/lib/hallStory";
 import { beginFireBedFromGesture } from "@/lib/firePlayback";
-import { beginPortalTeaserFromGesture, keepPictureMoving, pausePortalTeaser, setPortalTeaserSlot, subscribePortalTeaserFace, type TeaserFace } from "@/lib/portalTeaser";
+import { beginPortalTeaserFromGesture, pausePortalTeaser, setPortalTeaserSlot, silencePortalTeaser, subscribePortalTeaserFace, unmutePortalTeaser, type TeaserFace } from "@/lib/portalTeaser";
 
 /**
  * Episode 1 opening. The teaser plays the whole exhibition as you arrive:
@@ -172,9 +172,7 @@ export function PlanetOpening({
   const [moreHalls, setMoreHalls] = useState(true);
 
   function hearTeaser() {
-    void beginPortalTeaserFromGesture().then((ok) => {
-      if (!ok) keepPictureMoving();
-    });
+    void beginPortalTeaserFromGesture();
   }
 
   function syncHallPeek() {
@@ -196,7 +194,7 @@ export function PlanetOpening({
 
   useEffect(() => subscribePortalTeaserFace((next) => {
     setFace(next);
-    if (next === "audible") setSilenced(false);
+    setSilenced(next !== "audible");
   }), []);
 
   useEffect(() => {
@@ -348,19 +346,43 @@ export function PlanetOpening({
         </div>
       </div>
       {below}
-      {face === "blocked" ? (
+      {face === "audible" ? (
         <button
           type="button"
           data-testid="portal-hear-teaser"
-          onPointerDown={() => {
-            hearTeaser();
+          data-playing="true"
+          onClick={() => silencePortalTeaser()}
+          aria-label="Silence the film"
+          className="block w-full touch-manipulation px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          style={EXHIBITION_OPENING_TYPE}
+        >
+          Sound
+        </button>
+      ) : face === "picture" ? (
+        <button
+          type="button"
+          data-testid="portal-hear-teaser"
+          data-playing="true"
+          onClick={() => {
+            void unmutePortalTeaser();
           }}
+          aria-label="Hear the film"
+          className="block w-full touch-manipulation px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          style={EXHIBITION_OPENING_TYPE}
+        >
+          Hear
+        </button>
+      ) : (
+        <button
+          type="button"
+          data-testid="portal-hear-teaser"
+          onClick={() => hearTeaser()}
           className="block w-full touch-manipulation px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
           style={EXHIBITION_OPENING_TYPE}
         >
           Tap to hear the film
         </button>
-      ) : null}
+      )}
       <div className="overflow-hidden rounded-2xl border border-amber-200/35 bg-[#070b16]">
         <div className="relative">
           <div ref={slotRef} data-testid="portal-teaser-slot" />
@@ -377,12 +399,10 @@ export function PlanetOpening({
                   const node = document.getElementById("portal-teaser-bed");
                   if (!(node instanceof HTMLVideoElement)) return;
                   if (node.muted || node.paused) {
-                    setSilenced(false);
-                    hearTeaser();
+                    void unmutePortalTeaser();
                     return;
                   }
-                  node.muted = true;
-                  setSilenced(true);
+                  silencePortalTeaser();
                 }}
                 aria-label={silenced ? "Hear the film" : "Silence the film"}
                 className="inline-flex h-11 min-w-11 touch-manipulation items-center justify-center rounded-full border border-amber-200/40 bg-black/50 px-3 font-heading text-xs text-amber-50"

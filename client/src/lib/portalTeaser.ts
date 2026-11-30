@@ -5,13 +5,11 @@ import { declareStoryPlayback } from "@/lib/storyAudio";
 /** One element for the life of the app, so the opening tap can start the teaser. */
 export const PORTAL_TEASER_ID = "portal-teaser-bed";
 
-export type TeaserFace = "pending" | "audible" | "blocked";
+export type TeaserFace = "pending" | "audible" | "picture" | "blocked";
 
 let gestureAttempt: Promise<boolean> | null = null;
 /** True after a real tap has already called play(). A cold visit stays false. */
 let gestureSeen = false;
-/** Ignores the click that follows the pointerdown of the same tap. */
-let tapLock = 0;
 let slot: HTMLElement | null = null;
 const faceListeners = new Set<(face: TeaserFace) => void>();
 let faceNow: TeaserFace = "pending";
@@ -49,6 +47,41 @@ function audible(node: HTMLVideoElement): boolean {
   return !node.paused && !node.muted;
 }
 
+function arm(node: HTMLVideoElement): void {
+  node.loop = true;
+  node.playsInline = true;
+  node.setAttribute("playsinline", "");
+  node.setAttribute("webkit-playsinline", "");
+  if (node.ended) node.currentTime = 0;
+}
+
+/** Picture moving is a playing state, including when the browser withheld sound. */
+function mark(node: HTMLVideoElement): boolean {
+  if (node.paused) {
+    notify("blocked");
+    return false;
+  }
+  notify(node.muted ? "picture" : "audible");
+  return true;
+}
+
+function playMuted(node: HTMLVideoElement): Promise<boolean> {
+  node.muted = true;
+  const pending = node.play();
+  return Promise.resolve(pending).then(() => mark(node)).catch(() => {
+    notify("blocked");
+    return false;
+  });
+}
+
+function track(done: Promise<boolean>): Promise<boolean> {
+  gestureAttempt = done;
+  void done.finally(() => {
+    if (gestureAttempt === done) gestureAttempt = null;
+  });
+  return done;
+}
+
 /**
  * Start FILM-0126 in the same tap that opens /portal.
  * A later effect must not call play() again: that second call is outside the
@@ -59,48 +92,57 @@ export function beginPortalTeaserFromGesture(): Promise<boolean> {
   gestureSeen = true;
   if (!node) return Promise.resolve(false);
   declareStoryPlayback();
-  if (audible(node)) return Promise.resolve(true);
+  if (audible(node)) {
+    notify("audible");
+    return Promise.resolve(true);
+  }
   // A second event from the same tap must not start another play().
   // That second call was unmuting again and aborting the fallback.
   if (gestureAttempt) return gestureAttempt;
-  if (Date.now() - tapLock < 800) return Promise.resolve(false);
-  tapLock = Date.now();
-  node.loop = true;
-  node.playsInline = true;
-  node.setAttribute("playsinline", "");
-  node.setAttribute("webkit-playsinline", "");
-  if (node.ended) node.currentTime = 0;
-  if (node.networkState === HTMLMediaElement.NETWORK_EMPTY) node.load();
+  // Picture is already moving. Leave it muted until a Hear tap asks for sound.
+  if (!node.paused) {
+    notify("picture");
+    return Promise.resolve(true);
+  }
+  arm(node);
+  // Unmuted play() first, on this call. play() itself fetches. load() would abort it.
+  // The control leaves "Tap to hear the film" in this same turn, before the promise settles.
+  node.muted = false;
+  notify("picture");
+  const unmuted = node.play();
+  const done = Promise.resolve(unmuted)
+    .then(() => (audible(node) ? (notify("audible"), true) : playMuted(node)))
+    .catch(() => playMuted(node));
+  return track(done);
+}
 
-  const start = (muted: boolean) => {
-    node.muted = muted;
-    const pending = node.play();
-    return pending ?? Promise.resolve();
-  };
+/** Silence a film that is already playing. The picture keeps moving. */
+export function silencePortalTeaser(): void {
+  const node = video();
+  if (!node) return;
+  node.muted = true;
+  notify(node.paused ? "blocked" : "picture");
+}
 
-  const done = start(false)
-    .then(() => audible(node))
-    .catch(() => false)
-    .then((sound) => {
-      if (sound) {
-        notify("audible");
-        return true;
-      }
-      return start(true)
-        .then(() => {
-          notify(audible(node) ? "audible" : "blocked");
-          return audible(node);
-        })
-        .catch(() => {
-          notify("blocked");
-          return false;
-        });
-    });
-  gestureAttempt = done;
-  void done.finally(() => {
-    if (gestureAttempt === done) gestureAttempt = null;
-  });
-  return done;
+/** A later Hear tap, after the picture is already moving. Same unmuted-then-muted order. */
+export function unmutePortalTeaser(): Promise<boolean> {
+  const node = video();
+  gestureSeen = true;
+  if (!node) return Promise.resolve(false);
+  declareStoryPlayback();
+  if (audible(node)) {
+    notify("audible");
+    return Promise.resolve(true);
+  }
+  if (gestureAttempt) return gestureAttempt;
+  arm(node);
+  node.muted = false;
+  notify("picture");
+  const unmuted = node.play();
+  const done = Promise.resolve(unmuted)
+    .then(() => (audible(node) ? (notify("audible"), true) : playMuted(node)))
+    .catch(() => playMuted(node));
+  return track(done);
 }
 
 /**
@@ -127,11 +169,15 @@ export function claimPortalArrival(): Promise<boolean> {
 export function keepPictureMoving(): void {
   const node = video();
   if (!node || audible(node)) return;
+  if (!node.paused) {
+    notify("picture");
+    return;
+  }
   node.muted = true;
   node.loop = true;
   const pending = node.play();
-  if (pending) pending.catch(() => undefined);
-  notify("blocked");
+  const settled = pending ?? Promise.resolve();
+  void Promise.resolve(settled).then(() => mark(node)).catch(() => notify("blocked"));
 }
 
 export function pausePortalTeaser(): void {
