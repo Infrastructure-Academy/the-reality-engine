@@ -135,10 +135,22 @@ describe("twelve-hall walk", () => {
 
     expect(WALK_PATH).toBe("/portal/walk");
     expect(source("client/src/App.tsx")).toContain('path={"/portal/walk"}');
-    expect(source("client/src/pages/ExhibitionPortal.tsx")).toContain('data-testid="portal-enter-halls"');
-    expect(source("client/src/pages/ExhibitionPortal.tsx")).toContain('data-testid="portal-hear-film"');
-    expect(source("client/src/pages/ExhibitionPortal.tsx")).toContain('data-testid="portal-manuscript"');
-    expect(source("client/src/pages/ExhibitionPortal.tsx")).not.toContain("ExhibitionWalk");
+    const portal = source("client/src/pages/ExhibitionPortal.tsx");
+    const walkFirst = source("client/src/components/PortalWalkFirst.tsx");
+    expect(portal).toContain("<PortalWalkFirst");
+    expect(walkFirst).toContain('data-testid="portal-walk-first"');
+    expect(portal.indexOf("<PortalWalkFirst")).toBeLessThan(portal.indexOf('data-testid="portal-manuscript"'));
+    expect(portal.indexOf('data-testid="portal-manuscript"')).toBeLessThan(portal.indexOf('data-testid="portal-cut-line"'));
+    expect(portal).toContain("The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.");
+    expect(walkFirst).toContain('data-testid="portal-enter-halls"');
+    expect(walkFirst).toContain('data-testid="portal-hear-voice"');
+    expect(walkFirst).toContain("Hear the recorded voice");
+    expect(walkFirst).toContain("mountHallWalk");
+    expect(walkFirst).not.toContain("new WebGLRenderer");
+    expect(walkFirst).not.toContain("ExhibitionWalk");
+    expect(portal).toContain('data-testid="portal-hear-film"');
+    expect(portal).toContain('data-testid="portal-manuscript"');
+    expect(portal).not.toContain("ExhibitionWalk");
     expect(source("client/src/pages/Home.tsx")).toContain('data-testid="home-enter-halls"');
     expect(source("client/src/components/DoorFilmBay.tsx")).toContain('data-testid="door-enter-halls"');
     expect(source("client/src/pages/HallWalk.tsx")).toContain("EXHIBITION_PLATE_TYPE");
