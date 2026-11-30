@@ -312,34 +312,35 @@ export function PlanetOpening({
           <span className="text-lg leading-none">0</span>
           <span className="mt-0.5 text-center text-[10px] leading-none">Planetary Engine</span>
         </button>
-        <div className="relative min-w-0 flex-1" style={{ containerType: "inline-size" }}>
-          <div
-            data-testid="portal-hall-row"
-            aria-label="Halls. Scroll sideways for later halls. The last card is the epilogue, not a thirteenth hall."
-            onScroll={syncHallPeek}
-            className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain"
-          >
-            <div className="flex w-max items-end gap-1 pe-10">
-              {halls.map((hall, index) => (
-                <HallSlot
-                  key={hall.id}
-                  hall={hall}
-                  index={index}
-                  height={48}
-                  shaftRefs={shaftRefs}
-                  onReturn={onReturn}
-                />
-              ))}
+        <div className="flex min-w-0 flex-1 items-stretch gap-0.5">
+          <div className="min-w-0 flex-1" style={{ containerType: "inline-size" }}>
+            <div
+              data-testid="portal-hall-row"
+              aria-label="Halls. Scroll sideways for later halls. The last card is the epilogue, not a thirteenth hall."
+              onScroll={syncHallPeek}
+              className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain"
+            >
+              <div className="flex w-max items-end gap-1 pe-1">
+                {halls.map((hall, index) => (
+                  <HallSlot
+                    key={hall.id}
+                    hall={hall}
+                    index={index}
+                    height={48}
+                    shaftRefs={shaftRefs}
+                    onReturn={onReturn}
+                  />
+                ))}
+              </div>
             </div>
           </div>
-          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#050912] via-[#050912]/85 to-transparent" />
           {moreHalls ? (
             <button
               type="button"
               data-testid="portal-hall-more"
               aria-label="Later halls"
               onClick={revealLaterHalls}
-              className="absolute right-0 top-1/2 z-10 flex h-11 w-8 -translate-y-1/2 touch-manipulation items-center justify-center text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+              className="flex w-7 shrink-0 touch-manipulation items-center justify-center text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
             >
               <span aria-hidden className="text-2xl leading-none">›</span>
             </button>
