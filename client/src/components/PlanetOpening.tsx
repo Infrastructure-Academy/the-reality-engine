@@ -74,12 +74,12 @@ function HallMark({
   onReturn: (id: string) => void;
 }) {
   const className =
-    "flex h-full w-full flex-col items-center justify-center rounded-md border border-amber-200/70 bg-[#102033] px-0.5 py-0.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200";
+    "portal-hall-medallion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200";
   const label = `${hall.number}. ${hall.name}. ${hall.plate}. ${hall.href === CLOSE_PATH ? "Opens the epilogue." : hall.href ? "Opens the live hall." : "Returns you to the floor."}`;
   const body = (
     <>
-      <span className="font-heading text-sm leading-none text-amber-50">{hall.number}</span>
-      <span className="mt-1 block px-0.5 font-heading text-[10px] leading-tight text-amber-50">{hall.name}</span>
+      <span className="portal-hall-medallion-num">{hall.number}</span>
+      <span className="portal-hall-medallion-name">{hall.name}</span>
     </>
   );
   if (hall.href) {
@@ -123,7 +123,7 @@ function HallSlot({
       ref={(node) => {
         shaftRefs.current[index] = node;
       }}
-      className="w-[calc((100cqw-1.5rem)/5)] shrink-0 touch-pan-x"
+      className="portal-hall-slot shrink-0 touch-pan-x"
       style={{ height }}
     >
       <HallMark hall={hall} onReturn={onReturn} />
@@ -305,10 +305,10 @@ export function PlanetOpening({
           data-face="quiet"
           onClick={onReset}
           aria-label="0. The planet. Planetary Engine. Boundary-condition reset to explore."
-          className="flex h-10 w-[4.6rem] shrink-0 touch-manipulation flex-col items-center justify-center rounded-full border border-amber-100/50 bg-[#07111c] px-1 font-heading text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          className="portal-hall-medallion portal-hall-medallion-zero touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
         >
-          <span className="text-lg leading-none">0</span>
-          <span className="mt-0.5 text-center text-[10px] leading-none">Planetary Engine</span>
+          <span className="portal-hall-medallion-num">0</span>
+          <span className="portal-hall-medallion-name">Planetary Engine</span>
         </button>
         <div className="flex min-w-0 flex-1 items-stretch gap-0.5">
           <div className="min-w-0 flex-1" style={{ containerType: "inline-size" }}>
@@ -324,7 +324,7 @@ export function PlanetOpening({
                     key={hall.id}
                     hall={hall}
                     index={index}
-                    height={40}
+                    height={64}
                     shaftRefs={shaftRefs}
                     onReturn={onReturn}
                   />
@@ -413,7 +413,7 @@ export function PlanetOpening({
           </div>
         </div>
       </div>
-      <p data-testid="portal-beat" className="mt-2 text-center text-sm leading-snug text-amber-50">
+      <p data-testid="portal-beat" className="mt-0 text-center text-sm leading-snug text-amber-50">
         {BEAT_LINE[beat]}
       </p>
       {dock ? <div className="px-1 pt-3">{dock}</div> : null}

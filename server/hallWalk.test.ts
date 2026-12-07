@@ -145,6 +145,8 @@ describe("twelve-hall walk", () => {
     expect(walkFirst).toContain('data-testid="portal-enter-halls"');
     expect(walkFirst).toContain('data-testid="portal-hear-voice"');
     expect(walkFirst).toContain("Hear the recorded voice");
+    expect(walkFirst).toContain("It does not start the recorded voice");
+    expect(walkFirst).not.toContain("if (down) startVoice()");
     expect(walkFirst).toContain("mountHallWalk");
     expect(walkFirst).not.toContain("new WebGLRenderer");
     expect(walkFirst).not.toContain("ExhibitionWalk");
