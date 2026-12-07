@@ -26,7 +26,9 @@ function loadWalk() {
 /**
  * The live twelve-hall walk, on the portal's first screen.
  * Same mount, same film, same recorded voice as /portal/walk.
- * A cold visit does not start that voice. A tap does.
+ * A cold visit does not start that voice.
+ * A tap on “Hear the recorded voice” does.
+ * Holding a move control walks. It does not start the recorded voice.
  */
 export function PortalWalkFirst() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -134,9 +136,17 @@ export function PortalWalkFirst() {
     };
   }, [startVoice]);
 
+  const unlockPicture = useCallback(() => {
+    const film = filmRef.current;
+    if (!film || !film.paused) return;
+    if (film.dataset.walkGesture === "on" || !film.muted) return;
+    film.muted = true;
+    void film.play().catch(() => undefined);
+  }, []);
+
   const press = (control: (typeof CONTROLS)[number][0], down: boolean) => {
     handleRef.current?.hold(control, down);
-    if (down) startVoice();
+    if (down) unlockPicture();
   };
 
   return (
@@ -144,12 +154,12 @@ export function PortalWalkFirst() {
       data-testid="portal-walk-first"
       data-sound={sound}
       aria-label={wayIn}
-      className="portal-walk-first flex flex-col bg-[#07060a] text-amber-50"
+      className="portal-walk-first flex flex-col bg-[#071422] text-amber-50"
     >
       <div className="flex shrink-0 items-center px-1">
         <Link
           href="/"
-          className="inline-flex touch-manipulation items-center py-0 text-sm leading-tight text-amber-100 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          className="inline-flex touch-manipulation items-center py-0 font-heading text-sm leading-tight text-[#f6e7c1] underline decoration-[#e2c78a]/50 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
         >
           Back to the landing
         </Link>
@@ -161,6 +171,7 @@ export function PortalWalkFirst() {
       ) : (
         <div className="relative min-h-0 w-full flex-1">
           <canvas ref={canvasRef} data-testid="portal-walk-canvas" className="absolute inset-0 h-full w-full" />
+          <div className="portal-stage-frame pointer-events-none absolute inset-0" aria-hidden="true" />
         </div>
       )}
       <div className="grid shrink-0 grid-cols-3 gap-2 px-2 pb-2 pt-2">
@@ -169,7 +180,7 @@ export function PortalWalkFirst() {
             key={control}
             type="button"
             data-testid={`portal-walk-${control}`}
-            className="min-h-12 touch-manipulation rounded-xl border border-amber-200/50 bg-[#1a140f] px-2 text-amber-50"
+            className="portal-gold-control portal-move-control min-h-12 touch-manipulation rounded-xl px-1"
             onPointerDown={(event) => {
               event.currentTarget.setPointerCapture(event.pointerId);
               press(control, true);
@@ -186,7 +197,7 @@ export function PortalWalkFirst() {
           data-sound={sound}
           aria-pressed={sound === "on"}
           onClick={() => startVoice()}
-          className="col-span-3 min-h-12 touch-manipulation rounded-xl border border-amber-200 bg-amber-300/15 px-2 text-amber-50"
+          className="portal-gold-control portal-gold-control-primary col-span-3 min-h-12 touch-manipulation rounded-xl px-2"
           style={EXHIBITION_PLATE_TYPE}
         >
           {sound === "on"
@@ -201,7 +212,7 @@ export function PortalWalkFirst() {
           onPointerDown={() => {
             void import("@/pages/HallWalk");
           }}
-          className="col-span-3 inline-flex min-h-12 touch-manipulation items-center justify-center rounded-xl border border-amber-200 bg-amber-300/20 px-3 text-center text-amber-50"
+          className="portal-gold-control portal-gold-control-primary col-span-3 inline-flex min-h-12 touch-manipulation items-center justify-center rounded-xl px-3 text-center"
           style={EXHIBITION_PLATE_TYPE}
         >
           Enter the twelve halls

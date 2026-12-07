@@ -61,29 +61,51 @@ export type HallWalkOptions = {
 
 type Change = { zoneId: string; notice: string | null };
 
-function stoneTexture(): CanvasTexture {
+function parseHex(hex: string): [number, number, number] {
+  const h = hex.replace("#", "");
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+function mixHex(hex: string, toward: [number, number, number], amount: number): string {
+  const [r, g, b] = parseHex(hex);
+  const channel = (from: number, to: number) => Math.round(from + (to - from) * amount);
+  const byte = (value: number) => value.toString(16).padStart(2, "0");
+  return `#${byte(channel(r, toward[0]))}${byte(channel(g, toward[1]))}${byte(channel(b, toward[2]))}`;
+}
+
+/** Navy gallery stone with the plate's gold ruling. The hall tint stays in the mix. */
+function galleryTexture(hex: string, ceiling = false): CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
+  canvas.width = 128;
+  canvas.height = 128;
   const pen = canvas.getContext("2d");
-  if (!pen) return new CanvasTexture(canvas);
-  pen.fillStyle = "#d9cbb8";
-  pen.fillRect(0, 0, 64, 64);
-  pen.strokeStyle = "rgba(20,12,8,0.55)";
-  pen.lineWidth = 2;
-  pen.strokeRect(1, 1, 30, 30);
-  pen.strokeRect(32, 1, 31, 30);
-  pen.strokeRect(1, 32, 30, 31);
-  pen.strokeRect(32, 32, 31, 31);
-  for (let i = 0; i < 28; i += 1) {
-    pen.fillStyle = `rgba(40,24,12,${0.15 + (i % 5) * 0.05})`;
-    pen.fillRect((i * 17) % 60, (i * 13) % 60, 7, 5);
-  }
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   texture.wrapS = RepeatWrapping;
   texture.wrapT = RepeatWrapping;
-  texture.repeat.set(0.35, 0.35);
+  texture.repeat.set(0.22, 0.22);
+  if (!pen) return texture;
+  const navy: [number, number, number] = ceiling ? [6, 12, 24] : [10, 22, 42];
+  pen.fillStyle = mixHex(hex, navy, ceiling ? 0.88 : 0.62);
+  pen.fillRect(0, 0, 128, 128);
+  pen.fillStyle = mixHex(hex, [226, 199, 138], 0.35);
+  for (let i = 0; i < 16; i += 1) {
+    pen.globalAlpha = ceiling ? 0.04 : 0.09;
+    pen.fillRect((i * 29) % 118, (i * 19) % 118, 16, 9);
+  }
+  pen.globalAlpha = 1;
+  pen.strokeStyle = ceiling ? "rgba(226, 199, 138, 0.28)" : "rgba(226, 199, 138, 0.78)";
+  pen.lineWidth = 2;
+  pen.strokeRect(1.5, 1.5, 61, 61);
+  pen.strokeRect(65.5, 1.5, 61, 61);
+  pen.strokeRect(1.5, 65.5, 61, 61);
+  pen.strokeRect(65.5, 65.5, 61, 61);
+  pen.lineWidth = 1;
+  pen.strokeStyle = ceiling ? "rgba(226, 199, 138, 0.16)" : "rgba(226, 199, 138, 0.4)";
+  pen.strokeRect(8, 8, 48, 48);
+  pen.strokeRect(72, 8, 48, 48);
+  pen.strokeRect(8, 72, 48, 48);
+  pen.strokeRect(72, 72, 48, 48);
   return texture;
 }
 
@@ -113,11 +135,19 @@ export function mountHallWalk(
   const world = buildWorld();
   let body: WalkBody = spawnBody(world);
   const scene = new Scene();
-  scene.background = new Color(0x07060a);
-  scene.fog = new FogExp2(0x1a120e, 0.0045);
-  scene.add(new HemisphereLight(0xffe2c4, 0x3a2414, 1.15));
+  scene.background = new Color(0x071422);
+  scene.fog = new FogExp2(0x0c1c33, 0.0036);
+  scene.add(new HemisphereLight(0xd5e0f0, 0x1a140c, 0.9));
 
-  const texture = stoneTexture();
+  const textureCache = new Map<string, CanvasTexture>();
+  const textureFor = (hex: string, ceiling = false) => {
+    const key = `${ceiling ? "c" : "f"}:${hex.toLowerCase()}`;
+    const cached = textureCache.get(key);
+    if (cached) return cached;
+    const texture = galleryTexture(hex, ceiling);
+    textureCache.set(key, texture);
+    return texture;
+  };
   const groups = new Map<string, BufferGeometry[]>();
   for (const solid of planSolids(world)) {
     const sx = Math.max(0.05, solid.max[0] - solid.min[0]);
@@ -138,7 +168,12 @@ export function mountHallWalk(
     const merged = mergeGeometries(geos, false);
     geos.forEach((geo) => geo.dispose());
     if (!merged) continue;
-    const material = new MeshLambertMaterial({ color, map: texture });
+    const ceiling = color.toLowerCase() === "#4a4036";
+    const wall = color.toLowerCase() === "#b7a28a";
+    const material = new MeshLambertMaterial({
+      color: "#ffffff",
+      map: textureFor(wall ? "#9aabbf" : color, ceiling),
+    });
     materials.push(material);
     scene.add(new Mesh(merged, material));
   }
@@ -146,28 +181,30 @@ export function mountHallWalk(
   const { x: hx, z: hz, r } = world.holodeck;
   const drum = new Mesh(
     new CylinderGeometry(r, r, 0.35, 28),
-    new MeshLambertMaterial({ color: "#2a3348", map: texture }),
+    new MeshLambertMaterial({ color: "#ffffff", map: textureFor("#2a3348") }),
   );
   drum.position.set(hx, 0.42, hz);
   scene.add(drum);
   materials.push(drum.material);
 
-  const guide = new Mesh(new BoxGeometry(3.2, 6.2, 2.2), new MeshLambertMaterial({ color: "#6a4424" }));
+  const guide = new Mesh(new BoxGeometry(3.2, 6.2, 2.2), new MeshLambertMaterial({ color: "#14243c" }));
   guide.position.set(74, 3.4, -84);
   const head = new Mesh(new SphereGeometry(0.95, 12, 10), new MeshLambertMaterial({ color: "#f0e2cc" }));
   head.position.set(74, 7.2, -84);
   const beard = new Mesh(new BoxGeometry(1.1, 1.4, 0.5), new MeshLambertMaterial({ color: "#f7f4ef" }));
   beard.position.set(74, 6.3, -83.2);
-  const hat = new Mesh(new ConeGeometry(1.15, 2.1, 8), new MeshLambertMaterial({ color: "#7a5a28" }));
+  const hat = new Mesh(new ConeGeometry(1.15, 2.1, 8), new MeshLambertMaterial({ color: "#e2c78a" }));
   hat.position.set(74, 8.8, -84);
-  const armL = new Mesh(new BoxGeometry(3.4, 0.55, 0.55), new MeshLambertMaterial({ color: "#6a4424" }));
+  const armL = new Mesh(new BoxGeometry(3.4, 0.55, 0.55), new MeshLambertMaterial({ color: "#1a314c" }));
   armL.position.set(70.2, 5.6, -84);
   armL.rotation.z = 0.5;
-  const armR = new Mesh(new BoxGeometry(3.4, 0.55, 0.55), new MeshLambertMaterial({ color: "#6a4424" }));
+  const armR = new Mesh(new BoxGeometry(3.4, 0.55, 0.55), new MeshLambertMaterial({ color: "#1a314c" }));
   armR.position.set(77.8, 5.6, -84);
   armR.rotation.z = -0.5;
   scene.add(guide, head, beard, hat, armL, armR);
 
+  const frameMat = new MeshBasicMaterial({ color: 0xe2c78a });
+  materials.push(frameMat);
   const doorColors: Record<string, number> = {
     "door-red": 0xff2a2a,
     "door-purple": 0xb44cff,
@@ -177,11 +214,16 @@ export function mountHallWalk(
   for (const [id, color] of Object.entries(doorColors)) {
     const bounds = zoneBounds(world, id);
     if (!bounds) continue;
-    const slab = new Mesh(new BoxGeometry(1.2, 8, 6), new MeshBasicMaterial({ color }));
-    slab.position.set((bounds.x0 + bounds.x1) / 2, 4.2, (bounds.z0 + bounds.z1) / 2);
-    scene.add(slab);
+    const x = (bounds.x0 + bounds.x1) / 2;
+    const z = (bounds.z0 + bounds.z1) / 2;
+    const trim = new Mesh(new BoxGeometry(1.7, 8.7, 6.6), frameMat);
+    trim.position.set(x, 4.2, z);
+    const slabMat = new MeshBasicMaterial({ color, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    const slab = new Mesh(new BoxGeometry(1.15, 7.5, 5.5), slabMat);
+    slab.position.set(x, 4.2, z);
+    materials.push(slabMat);
+    scene.add(trim, slab);
   }
-  const frameMat = new MeshBasicMaterial({ color: 0x39fff2 });
   const leftPost = new Mesh(new BoxGeometry(0.7, 9, 0.7), frameMat);
   leftPost.position.set(54.4, 4.5, -56);
   const rightPost = new Mesh(new BoxGeometry(0.7, 9, 0.7), frameMat);
@@ -192,20 +234,24 @@ export function mountHallWalk(
 
   for (const z of [-164, -142, -122]) {
     for (const x of [50.2, 61.8]) {
-      const torch = new Mesh(new ConeGeometry(0.28, 0.9, 6), new MeshBasicMaterial({ color: 0xffa040 }));
+      const torch = new Mesh(new ConeGeometry(0.28, 0.9, 6), new MeshBasicMaterial({ color: 0xffc56a }));
       torch.position.set(x, 5.2, z);
       scene.add(torch);
     }
   }
+  const niche = new MeshLambertMaterial({ color: "#102033" });
+  materials.push(niche);
   for (const z of [-160, -140, -120]) {
-    const cyan = new Mesh(new BoxGeometry(0.2, 5, 6), new MeshBasicMaterial({ color: 0x35fff0 }));
-    cyan.position.set(49.3, 5, z);
-    const green = new Mesh(new BoxGeometry(0.2, 5, 6), new MeshBasicMaterial({ color: 0x39ff6a }));
-    green.position.set(62.7, 5, z);
-    scene.add(cyan, green);
+    for (const x of [49.3, 62.7]) {
+      const trim = new Mesh(new BoxGeometry(0.46, 6.6, 7.6), frameMat);
+      trim.position.set(x, 5, z);
+      const recess = new Mesh(new BoxGeometry(0.52, 5.8, 6.7), niche);
+      recess.position.set(x, 5, z);
+      scene.add(trim, recess);
+    }
   }
 
-  const pit = new Mesh(new CylinderGeometry(4.4, 4.8, 1.1, 16), new MeshLambertMaterial({ color: "#6a4830" }));
+  const pit = new Mesh(new CylinderGeometry(4.4, 4.8, 1.1, 16), new MeshLambertMaterial({ color: "#c4a574" }));
   pit.position.set(25, 0.85, 23);
   const flames = [0, 1, 2].map((index) => {
     const flame = new Mesh(
@@ -219,7 +265,7 @@ export function mountHallWalk(
   const fireLight = new PointLight(0xff6a20, 2.4, 36, 2);
   fireLight.position.set(25, 3.2, 23);
   scene.add(fireLight);
-  const playerLight = new PointLight(0xffc080, 2.8, 70, 2);
+  const playerLight = new PointLight(0xffd7a0, 2.2, 70, 2);
   scene.add(playerLight);
   for (const torch of [
     [56, 5, -150],
@@ -242,7 +288,17 @@ export function mountHallWalk(
   const filmScreen = new Mesh(new PlaneGeometry(10, 5.6), new MeshBasicMaterial({ map: filmTexture }));
   filmScreen.position.set(46, 6.4, -68);
   filmScreen.rotation.y = Math.PI;
-  scene.add(filmScreen);
+  const filmBars = [
+    new Mesh(new BoxGeometry(10.7, 0.16, 0.12), frameMat),
+    new Mesh(new BoxGeometry(10.7, 0.16, 0.12), frameMat),
+    new Mesh(new BoxGeometry(0.16, 5.9, 0.12), frameMat),
+    new Mesh(new BoxGeometry(0.16, 5.9, 0.12), frameMat),
+  ];
+  filmBars[0].position.set(46, 9.28, -68.16);
+  filmBars[1].position.set(46, 3.52, -68.16);
+  filmBars[2].position.set(40.7, 6.4, -68.16);
+  filmBars[3].position.set(51.3, 6.4, -68.16);
+  scene.add(filmScreen, ...filmBars);
 
   const hallVideo = makeVideo("", "hall-walk-hall-film");
   hallVideo.muted = false;
@@ -255,7 +311,7 @@ export function mountHallWalk(
   const camera = new PerspectiveCamera(72, 1, 0.08, 420);
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "default" });
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.setClearColor(0x07060a);
+  renderer.setClearColor(0x071422);
 
   const hold = { forward: 0, back: 0, left: 0, right: 0, lookLeft: 0, lookRight: 0 };
   const stick = { x: 0, y: 0 };
@@ -392,7 +448,7 @@ export function mountHallWalk(
       hallVideo.remove();
       renderer.dispose();
       materials.forEach((material) => material.dispose());
-      texture.dispose();
+      textureCache.forEach((item) => item.dispose());
       filmTexture.dispose();
       hallTexture.dispose();
     },

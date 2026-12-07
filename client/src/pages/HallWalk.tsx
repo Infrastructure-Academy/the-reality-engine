@@ -5,6 +5,19 @@ import { laMenaraPageHref } from "@shared/laMenara";
 import { presentZone } from "@shared/hallPlan";
 import { mountHallWalk, type HallWalkHandle } from "@/walk/mountHallWalk";
 
+function heldLine(text: string) {
+  const token = "Ages 10–12";
+  const at = text.indexOf(token);
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="whitespace-nowrap">{token}</span>
+      {text.slice(at + token.length)}
+    </>
+  );
+}
+
 const CONTROLS = [
   ["forward", "Forward"],
   ["back", "Back"],
@@ -100,14 +113,14 @@ export default function HallWalk() {
     <div
       data-testid="hall-walk"
       data-zone={zoneId}
-      className="fixed inset-0 z-[80] flex flex-col bg-[#07060a] text-amber-50"
+      className="fixed inset-0 z-[80] flex flex-col bg-[#071422] text-amber-50"
       style={{ touchAction: "none" }}
     >
-      <header className="flex shrink-0 items-start gap-2 overflow-visible px-2 pb-3 pt-[max(0.35rem,env(safe-area-inset-top))]">
+      <header className="flex shrink-0 flex-col items-stretch gap-1 overflow-visible px-2 pb-2 pt-[max(0.35rem,env(safe-area-inset-top))] min-[480px]:flex-row min-[480px]:items-start min-[480px]:gap-2 min-[480px]:pb-3">
         <Link
           href="/portal"
           data-testid="hall-walk-back"
-          className="mt-1 inline-flex min-h-11 shrink-0 items-center rounded-lg border border-amber-200/50 px-2 text-amber-50"
+          className="portal-gold-control mt-1 inline-flex min-h-11 shrink-0 items-center self-start rounded-lg px-2"
         >
           Back
         </Link>
@@ -116,7 +129,7 @@ export default function HallWalk() {
             {face.title}
           </h1>
           <p data-testid="hall-walk-detail" className="text-amber-100" style={{ ...EXHIBITION_PLATE_TYPE, overflowWrap: "break-word" }}>
-            {notice ?? face.detail}
+            {heldLine(notice ?? face.detail)}
           </p>
           {face.plate ? (
             <p data-testid="hall-walk-plate" className="text-amber-200/90" style={{ ...EXHIBITION_PLATE_TYPE, overflowWrap: "break-word" }}>
@@ -142,7 +155,10 @@ export default function HallWalk() {
           This browser did not start the 3D walk. The halls are still on this page once WebGL is available.
         </p>
       ) : (
-        <canvas ref={canvasRef} data-testid="hall-walk-canvas" className="min-h-0 w-full flex-1" />
+        <div className="relative min-h-0 w-full flex-1">
+          <canvas ref={canvasRef} data-testid="hall-walk-canvas" className="absolute inset-0 h-full w-full" />
+          <div className="portal-stage-frame pointer-events-none absolute inset-0" aria-hidden="true" />
+        </div>
       )}
       <div className="grid grid-cols-3 gap-2 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
         {CONTROLS.map(([control, label]) => (
@@ -150,7 +166,7 @@ export default function HallWalk() {
             key={control}
             type="button"
             data-testid={`hall-walk-${control}`}
-            className="min-h-12 touch-manipulation rounded-xl border border-amber-200/50 bg-[#1a140f] px-2 text-amber-50"
+            className="portal-gold-control portal-move-control min-h-12 touch-manipulation rounded-xl px-1"
             onPointerDown={(event) => {
               event.currentTarget.setPointerCapture(event.pointerId);
               press(control, true);
@@ -164,7 +180,7 @@ export default function HallWalk() {
         <button
           type="button"
           data-testid="hall-walk-hear"
-          className="col-span-3 min-h-12 touch-manipulation rounded-xl border border-amber-200 bg-amber-300/15 px-2 text-amber-50"
+          className="portal-gold-control portal-gold-control-primary col-span-3 min-h-12 touch-manipulation rounded-xl px-2"
           style={EXHIBITION_PLATE_TYPE}
           onClick={() => handleRef.current?.hear()}
         >

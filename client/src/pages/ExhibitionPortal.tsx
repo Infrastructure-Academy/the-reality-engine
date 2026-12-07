@@ -225,12 +225,12 @@ export default function ExhibitionPortal() {
 
         <PortalWalkFirst />
 
-        <div className="px-1 pt-4">
+        <div className="px-1 pt-1">
           <section aria-label={LA_MENARA_TITLE} data-testid="portal-manuscript">
             <DocumentLink href={LA_MENARA_PUBLIC_SRC} testId="portal-manuscript-file">
               {LA_MENARA_TITLE}
             </DocumentLink>
-            <p className="text-amber-100" style={EXHIBITION_OPENING_TYPE} data-testid="portal-manuscript-pages">
+            <p className="portal-page-line text-amber-100" style={EXHIBITION_OPENING_TYPE} data-testid="portal-manuscript-pages">
               {`${LA_MENARA_PAGES} pages. 28 March 2026.`}
             </p>
             <DocumentLink href={LA_MENARA_SRC} testId="portal-manuscript-same-origin">
