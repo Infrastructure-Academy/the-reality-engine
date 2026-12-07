@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
+import { QuestDoorLinks } from "@/components/QuestDoorLinks";
 import { laMenaraPageHref } from "@shared/laMenara";
 import { presentZone } from "@shared/hallPlan";
 import { mountHallWalk, type HallWalkHandle } from "@/walk/mountHallWalk";
@@ -116,7 +117,10 @@ export default function HallWalk() {
       className="fixed inset-0 z-[80] flex flex-col bg-[#071422] text-amber-50"
       style={{ touchAction: "none" }}
     >
-      <header className="flex shrink-0 flex-col items-stretch gap-1 overflow-visible px-2 pb-2 pt-[max(0.35rem,env(safe-area-inset-top))] min-[480px]:flex-row min-[480px]:items-start min-[480px]:gap-2 min-[480px]:pb-3">
+      <div className="shrink-0 pt-[env(safe-area-inset-top,0px)]">
+        <QuestDoorLinks testId="hall-walk-door-links" />
+      </div>
+      <header className="flex shrink-0 flex-col items-stretch gap-1 overflow-visible px-2 pb-2 pt-1 min-[480px]:flex-row min-[480px]:items-start min-[480px]:gap-2 min-[480px]:pb-3">
         <Link
           href="/portal"
           data-testid="hall-walk-back"
