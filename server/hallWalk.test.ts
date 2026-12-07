@@ -155,6 +155,9 @@ describe("twelve-hall walk", () => {
     expect(portal).not.toContain("ExhibitionWalk");
     expect(source("client/src/pages/Home.tsx")).toContain('data-testid="home-enter-halls"');
     expect(source("client/src/components/DoorFilmBay.tsx")).toContain('data-testid="door-enter-halls"');
+    expect(source("client/src/components/DoorFilmBay.tsx")).toContain("portal-gold-control");
+    expect(source("client/src/pages/ExhibitionPortal.tsx")).toContain("portal-gold-control");
+    expect(source("client/src/pages/ExhibitionPortal.tsx")).toContain("The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.");
     expect(source("client/src/pages/HallWalk.tsx")).toContain("EXHIBITION_PLATE_TYPE");
     expect(source("client/src/pages/HallWalk.tsx")).not.toContain("max-h-[32vh]");
     expect(source("client/src/pages/HallWalk.tsx")).not.toContain("overflow-y-auto");

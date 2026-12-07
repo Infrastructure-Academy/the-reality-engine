@@ -288,13 +288,28 @@
     .mobile-content-pad {
       padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
     }
-    /* The portal's first screen is short. A 44px sticky tab still holds the
+    /* The portal's first screen is short. The sticky tab still holds the
        Exhibition label and leaves the teaser control above it. */
+    body:has([data-testid="portal-cut"]) nav.fixed.bottom-0 > div {
+      height: auto !important;
+      min-height: 2.75rem;
+    }
+    body:has([data-testid="portal-cut"]) nav.fixed.bottom-0 button {
+      height: auto !important;
+      min-height: 2.5rem;
+    }
+  }
+  @media (min-width: 431px) and (max-width: 767px) {
     body:has([data-testid="portal-cut"]) nav.fixed.bottom-0 > div {
       height: 2.75rem !important;
     }
     body:has([data-testid="portal-cut"]) nav.fixed.bottom-0 button {
       height: 2.5rem !important;
+    }
+  }
+  @media (max-width: 430px) {
+    .mobile-content-pad {
+      padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
     }
   }
 
@@ -322,6 +337,11 @@
 
   [data-testid="portal-beat"] {
     scroll-margin-bottom: calc(3.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  @media (max-width: 430px) {
+    [data-testid="portal-beat"] {
+      scroll-margin-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+    }
   }
 
   .portal-stage-frame {
@@ -410,6 +430,11 @@
       height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
       max-height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
       padding-bottom: calc(2.75rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  @media (max-width: 430px) {
+    .portal-walk-first {
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
     }
   }
 

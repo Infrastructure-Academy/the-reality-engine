@@ -383,7 +383,7 @@ export function PlanetOpening({
           Tap to hear the film
         </button>
       )}
-      <div className="relative z-0 -mt-[29px] overflow-hidden rounded-2xl border border-amber-200/35 bg-[#070b16]">
+      <div className="relative z-0 mt-1 overflow-hidden rounded-2xl border border-amber-200/35 bg-[#070b16]">
         <div className="relative">
           <div ref={slotRef} data-testid="portal-teaser-slot" />
           <div className={`pointer-events-none absolute inset-0 ${WASH[beat]}`} data-testid="portal-wash" />

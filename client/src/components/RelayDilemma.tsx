@@ -13,22 +13,20 @@ import { motion, AnimatePresence } from "framer-motion";
 import { RELAY_DILEMMAS, ARCHETYPES, type DilemmaChoice, type RelayDilemma as DilemmaType } from "@shared/relayDilemmas";
 import { RELAYS } from "@shared/gameData";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, Scale, Sparkles, Volume2 } from "lucide-react";
-import { davidSpeak, davidStop, getVoiceEnabled } from "@/hooks/useDavidVoice";
+import { ChevronRight, Scale, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
 interface RelayDilemmaProps {
   relayNumber: number;
   profileId: number | null;
   onComplete: () => void;
-  /** Exhibition halls stay on recorded audio. A dilemma does not use the browser voice. */
+  /** Kept for the hall call site. A dilemma does not use the browser voice. */
   speak?: boolean;
 }
 
-export function RelayDilemmaCard({ relayNumber, profileId, onComplete, speak = true }: RelayDilemmaProps) {
+export function RelayDilemmaCard({ relayNumber, profileId, onComplete }: RelayDilemmaProps) {
   const [phase, setPhase] = useState<"loading" | "dilemma" | "response">("loading");
   const [selectedChoice, setSelectedChoice] = useState<DilemmaChoice | null>(null);
-  const [isNarrating, setIsNarrating] = useState(false);
   const skipFired = useRef(false);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
@@ -89,21 +87,9 @@ export function RelayDilemmaCard({ relayNumber, profileId, onComplete, speak = t
       });
     }
 
-    // DAVID speaks the response
-    if (speak && getVoiceEnabled()) {
-      setIsNarrating(true);
-      setTimeout(() => {
-        davidSpeak(choice.davidResponse, {
-          rate: 0.82,
-          pitch: 0.85,
-          onEnd: () => setIsNarrating(false),
-        });
-      }, 500);
-    }
   };
 
   const handleContinue = () => {
-    davidStop();
     onCompleteRef.current();
   };
 
@@ -201,9 +187,6 @@ export function RelayDilemmaCard({ relayNumber, profileId, onComplete, speak = t
                 <span className="text-[10px] font-bold text-black">D</span>
               </div>
               <span className="text-xs font-mono text-amber-400/80 tracking-wider">DAVID RESPONDS</span>
-              {isNarrating && (
-                <Volume2 className="w-3 h-3 text-amber-400/60 animate-pulse ml-auto" />
-              )}
             </div>
 
             {/* Your choice */}

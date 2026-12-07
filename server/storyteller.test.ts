@@ -173,13 +173,19 @@ describe("fire recording", () => {
     }
     const bar = source("client/src/components/StoryPlayBar.tsx");
     expect(bar).not.toContain("speech.listen(");
-    expect(source("client/src/pages/ExplorerRelay.tsx")).not.toContain("narrateDiscovery");
+    expect(bar).not.toContain("speechSynthesis");
+    expect(bar).not.toContain("SpeechSynthesis");
+    const relay = source("client/src/pages/ExplorerRelay.tsx");
+    expect(relay).not.toContain("narrateDiscovery");
+    expect(relay).not.toContain("useStoryteller");
+    expect(relay).not.toContain("speech={");
+    expect(source("client/src/components/RelayDilemma.tsx")).not.toContain("speechSynthesis");
+    expect(source("client/src/components/RelayDilemma.tsx")).not.toContain("davidSpeak");
     expect(existsSync(new URL("../client/public/audio/relay-1-fire-en.mp3", import.meta.url))).toBe(true);
     expect(bar).not.toMatch(/autoPlay|autoplay/);
     expect(bar).toContain('data-testid="story-play"');
     expect(bar).toContain("min-h-11");
     expect(bar).toContain("onPlaying");
-    const relay = source("client/src/pages/ExplorerRelay.tsx");
     expect(relay).toContain("StoryPlayBar");
     expect(relay).not.toContain("StorytellerControl");
     const home = source("client/src/components/GameModeGates.tsx");

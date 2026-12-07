@@ -111,6 +111,7 @@ describe("quest door lifts", () => {
     const bay = source("client/src/components/DoorFilmBay.tsx");
     expect(bay).toContain("href={PORTAL_PATH}");
     expect(bay).toContain("beginPortalTeaserFromGesture");
+    expect(bay).toContain("portal-gold-control");
     expect(bay).toContain('data-testid="door-exhibition-portal"');
     expect(bay).toContain("Exhibition portal");
     expect(PORTAL_PATH).toBe("/portal");
