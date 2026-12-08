@@ -37,6 +37,7 @@ import {
   planSolids,
   spawnBody,
   stepWalk,
+  turnYawRate,
   zoneBounds,
   type WalkBody,
 } from "@shared/hallPlan";
@@ -408,7 +409,12 @@ export function mountHallWalk(
     const keyStrafe = (keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0) - (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0);
     const forward = Math.max(-1, Math.min(1, hold.forward - hold.back + stick.y + keyForward));
     const strafe = Math.max(-1, Math.min(1, hold.right - hold.left + stick.x + keyStrafe));
-    const yawRate = (hold.lookRight - hold.lookLeft + (keys.has("KeyE") ? 1 : 0) - (keys.has("KeyQ") ? 1 : 0)) * 1.7;
+    const yawRate = turnYawRate({
+      lookLeft: hold.lookLeft,
+      lookRight: hold.lookRight,
+      keyQ: keys.has("KeyQ"),
+      keyE: keys.has("KeyE"),
+    });
     body = applyLook(body, yawRate * dt, 0);
     body = stepWalk(body, { forward, strafe }, dt, world);
     const lookX = body.x + Math.sin(body.yaw) * Math.cos(body.pitch);
@@ -498,6 +504,7 @@ export function mountHallWalk(
       hold[control] = down ? 1 : 0;
     },
     look: (dx, dy) => {
+      // Pointer right is screen-right. Positive yaw is screen-left, so dx is negated.
       body = applyLook(body, -dx * 0.005, -dy * 0.004);
     },
     stick: (x, y) => {
