@@ -54,7 +54,7 @@ describe("exhibition portal first cut", () => {
     expect(app).toContain("ExhibitionPortal");
     expect(app).toContain('path={"/exhibition"} component={IGOUmbrella}');
     expect(app).toContain('path={"/explore/:relayNum"}');
-    expect(home).toContain("<PlayEnter />");
+    expect(home).toContain("<PlayEnter");
     expect(home).toContain('data-testid="home-play-now"');
     expect(home).toContain('href="/explore"');
     expect(home).not.toContain(`href="${PORTAL_PATH}"`);

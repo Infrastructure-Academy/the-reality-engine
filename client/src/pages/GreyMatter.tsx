@@ -13,6 +13,8 @@ import { DoorFilmBay } from "@/components/DoorFilmBay";
 import { SiteHeader } from "@/components/SiteHeader";
 import { useT } from "@/contexts/LanguageContext";
 import { PROGRESS_EVENT, hydrateTotalXp } from "@shared/playerProgress";
+import { rememberEnterPlace } from "@/lib/enterLoop";
+import { EnterObjective } from "@/components/EnterObjective";
 
 // ─── Guest ID ───
 function getGuestId(): string {
@@ -100,6 +102,14 @@ export default function GreyMatter() {
   const t = useT();
   const [, navigate] = useLocation();
   const guestId = useMemo(() => getGuestId(), []);
+  useEffect(() => {
+    rememberEnterPlace({
+      mode: "greymatter",
+      label: "Grey Matter",
+      href: "/explore/greymatter",
+      detail: "Fire · learn the first power",
+    });
+  }, []);
 
   // Profile
   const profileMutation = trpc.profile.getOrCreate.useMutation();
@@ -194,6 +204,9 @@ export default function GreyMatter() {
   return (
     <div className="min-h-screen bg-background text-foreground bg-starfield relative mobile-content-pad">
       <SiteHeader title={t("greymatter.title")} showBack />
+      <div className="container pt-3">
+        <EnterObjective relay="Fire" objective="Learn the first Fire power." action="" />
+      </div>
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-80 h-80 bg-amber-500/8 rounded-full blur-[100px]" />
       </div>
