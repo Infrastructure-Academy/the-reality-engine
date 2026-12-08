@@ -3,23 +3,13 @@ import type { StoryChrome } from "@/lib/storyLocale";
 import { declareStoryPlayback, formatStoryTime } from "@/lib/storyAudio";
 import { fireStoryBed } from "@/lib/firePlayback";
 import { hallStoryElement } from "@/lib/hallStory";
-import { setStorytellerOwnsSpeech, type StoryPhase } from "@/lib/storyteller";
+import { setStorytellerOwnsSpeech } from "@/lib/storyHold";
 
 type BarPhase = "idle" | "starting" | "playing" | "paused";
-
-interface SpeechControls {
-  phase: StoryPhase;
-  available: boolean;
-  listen: () => void;
-  pause: () => void;
-  resume: () => void;
-  stop: () => void;
-}
 
 interface StoryPlayBarProps {
   audioSrc: string | null;
   labels: StoryChrome;
-  speech: SpeechControls;
   /** Slim strip under the Fire pit. Other relays keep the full bar. */
   compact?: boolean;
   /**
@@ -46,7 +36,7 @@ export interface StoryPlayHandle {
  * Other relays wait for Play. The Fire door may call begin() when the door opens.
  */
 export const StoryPlayBar = forwardRef<StoryPlayHandle, StoryPlayBarProps>(function StoryPlayBar({
-  audioSrc, labels, speech, compact = false, handoff = false, storyBed, onTime,
+  audioSrc, labels, compact = false, handoff = false, storyBed, onTime,
 }, ref) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const intent = useRef<"play" | "pause" | "stop">("stop");
@@ -65,10 +55,7 @@ export const StoryPlayBar = forwardRef<StoryPlayHandle, StoryPlayBarProps>(funct
     if (storyBedRef.current === "hall") return hallStoryElement();
     return audioRef.current;
   }
-  const stopSpeech = useRef(speech.stop);
-  stopSpeech.current = speech.stop;
   const [phase, setPhase] = useState<BarPhase>("idle");
-  const [arming, setArming] = useState(false);
   const [notice, setNotice] = useState("");
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -80,7 +67,6 @@ export const StoryPlayBar = forwardRef<StoryPlayHandle, StoryPlayBarProps>(funct
     holdForCard.current = false;
     heldResume.current = false;
     setPhase("idle");
-    setArming(false);
     setNotice("");
     setCurrent(0);
     setDuration(0);
@@ -149,11 +135,9 @@ export const StoryPlayBar = forwardRef<StoryPlayHandle, StoryPlayBarProps>(funct
   }, []);
 
   useEffect(() => {
-    const active = audioSrc
-      ? phase === "starting" || phase === "playing" || phase === "paused"
-      : speech.phase !== "idle" || arming;
+    const active = !!audioSrc && (phase === "starting" || phase === "playing" || phase === "paused");
     setStorytellerOwnsSpeech(active);
-  }, [audioSrc, phase, speech.phase, arming]);
+  }, [audioSrc, phase]);
 
   useEffect(() => {
     if (!audioSrc || phase !== "playing") return;
@@ -190,29 +174,7 @@ export const StoryPlayBar = forwardRef<StoryPlayHandle, StoryPlayBarProps>(funct
     return () => window.clearTimeout(timer);
   }, [audioSrc, phase, labels.playbackFailed]);
 
-  useEffect(() => {
-    if (audioSrc || !arming) return;
-    if (speech.phase === "speaking") {
-      setArming(false);
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      stopSpeech.current();
-      setArming(false);
-      setNotice(labels.playbackFailed);
-    }, 2500);
-    return () => window.clearTimeout(timer);
-  }, [audioSrc, arming, speech.phase, labels.playbackFailed]);
-
-  const shown: BarPhase = audioSrc
-    ? phase
-    : speech.phase === "speaking"
-      ? "playing"
-      : speech.phase === "paused" && !arming
-        ? "paused"
-        : arming
-          ? "starting"
-          : "idle";
+  const shown: BarPhase = phase;
 
   const status = shown === "playing"
     ? labels.playing
@@ -266,7 +228,7 @@ export const StoryPlayBar = forwardRef<StoryPlayHandle, StoryPlayBarProps>(funct
     void begin();
   }
 
-  useImperativeHandle(ref, () => ({ begin, pauseForCard, resumeIfHeld }), [audioSrc, labels.playbackFailed, speech]);
+  useImperativeHandle(ref, () => ({ begin, pauseForCard, resumeIfHeld }), [audioSrc, labels.playbackFailed]);
 
   function onPlay() {
     holdForCard.current = false;
@@ -275,10 +237,7 @@ export const StoryPlayBar = forwardRef<StoryPlayHandle, StoryPlayBarProps>(funct
   }
 
   function onPause() {
-    if (!audioSrc) {
-      setArming(false);
-      return;
-    }
+    if (!audioSrc) return;
     intent.current = "pause";
     media()?.pause();
     setPhase("paused");
@@ -286,7 +245,6 @@ export const StoryPlayBar = forwardRef<StoryPlayHandle, StoryPlayBarProps>(funct
 
   function onStop() {
     if (!audioSrc) {
-      setArming(false);
       setNotice("");
       setPhase("idle");
       return;

@@ -113,12 +113,17 @@ function applyGlowToCTA() {
 function applyLabelToTabBar() {
   const nav = document.querySelector("nav.fixed.bottom-0");
   if (!nav) return;
-  
+  // The exhibition first screen already fills the phone. A floating label there
+  // sits on the recorded-voice control. Other doors keep the hint, just above
+  // the tab, including when that tab wraps to two rows.
+  if (document.querySelector('[data-testid="portal-walk-first"]')) return;
+
   const label = document.createElement("div");
   label.textContent = "TAP TO NAVIGATE";
+  const navHeight = Math.round(nav.getBoundingClientRect().height) || 64;
   label.style.cssText = `
     position: fixed;
-    bottom: calc(4rem + 6px);
+    bottom: calc(${navHeight}px + 6px);
     left: 50%;
     transform: translateX(-50%);
     background: rgba(212,168,67,0.9);

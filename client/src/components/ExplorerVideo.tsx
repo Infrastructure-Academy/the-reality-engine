@@ -7,6 +7,7 @@ import { Play, X, Volume2, VolumeX, CheckCircle2 } from "lucide-react";
 export const EXHIBITION_PLATE_TYPE: CSSProperties = {
   fontSize: "20pt",
   lineHeight: 1.3,
+  overflowWrap: "break-word",
   WebkitTextSizeAdjust: "100%",
   textSizeAdjust: "100%",
 };

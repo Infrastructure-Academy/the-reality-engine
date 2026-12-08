@@ -37,8 +37,8 @@ import { fireCaptionAt } from "@/lib/fireStoryCues";
 import { useFireDoor } from "@/hooks/useFireDoor";
 import { davidStop } from "@/hooks/useDavidVoice";
 import { useHallStory } from "@/hooks/useHallStory";
-import { buildStoryScript, localizeRelayStory } from "@/lib/storyLocale";
-import { useStoryLocale, useStoryteller } from "@/hooks/useStoryteller";
+import { localizeRelayStory } from "@/lib/storyLocale";
+import { useStoryLocale } from "@/hooks/useStoryLocale";
 import { SocialFollowButtons } from "@/components/SocialFollowButtons";
 import { RelayDilemmaCard } from "@/components/RelayDilemma";
 import { useT } from "@/contexts/LanguageContext";
@@ -494,9 +494,6 @@ export default function ExplorerRelay() {
     () => localizeRelayStory(relayMeta.number, storyLocale),
     [relayMeta.number, storyLocale],
   );
-  const storyScript = useMemo(() => (authored ? buildStoryScript(authored) : []), [authored]);
-  const storyteller = useStoryteller(storyScript, `${relayMeta.number}:${storyLocale}`);
-
   useEffect(() => {
     if (rawRelay === "grey-matter" || rawRelay === "greymatter") {
       navigate("/explore/greymatter", { replace: true });
@@ -677,7 +674,7 @@ export default function ExplorerRelay() {
     });
   }, [profileId, relayNum, inventions.length, relay?.xpReward, inventionData, relayMeta.name, progressKey]);
 
-  // Stop any leftover announcer line when leaving the relay. The storyteller stops itself.
+  // Cancel a leftover browser utterance from another door. This hall does not start one.
   useEffect(() => {
     return () => { davidStop(); };
   }, [relayNum]);
@@ -793,7 +790,6 @@ export default function ExplorerRelay() {
       storyBed="hall"
       audioSrc={hallAudioUrl}
       labels={authored.labels}
-      speech={storyteller}
     />
   ) : null;
   const storyPlayer = !treeDoor ? hallStoryBar : null;
@@ -921,7 +917,6 @@ export default function ExplorerRelay() {
                       handoff
                       audioSrc={storyAudioUrl(relayMeta.number, storyLocale)}
                       labels={authored.labels}
-                      speech={storyteller}
                       onTime={setStorySeconds}
                     />
                   </div>

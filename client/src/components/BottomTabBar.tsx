@@ -65,7 +65,7 @@ export function BottomTabBar() {
 
       {/* Bottom tab bar */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-t border-border/50 safe-area-bottom">
-        <div className="flex items-center justify-around h-16 px-1">
+        <div className="flex flex-wrap items-center justify-around px-1 py-1 min-[431px]:h-16 min-[431px]:flex-nowrap min-[431px]:py-0">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive =
@@ -79,7 +79,7 @@ export function BottomTabBar() {
               <Link
                 key={tab.path}
                 href={tab.path}
-                className="flex min-w-0 flex-1 justify-center"
+                className="flex w-1/4 min-w-0 justify-center min-[431px]:w-auto min-[431px]:flex-1"
                 data-testid={isPortal ? "bottom-exhibition-portal" : undefined}
                 onPointerDown={
                   isPortal
@@ -97,7 +97,7 @@ export function BottomTabBar() {
                   }`}
                 >
                   <Icon className={`w-5 h-5 ${isActive ? "drop-shadow-[0_0_6px_rgba(212,168,67,0.5)]" : ""}`} />
-                  <span className="whitespace-nowrap text-[10px] font-medium tracking-wide">{t(tab.labelKey)}</span>
+                  <span className="max-w-full text-center text-[10px] font-medium leading-tight tracking-wide">{t(tab.labelKey)}</span>
                 </button>
               </Link>
             );
@@ -106,7 +106,7 @@ export function BottomTabBar() {
       </nav>
 
       {/* Spacer to prevent content from being hidden behind tab bar */}
-      <div className="h-16 md:hidden" />
+      <div className="h-[6.75rem] min-[431px]:h-16 md:hidden" />
     </>
   );
 }

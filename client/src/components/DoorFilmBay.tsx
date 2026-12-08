@@ -111,9 +111,9 @@ export function DoorFilmBay({
         onPointerDown={() => {
           void beginPortalTeaserFromGesture();
         }}
-        className="mb-3 flex min-h-14 w-full touch-manipulation items-center justify-between gap-3 rounded-xl border border-amber-300/80 bg-[#07111f] px-4 py-3 text-left text-amber-50 shadow-[0_0_24px_rgba(251,191,36,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+        className="portal-gold-control portal-gold-control-primary mb-3 flex min-h-14 w-full min-w-0 touch-manipulation items-center justify-between gap-3 rounded-xl px-3 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
       >
-        <span>
+        <span className="min-w-0 flex-1">
           <span className="block font-heading tracking-wide" style={EXHIBITION_PLATE_TYPE}>Exhibition portal</span>
           <span className="mt-1 block text-xs text-amber-100/85">Episode 1 · Earthbound Foundations — The Lineage. Planet at zero, the issued film, and 13 halls.</span>
         </span>
@@ -125,9 +125,9 @@ export function DoorFilmBay({
         onPointerDown={() => {
           void import("@/pages/HallWalk");
         }}
-        className="mb-3 flex min-h-14 w-full touch-manipulation items-center justify-between gap-3 rounded-xl border border-amber-200 bg-[#2a140c] px-4 py-3 text-left text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+        className="portal-gold-control mb-3 flex min-h-14 w-full min-w-0 touch-manipulation items-center justify-between gap-3 rounded-xl px-3 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
       >
-        <span>
+        <span className="min-w-0 flex-1">
           <span className="block" style={EXHIBITION_PLATE_TYPE}>Enter the twelve halls</span>
           <span className="mt-1 block text-xs text-amber-100/85">Fire is first. Walk the floor plan.</span>
         </span>

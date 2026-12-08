@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useLanguage } from "@/contexts/LanguageContext";
-import { resolveStoryLocale, type StoryLocale, type StoryPassage } from "@/lib/storyLocale";
+import type { StoryPassage } from "@/lib/storyLocale";
 import {
   browserStorySynth,
   isSpeechSynthesisAvailable,
@@ -9,19 +8,7 @@ import {
 } from "@/lib/storyteller";
 
 export type { StoryPhase };
-
-function browserTags(): string[] {
-  if (typeof navigator === "undefined") return [];
-  if (navigator.languages && navigator.languages.length > 0) return [...navigator.languages];
-  return navigator.language ? [navigator.language] : [];
-}
-
-/** Interface language, then the browser list, decides which authored story is spoken. */
-export function useStoryLocale(): StoryLocale {
-  const { lang } = useLanguage();
-  const [tags] = useState(browserTags);
-  return resolveStoryLocale(lang, tags);
-}
+export { useStoryLocale } from "@/hooks/useStoryLocale";
 
 /**
  * Listen / pause / stop for one relay script.

@@ -6,7 +6,7 @@
  * Yields while the relay storyteller is speaking, so a discovery bark cannot cut the story.
  */
 
-import { storytellerOwnsSpeech } from "@/lib/storyteller";
+import { storytellerOwnsSpeech } from "@/lib/storyHold";
 
 // ─── Global Voice State ───
 const VOICE_KEY = "tre_voice_enabled";

@@ -24,7 +24,7 @@ interface RelaySummaryCardProps {
   nextRelayNumber?: number;
   /** Visitor-facing name for this relay's set. Fire uses harnessed discoveries. */
   discoveryNoun?: string;
-  /** Spoken summary. Tree has no track, so the door does not invent one. */
+  /** Off on the halls. This card has no recorded line, so it does not speak. */
   narrate?: boolean;
   /** Label when this hall does not open another finished hall. */
   endLabel?: string;
@@ -39,7 +39,7 @@ export function RelaySummaryCard({
   onContinue,
   nextRelayNumber,
   discoveryNoun,
-  narrate = true,
+  narrate = false,
   endLabel,
 }: RelaySummaryCardProps) {
   const t = useT();

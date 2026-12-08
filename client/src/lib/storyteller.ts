@@ -11,6 +11,9 @@ import {
   type StoryPassage,
   type VoiceLike,
 } from "@/lib/storyLocale";
+import { setStorytellerOwnsSpeech } from "@/lib/storyHold";
+
+export { setStorytellerOwnsSpeech, storytellerOwnsSpeech } from "@/lib/storyHold";
 
 export type StoryPhase = "idle" | "speaking" | "paused";
 
@@ -30,16 +33,6 @@ export interface StorySynth {
   speak: (utterance: StoryUtterance) => void;
   resume: () => void;
   getVoices: () => readonly VoiceLike[];
-}
-
-let storytellerActive = false;
-
-export function storytellerOwnsSpeech(): boolean {
-  return storytellerActive;
-}
-
-export function setStorytellerOwnsSpeech(active: boolean) {
-  storytellerActive = active;
 }
 
 export class StorytellerEngine {
