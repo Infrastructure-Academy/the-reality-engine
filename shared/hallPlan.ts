@@ -436,6 +436,23 @@ export function applyLook(body: WalkBody, yawDelta: number, pitchDelta: number):
   return { ...body, yaw: body.yaw + yawDelta, pitch };
 }
 
+/**
+ * Yaw rate for Turn left, Turn right, Q, and E.
+ * Facing +Z (yaw 0), screen-left is +X and screen-right is −X.
+ * Positive yaw turns toward +X, so Turn left is positive and Turn right is negative.
+ * Drag look is separate: a pointer move to the right already passes a negative yaw delta.
+ */
+export function turnYawRate(input: {
+  lookLeft: number;
+  lookRight: number;
+  keyQ: boolean;
+  keyE: boolean;
+}): number {
+  const left = input.lookLeft + (input.keyQ ? 1 : 0);
+  const right = input.lookRight + (input.keyE ? 1 : 0);
+  return (left - right) * 1.7;
+}
+
 export function spawnBody(world: World): WalkBody {
   return {
     x: world.spawn.x,

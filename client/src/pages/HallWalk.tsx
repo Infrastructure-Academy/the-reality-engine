@@ -20,12 +20,12 @@ function heldLine(text: string) {
 }
 
 const CONTROLS = [
-  ["forward", "Forward"],
-  ["back", "Back"],
-  ["left", "Left"],
-  ["right", "Right"],
   ["lookLeft", "Turn left"],
+  ["forward", "Forward"],
   ["lookRight", "Turn right"],
+  ["left", "Left"],
+  ["back", "Back"],
+  ["right", "Right"],
 ] as const;
 
 export default function HallWalk() {

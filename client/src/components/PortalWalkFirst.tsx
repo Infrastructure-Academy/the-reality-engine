@@ -7,12 +7,12 @@ import { QuestDoorLinks } from "@/components/QuestDoorLinks";
 import type { HallWalkHandle } from "@/walk/mountHallWalk";
 
 const CONTROLS = [
-  ["forward", "Forward"],
-  ["back", "Back"],
-  ["left", "Left"],
-  ["right", "Right"],
   ["lookLeft", "Turn left"],
+  ["forward", "Forward"],
   ["lookRight", "Turn right"],
+  ["left", "Left"],
+  ["back", "Back"],
+  ["right", "Right"],
 ] as const;
 
 type Sound = "idle" | "on" | "blocked";

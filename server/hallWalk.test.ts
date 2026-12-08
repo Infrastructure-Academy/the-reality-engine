@@ -19,8 +19,10 @@ import {
   presentZone,
   prologueLabel,
   reachableZoneIds,
+  applyLook,
   spawnBody,
   stepWalk,
+  turnYawRate,
   walkHallLabels,
   walkLabel,
   zoneAt,
@@ -161,5 +163,67 @@ describe("twelve-hall walk", () => {
     expect(source("client/src/pages/HallWalk.tsx")).toContain('data-testid="hall-walk-plate"');
     expect(source("client/src/pages/HallWalk.tsx")).toContain('data-testid="hall-walk-detail"');
     expect(source("client/src/components/ExplorerVideo.tsx")).toContain('fontSize: "20pt"');
+  });
+
+  it("keeps forward, back, left, and right on their labels when facing along the corridor", () => {
+    const world = buildWorld();
+    const still = spawnBody(world);
+    const forward = stepWalk(still, { forward: 1, strafe: 0 }, 0.05, world);
+    const back = stepWalk(still, { forward: -1, strafe: 0 }, 0.05, world);
+    const left = stepWalk(still, { forward: 0, strafe: -1 }, 0.05, world);
+    const right = stepWalk(still, { forward: 0, strafe: 1 }, 0.05, world);
+    expect(still.yaw).toBe(0);
+    expect(forward.z).toBeGreaterThan(still.z);
+    expect(forward.x).toBeCloseTo(still.x);
+    expect(back.z).toBeLessThan(still.z);
+    expect(back.x).toBeCloseTo(still.x);
+    // Facing +Z, screen-left is +X and screen-right is −X.
+    expect(left.x).toBeGreaterThan(still.x);
+    expect(left.z).toBeCloseTo(still.z);
+    expect(right.x).toBeLessThan(still.x);
+    expect(right.z).toBeCloseTo(still.z);
+  });
+
+  it("turns left toward screen-left and right toward screen-right", () => {
+    const world = buildWorld();
+    const still = spawnBody(world);
+    const leftRate = turnYawRate({ lookLeft: 1, lookRight: 0, keyQ: false, keyE: false });
+    const rightRate = turnYawRate({ lookLeft: 0, lookRight: 1, keyQ: false, keyE: false });
+    expect(leftRate).toBeGreaterThan(0);
+    expect(rightRate).toBeLessThan(0);
+    expect(turnYawRate({ lookLeft: 0, lookRight: 0, keyQ: true, keyE: false })).toBe(leftRate);
+    expect(turnYawRate({ lookLeft: 0, lookRight: 0, keyQ: false, keyE: true })).toBe(rightRate);
+
+    const afterLeft = stepWalk(applyLook(still, leftRate * 0.25, 0), { forward: 1, strafe: 0 }, 0.1, world);
+    const afterRight = stepWalk(applyLook(still, rightRate * 0.25, 0), { forward: 1, strafe: 0 }, 0.1, world);
+    expect(afterLeft.x).toBeGreaterThan(still.x);
+    expect(afterRight.x).toBeLessThan(still.x);
+    expect(afterLeft.z).toBeGreaterThan(still.z);
+    expect(afterRight.z).toBeGreaterThan(still.z);
+
+    const mount = source("client/src/walk/mountHallWalk.ts");
+    expect(mount).toContain("turnYawRate");
+    expect(mount).not.toMatch(/lookRight\s*-\s*lookLeft/);
+    expect(mount).toContain("applyLook(body, -dx * 0.005, -dy * 0.004)");
+  });
+
+  it("lays the movement keys out so each pair sits on its own side", () => {
+    const order = [
+      '["lookLeft", "Turn left"]',
+      '["forward", "Forward"]',
+      '["lookRight", "Turn right"]',
+      '["left", "Left"]',
+      '["back", "Back"]',
+      '["right", "Right"]',
+    ];
+    for (const file of ["client/src/components/PortalWalkFirst.tsx", "client/src/pages/HallWalk.tsx"]) {
+      const text = source(file);
+      let at = -1;
+      for (const label of order) {
+        const next = text.indexOf(label);
+        expect(next, `${file} ${label}`).toBeGreaterThan(at);
+        at = next;
+      }
+    }
   });
 });
