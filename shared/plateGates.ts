@@ -53,6 +53,6 @@ export const PLATE_GATES: readonly PlateGate[] = [
   { id: "chartered", name: "Chartered", ages: "30+", episode: 2, href: null, hook: "", accent: "#34d399" },
   { id: "senior-leader", name: "Senior Leader", ages: "40+", episode: 3, href: null, hook: "", accent: "#c084fc" },
   { id: "industry-leader", name: "Industry Leader", ages: "50+", episode: 3, href: null, hook: "", accent: "#fb7185" },
-  { id: "champion", name: "Champion", ages: "60+", episode: 3, href: null, hook: "", accent: "#facc15" },
-  { id: "mentor-class", name: "Mentor Class", ages: "65+", episode: 3, href: null, hook: "", accent: "#fcd34d" },
+  { id: "industry-champion", name: "Industry Champion", ages: "60+", episode: 3, href: null, hook: "", accent: "#facc15" },
+  { id: "master-class", name: "Master Class", ages: "65+", episode: 3, href: null, hook: "", accent: "#fcd34d" },
 ];

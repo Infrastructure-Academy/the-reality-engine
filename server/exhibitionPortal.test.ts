@@ -54,10 +54,11 @@ describe("exhibition portal first cut", () => {
     expect(app).toContain("ExhibitionPortal");
     expect(app).toContain('path={"/exhibition"} component={IGOUmbrella}');
     expect(app).toContain('path={"/explore/:relayNum"}');
-    expect(home).toContain(`href="${PORTAL_PATH}"`);
-    expect(home).toContain('data-testid="home-exhibition-portal"');
-    expect(home).toContain("beginPortalTeaserFromGesture");
-    expect(home).toContain("onPointerDown");
+    expect(home).toContain("<PlayEnter />");
+    expect(home).toContain('data-testid="home-play-now"');
+    expect(home).toContain('href="/explore"');
+    expect(home).not.toContain(`href="${PORTAL_PATH}"`);
+    expect(home).not.toContain("Arrival hall");
     expect(source("client/src/components/GameModeGates.tsx")).not.toContain("harnessed discoveries");
   });
 

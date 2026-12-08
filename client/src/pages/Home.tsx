@@ -3,13 +3,13 @@ import { Button } from "@/components/ui/button";
 import { RELAYS, WEBS } from "@shared/gameData";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ChevronRight, Zap, Globe, BookOpen, Trophy, Library, Play, Shield, ArrowDown, Gamepad2, Compass, Share2 } from "lucide-react";
+import { ChevronRight, Zap, Globe, BookOpen, Trophy, Library, Play, Gamepad2, Compass, Share2 } from "lucide-react";
 import { SocialFollowButtons } from "@/components/SocialFollowButtons";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useT, useLanguage } from "@/contexts/LanguageContext";
 import { ImageLightbox } from "@/components/ImageLightbox";
-import { ContinueBanner } from "@/components/ContinueBanner";
 import { GameModeGates } from "@/components/GameModeGates";
+import { PlayEnter } from "@/components/PlayEnter";
 import { BadgeCollection } from "@/components/BadgeDisplay";
 import { useSharedDiscoveryXp } from "@/lib/sharedProgress";
 import { ShareCardGallery } from "@/components/ShareCardGallery";
@@ -20,9 +20,6 @@ import { STATED_GENERATIONS } from "@shared/playerProgress";
 import { useLitRelays } from "@/lib/sharedProgress";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
-import { beginPortalTeaserFromGesture } from "@/lib/portalTeaser";
-import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
-import { WALK_PATH } from "@shared/hallPlan";
 
 
 
@@ -455,13 +452,8 @@ function DeardenFieldSection() {
                     const heatIntensity = heatVal / heatMax;
                     const isHeat = showHeatmap && heatVal > 0;
                     const isPersonal = !showHeatmap && active;
-                    const relayMeta = RELAYS[ri];
-                    const webMeta = WEBS[wi];
-                    const relayName = t(`relay.${relayMeta?.name?.toLowerCase().replace(/ /g, '')}`) || relayMeta?.name || `Relay ${relay}`;
-                    const webName = t(`web.${web.toLowerCase()}`) || web;
-                    const tooltipText = `${relayMeta?.emoji || ""} ${relayName} × ${webMeta?.icon || ""} ${webName}\n${active ? `✓ ${t("field.activated")} — 50,000 XP` : `${t("field.locked")} — 50,000 XP`}`;
                     return (
-                      <div key={key} className="flex items-center justify-center py-2 relative group/dot">
+                      <div key={key} className="flex items-center justify-center py-2" aria-hidden="true">
                         <div
                           className={`rounded-full transition-all duration-700 cursor-pointer ${isPersonal ? "animate-pulse" : ""} ${isHeat ? "heat-dot-breathe" : ""}`}
                           style={{
@@ -477,11 +469,6 @@ function DeardenFieldSection() {
                             animationDelay: isHeat ? `${(wi * 12 + ri) * 0.05}s` : undefined,
                           }}
                         />
-                        {/* Hover tooltip */}
-                        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1.5 rounded-lg bg-black/90 border border-white/10 backdrop-blur-sm opacity-0 group-hover/dot:opacity-100 transition-opacity duration-200 pointer-events-none z-50 whitespace-pre text-center min-w-max">
-                          <span className="text-[10px] text-white/90 leading-relaxed">{tooltipText}</span>
-                          <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-black/90" />
-                        </div>
                       </div>
                     );
                   })}
@@ -1060,12 +1047,6 @@ export default function Home() {
                 <span className="hidden sm:inline"><span className="brand-i">i</span>GO</span>
               </Button>
             </Link>
-            <a href="#governance">
-              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground gap-1.5">
-                <Shield className="w-4 h-4" />
-                <span className="hidden sm:inline">{t("home.governance")}</span>
-              </Button>
-            </a>
             <Link href="/resources">
               <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground gap-1.5">
                 <Library className="w-4 h-4" />
@@ -1087,36 +1068,20 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="relative z-10 px-3 pt-3">
-        <Link
-          href="/portal"
-          data-testid="home-exhibition-portal"
-          onPointerDown={() => {
-            void beginPortalTeaserFromGesture();
-          }}
-          className="mx-auto flex min-h-14 max-w-6xl touch-manipulation items-center justify-between gap-3 rounded-xl border border-amber-300/80 bg-[#07111f] px-4 text-amber-50 shadow-[0_0_24px_rgba(251,191,36,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-        >
-          <span>
-            <span className="block font-heading text-sm tracking-wide">Exhibition portal</span>
-            <span className="block text-xs text-amber-100/85">Arrival hall. Episode 1 starts here, oriented toward Relays 1–12.</span>
-          </span>
-          <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" aria-hidden="true" />
-        </Link>
-        <Link
-          href={WALK_PATH}
-          data-testid="home-enter-halls"
-          onPointerDown={() => {
-            void import("@/pages/HallWalk");
-          }}
-          className="mx-auto mt-2 flex min-h-14 max-w-6xl touch-manipulation items-center justify-between gap-3 rounded-xl border border-amber-200 bg-[#2a140c] px-4 text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-        >
-          <span>
-            <span className="block" style={EXHIBITION_PLATE_TYPE}>Enter the twelve halls</span>
-            <span className="mt-1 block text-amber-100/85" style={EXHIBITION_PLATE_TYPE}>Arrival hall first. Relays 1–12 are ahead. Fire is first.</span>
-          </span>
-          <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" aria-hidden="true" />
-        </Link>
+      <div className="relative z-10 px-3 pt-4">
+        <div className="mx-auto flex max-w-6xl justify-center">
+          <Link
+            href="/explore"
+            aria-label={t("home.playNow")}
+            data-testid="home-play-now"
+            className="inline-flex min-h-12 min-w-44 touch-manipulation items-center justify-center gap-2 rounded-lg border border-amber-300/70 bg-amber-400/15 px-6 py-3 text-amber-100 transition-colors hover:border-amber-200 hover:bg-amber-400/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <Play className="h-5 w-5 fill-current" aria-hidden="true" />
+            <span className="text-sm font-heading tracking-[0.2em] uppercase">{t("home.playNow")}</span>
+          </Link>
+        </div>
       </div>
+      <PlayEnter />
 
       <GameModeGates />
       <RelayCollectionTracker />
@@ -1160,28 +1125,6 @@ export default function Home() {
             ))}
           </motion.div>
 
-          {/* Returning player banner */}
-          <div className="max-w-lg mx-auto mt-3">
-            <ContinueBanner />
-          </div>
-
-          {/* Direct game entry — a real link with a mobile-safe touch target */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-4 flex justify-center"
-          >
-            <Link
-              href="/explore"
-              aria-label={t("home.playNow")}
-              data-testid="home-play-now"
-              className="inline-flex min-h-12 min-w-44 touch-manipulation items-center justify-center gap-2 rounded-lg border border-red-400/50 bg-red-500/10 px-6 py-3 text-red-300 transition-colors hover:border-red-300 hover:bg-red-500/20 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-              <span className="text-sm font-heading tracking-[0.2em] uppercase">{t("home.playNow")}</span>
-            </Link>
-          </motion.div>
         </div>
       </section>
 
@@ -1268,131 +1211,6 @@ export default function Home() {
           <ShareCardGallery />
         </div>
       </section>
-
-      {/* Evidence iCards — Police Audit */}
-      <section className="relative z-10 pb-16">
-        <div className="container max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-center mb-6"
-          >
-            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-2">{t("home.evidenceRecords")}</p>
-            <h3 className="font-heading text-xl md:text-2xl text-gold-gradient mb-2">{t("home.audioVerification")}</h3>
-            <p className="text-xs text-muted-foreground max-w-lg mx-auto">{t("home.audioVerificationDesc")}</p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
-              className="rounded-xl border border-green-500/30 overflow-hidden bg-gradient-to-b from-green-600/5 to-transparent"
-            >
-              <ImageLightbox
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/iCard-AudioVerification-compressed_b40c5c74.png"
-                alt="Audio Verification Record — All 4 Videos PASS"
-                className="w-full h-auto object-contain"
-              />
-              <div className="p-3">
-                <h4 className="text-xs font-heading font-bold text-green-400 tracking-wide">{t("home.audioRecord")}</h4>
-                <p className="text-[10px] text-muted-foreground mt-1">{t("home.audioRecordDesc")}</p>
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
-              className="rounded-xl border border-amber-500/30 overflow-hidden bg-gradient-to-b from-amber-600/5 to-transparent"
-            >
-              <ImageLightbox
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/iCard-Complete-8Video-Manifest-compressed_d4f5f271.png"
-                alt="Complete 8-Video Delivery Manifest"
-                className="w-full h-auto object-contain"
-              />
-              <div className="p-3">
-                <h4 className="text-xs font-heading font-bold text-amber-400 tracking-wide">{t("home.deliveryManifest")}</h4>
-                <p className="text-[10px] text-muted-foreground mt-1">{t("home.deliveryManifestDesc")}</p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Governance & Architecture iCards */}
-      <section id="governance" className="relative z-10 pb-16 scroll-mt-20">
-        <div className="container max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-center mb-8"
-          >
-            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-2">{t("home.governanceFramework")}</p>
-            <h3 className="font-heading text-xl md:text-2xl text-gold-gradient mb-2">{t("home.systemArchitecture")}</h3>
-            <p className="text-xs text-muted-foreground max-w-lg mx-auto">{t("home.governanceDesc")}</p>
-          </motion.div>
-
-          {/* Row 1: Four Sites Architecture — full width landscape */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="rounded-xl border border-gold-dim/30 overflow-hidden bg-gradient-to-b from-amber-600/5 to-transparent mb-4"
-          >
-            <ImageLightbox
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/four-sites-v2-block443_eff0a556.png"
-              alt="The Four Sites — System Architecture V2. iAAi 3+1 Construction Governance Model. Memorial (Lead Agent, DAVID — Isaac), ACAD (Contractor, MAX), Chart Room (Observer +1, KANTEI — Jenny), TRE Game (Government Inspector, CHECKER). Block 443, 5 April 2026."
-              className="w-full h-auto object-contain"
-              loading="lazy"
-            />
-            <div className="p-3">
-              <h4 className="text-xs font-heading font-bold text-gold-dim tracking-wide">{t("home.fourSites")}</h4>
-              <p className="text-[10px] text-muted-foreground mt-1">{t("home.fourSitesDesc")}</p>
-            </div>
-          </motion.div>
-
-          {/* Row 2: GOV-010 + iA⁴i Evolution */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.15 }}
-              className="rounded-xl border border-green-500/30 overflow-hidden bg-gradient-to-b from-green-600/5 to-transparent"
-            >
-              <ImageLightbox
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/icard-gov-010-v2(4)_46056c50.png"
-                alt="iAAi GOV-010 — Beta PoC Disclaimer Pattern. Chart Room (KANTEI), ACAD (MAX), Memorial (DAVID), TRE Game (CHECKER). Block 410, 26 March 2026."
-                className="w-full h-auto object-contain"
-                loading="lazy"
-              />
-              <div className="p-3">
-                <h4 className="text-xs font-heading font-bold text-green-400 tracking-wide">{t("home.gov010")}</h4>
-                <p className="text-[10px] text-muted-foreground mt-1">{t("home.gov010Desc")}</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.25 }}
-              className="rounded-xl border border-amber-500/30 overflow-hidden bg-gradient-to-b from-amber-600/5 to-transparent"
-            >
-              <ImageLightbox
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/icard-ia4i-powers(1)_20c32329.png"
-                alt="iA4i — The Evolution. Stage 0: 4ECL (Four Elements Consulting). Stage 1: iA2i. Stage 2: iA3i. Stage 3: iA4i. Stage 4: Compressed Symbol. The Four A's: Assess, Apply, Answers, Awareness. SYM-001."
-                className="w-full h-auto object-contain"
-                loading="lazy"
-              />
-              <div className="p-3">
-                <h4 className="text-xs font-heading font-bold text-amber-400 tracking-wide">{t("home.ia4iEvolution")}</h4>
-                <p className="text-[10px] text-muted-foreground mt-1">{t("home.ia4iEvolutionDesc")}</p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
 
 
       {/* The Living Experiment — Infographic */}

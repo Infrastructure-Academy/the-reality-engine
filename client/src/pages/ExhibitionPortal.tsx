@@ -261,6 +261,8 @@ export default function ExhibitionPortal() {
         />
 
         <div className="px-1 pb-8">
+              <details className="mt-4 rounded-xl border border-amber-200/30 px-3 py-2" data-testid="portal-manuscript-drawer">
+                <summary className="min-h-11 cursor-pointer font-heading text-amber-50" style={EXHIBITION_PLATE_TYPE}>Manuscript of the halls</summary>
               <ol className="mt-4 space-y-4" data-testid="portal-manuscript-relays">
                 {LA_MENARA_RELAYS.map((relay) => {
                   const hall = HALL_CARDS.find((card) => card.id === relay.id);
@@ -322,6 +324,7 @@ export default function ExhibitionPortal() {
                   ))}
                 </ul>
               </section>
+              </details>
 
               <figure className="mt-6 min-w-0">
                 <img
