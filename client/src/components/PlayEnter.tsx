@@ -1,8 +1,12 @@
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { Brain, Dices, Flame, Swords } from "lucide-react";
 import { RELAYS } from "@shared/gameData";
 import { exploreIntro } from "@shared/questDoorFilms";
+import { PROGRESS_EVENT } from "@shared/playerProgress";
 import { ContinueBanner } from "@/components/ContinueBanner";
+import { loadEnterPlace, loadLastEarn } from "@/lib/enterLoop";
+import { useLitRelays, useSharedDiscoveryXp } from "@/lib/sharedProgress";
 import { useT } from "@/contexts/LanguageContext";
 
 const PATHWAYS = [
@@ -171,16 +175,61 @@ export function ICardsGalleryEnter() {
   );
 }
 
-/** Home enter: play, then the films, then the card gallery. */
-export function PlayEnter() {
+function useEnterReturn() {
+  const [place, setPlace] = useState(loadEnterPlace);
+  const [earn, setEarn] = useState(loadLastEarn);
+  useEffect(() => {
+    const refresh = () => {
+      setPlace(loadEnterPlace());
+      setEarn(loadLastEarn());
+    };
+    refresh();
+    window.addEventListener(PROGRESS_EVENT, refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener(PROGRESS_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
+  return { place, earn };
+}
+
+/**
+ * Arrive, then the saved earn and the scoreboard.
+ * Choose stays one step away, so the first paint has one action.
+ */
+export function PlayEnter({ choose }: { choose?: ReactNode }) {
+  const { place, earn } = useEnterReturn();
+  const xp = useSharedDiscoveryXp();
+  const relays = useLitRelays().size;
+  const returning = Boolean(place);
+  const promise = returning
+    ? `You are an Explorer in the Reality Engine. Carry on from ${place?.detail ?? "Fire"}.`
+    : "You are an Explorer in the Reality Engine. Choose how you play.";
+
   return (
-    <div data-testid="play-enter" className="relative z-10 px-3 pb-2 pt-4">
-      <PlayPathwayChooser />
-      <div className="mx-auto mt-3 max-w-lg">
-        <ContinueBanner />
+    <div data-testid="play-enter" className="relative z-10 mx-auto w-full max-w-xl px-3 pb-4 pt-6">
+      <p data-testid="arrive-promise" className="text-center font-heading text-xl leading-snug text-amber-50">
+        {promise}
+      </p>
+      <p data-testid="see-scoreboard" className="mt-3 text-center font-mono text-sm text-amber-100">
+        {relays} of 12 relays · {xp.toLocaleString("en-GB")} XP
+      </p>
+      {earn ? (
+        <p data-testid="earn-receipt" className="mt-3 text-center text-base text-amber-200">
+          You got the {earn.card} card. {earn.xp.toLocaleString("en-GB")} XP.
+        </p>
+      ) : null}
+      <div className="mx-auto mt-4 max-w-md">
+        {returning ? <ContinueBanner /> : choose}
       </div>
-      <WatchBeforeYouPlay />
-      <ICardsGalleryEnter />
+      {false ? (
+        <>
+          <PlayPathwayChooser />
+          <WatchBeforeYouPlay />
+          <ICardsGalleryEnter />
+        </>
+      ) : null}
     </div>
   );
 }

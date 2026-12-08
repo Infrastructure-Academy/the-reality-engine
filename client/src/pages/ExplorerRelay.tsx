@@ -7,6 +7,8 @@ import { HALL_CARDS, relayNavigatorHref, stepFromRelay, unfinishedRelayFloor, v6
 import { INVENTIONS, type Invention } from "@shared/inventions";
 import { classicXpPerDiscovery, presentPlayerCopy } from "@shared/playerProgress";
 import { mergeServerDiscoveries, noteDiscovery } from "@/lib/sharedProgress";
+import { rememberEnterPlace } from "@/lib/enterLoop";
+import { EnterObjective } from "@/components/EnterObjective";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft, ChevronRight, Zap, Star, BookOpen,
@@ -498,6 +500,16 @@ export default function ExplorerRelay() {
   const storyteller = useStoryteller(storyScript, `${relayMeta.number}:${storyLocale}`);
 
   useEffect(() => {
+    if (relayNum !== 1) return;
+    rememberEnterPlace({
+      mode: "classic",
+      label: "Classic Explorer",
+      href: "/explore/1",
+      detail: "Fire · find the hearth",
+    });
+  }, [relayNum]);
+
+  useEffect(() => {
     if (rawRelay === "grey-matter" || rawRelay === "greymatter") {
       navigate("/explore/greymatter", { replace: true });
     } else if (!relayValid) {
@@ -895,6 +907,13 @@ export default function ExplorerRelay() {
               <div data-testid="fire-stage" className="-mx-4 sm:-mx-6">
                 <FirePit caption={fireCaptionAt(storySeconds)} />
                 <div className="px-4 pt-3" data-testid="fire-room">
+                  <EnterObjective
+                    relay="Fire"
+                    objective="Find the hearth."
+                    action="Mark the hearth"
+                    done={discoveredItems.has(0)}
+                    onAct={() => handleDiscover(0)}
+                  />
                   <p className="text-sm leading-relaxed text-amber-50">
                     Cave walls. A real fire pit. Cave paintings — bison and handprints — brighten with the flame. pre-10,000 BCE.
                   </p>

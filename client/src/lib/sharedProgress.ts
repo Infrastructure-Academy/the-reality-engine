@@ -13,6 +13,7 @@ import {
   recordDiscovery,
   type DiscoveryMap,
 } from "@shared/playerProgress";
+import { rememberEarn, relayPlayerName } from "@/lib/enterLoop";
 
 export function loadDiscoveries(): DiscoveryMap {
   try {
@@ -31,6 +32,12 @@ export function noteDiscovery(relayNumber: number, inventionIndex: number): bool
   const next = recordDiscovery(loadDiscoveries(), relayNumber, inventionIndex);
   if (!next.added) return false;
   saveDiscoveries(next.map);
+  const relay = relayPlayerName(relayNumber);
+  rememberEarn({
+    xp: classicXpFromDiscoveries(next.map, INVENTION_COUNTS),
+    card: relay,
+    relay,
+  });
   return true;
 }
 

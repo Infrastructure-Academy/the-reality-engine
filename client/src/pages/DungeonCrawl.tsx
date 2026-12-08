@@ -6,6 +6,8 @@ import { RELAYS } from "@shared/gameData";
 import { INVENTIONS, type Invention } from "@shared/inventions";
 import { DUNGEON_COUNT, dungeonsCleared, hydrateTotalXp, presentPlayerCopy } from "@shared/playerProgress";
 import { noteDiscovery } from "@/lib/sharedProgress";
+import { rememberEnterPlace } from "@/lib/enterLoop";
+import { EnterObjective } from "@/components/EnterObjective";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Swords, DoorOpen, Eye, Shield, Compass, ChevronRight, ChevronLeft, Scroll, Zap, Map, MessageSquare, Loader2 } from "lucide-react";
 import { playDiscoverySound, playXpSound, hapticDiscovery } from "@/hooks/useSoundEffects";
@@ -100,6 +102,14 @@ export default function DungeonCrawl() {
   const t = useT();
   const [, navigate] = useLocation();
   const guestId = useMemo(() => getGuestId(), []);
+  useEffect(() => {
+    rememberEnterPlace({
+      mode: "dungeon",
+      label: "Dungeon Crawl",
+      href: "/explore/dungeon",
+      detail: "Fire · enter the first room",
+    });
+  }, []);
 
   // Profile
   const profileMutation = trpc.profile.getOrCreate.useMutation();
@@ -392,6 +402,9 @@ export default function DungeonCrawl() {
 
   return (
     <div className="min-h-screen bg-background text-foreground bg-starfield relative mobile-content-pad">
+      <div className="container pt-3">
+        <EnterObjective relay="Fire" objective="Enter the first Fire room." action="" />
+      </div>
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-80 h-80 bg-emerald-500/8 rounded-full blur-[100px]" />
       </div>

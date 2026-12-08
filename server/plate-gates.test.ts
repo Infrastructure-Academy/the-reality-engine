@@ -88,7 +88,7 @@ describe("Home plate gates", () => {
     const home = source("client/src/pages/Home.tsx");
     const gates = source("client/src/components/GameModeGates.tsx");
     expect(home).toContain("<GameModeGates />");
-    expect(home).toContain("<PlayEnter />");
+    expect(home).toContain("<PlayEnter");
     expect(home).not.toContain('id="governance"');
     expect(home).not.toContain("PipelineHotspots");
     expect(gates).toContain("ComingSoonGate");
