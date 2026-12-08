@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { RELAYS, WEBS } from "@shared/gameData";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ChevronRight, Zap, Globe, BookOpen, Trophy, Library, Play, Gamepad2, Compass, Share2 } from "lucide-react";
+import { ChevronRight, Zap, Globe, BookOpen, Trophy, Library, Gamepad2, Compass, Share2 } from "lucide-react";
 import { SocialFollowButtons } from "@/components/SocialFollowButtons";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useT, useLanguage } from "@/contexts/LanguageContext";
@@ -1012,6 +1012,8 @@ export default function Home() {
   const { user, isAuthenticated } = useAuth();
   const t = useT();
   const { lang } = useLanguage();
+  const relaysLit = useLitRelays().size;
+  const earned = relaysLit > 0;
 
   return (
     <div className="min-h-screen bg-background text-foreground bg-starfield relative overflow-hidden mobile-content-pad">
@@ -1068,25 +1070,24 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="relative z-10 px-3 pt-4">
-        <div className="mx-auto flex max-w-6xl justify-center">
+      <PlayEnter
+        choose={(
           <Link
             href="/explore"
             aria-label={t("home.playNow")}
             data-testid="home-play-now"
-            className="inline-flex min-h-12 min-w-44 touch-manipulation items-center justify-center gap-2 rounded-lg border border-amber-300/70 bg-amber-400/15 px-6 py-3 text-amber-100 transition-colors hover:border-amber-200 hover:bg-amber-400/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex min-h-12 w-full touch-manipulation items-center justify-center rounded-lg bg-amber-400 px-4 font-heading text-base text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
           >
-            <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-            <span className="text-sm font-heading tracking-[0.2em] uppercase">{t("home.playNow")}</span>
+            Choose how you play
           </Link>
-        </div>
-      </div>
-      <PlayEnter />
+        )}
+      />
 
-      <GameModeGates />
-      <RelayCollectionTracker />
-      <DoorBadges />
+      {earned ? <GameModeGates /> : null}
+      {earned ? <RelayCollectionTracker /> : null}
+      {earned ? <DoorBadges /> : null}
 
+      {earned ? <>
       {/* Hero Section */}
       <section className="relative z-10 pt-6 pb-4 md:pt-10 md:pb-6">
         <div className="container text-center">
@@ -1143,9 +1144,8 @@ export default function Home() {
           </p>
         </div>
 
-        {/* ── YOUR WEB DOMAINS + DEARDEN FIELD ── */}
-        <WebDomainsTracker />
-        <DeardenFieldSection />
+        {relaysLit === 12 ? <WebDomainsTracker /> : null}
+        {relaysLit === 12 ? <DeardenFieldSection /> : null}
 
         {/* ── YOUR CIVILISATIONAL LEAN (archetype preview) ── */}
         <YourArchetypeCard />
@@ -1230,8 +1230,7 @@ export default function Home() {
           </p>
         </div>
       </section>
-
-
+      </> : null}
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-border/50 py-6">

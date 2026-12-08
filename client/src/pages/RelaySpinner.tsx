@@ -6,6 +6,8 @@ import { RELAYS } from "@shared/gameData";
 import { INVENTIONS, type Invention } from "@shared/inventions";
 import { hydrateTotalXp } from "@shared/playerProgress";
 import { loadDiscoveries, noteDiscovery } from "@/lib/sharedProgress";
+import { rememberEnterPlace } from "@/lib/enterLoop";
+import { EnterObjective } from "@/components/EnterObjective";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Dices, Star, Sparkles, RotateCw, Gift, Zap, BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import { playDiscoverySound, playXpSound, hapticDiscovery } from "@/hooks/useSoundEffects";
@@ -106,6 +108,14 @@ export default function RelaySpinner() {
   const t = useT();
   const [, navigate] = useLocation();
   const guestId = useMemo(() => getGuestId(), []);
+  useEffect(() => {
+    rememberEnterPlace({
+      mode: "spinner",
+      label: "Relay Spinner",
+      href: "/explore/spinner",
+      detail: "Fire · spin once",
+    });
+  }, []);
 
   // Profile
   const profileMutation = trpc.profile.getOrCreate.useMutation();
@@ -256,6 +266,9 @@ export default function RelaySpinner() {
 
   return (
     <div className="min-h-screen bg-background text-foreground bg-starfield relative mobile-content-pad">
+      <div className="container pt-3">
+        <EnterObjective relay="Fire" objective="Spin once for Fire." action="" />
+      </div>
       {/* Ambient glow */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-80 h-80 bg-blue-500/8 rounded-full blur-[100px]" />

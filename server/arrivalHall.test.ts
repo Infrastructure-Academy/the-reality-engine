@@ -72,7 +72,7 @@ describe("arrival hall is the episode 1 start", () => {
     expect(bay).toContain("<ICardsGalleryEnter />");
     expect(bay).not.toContain("Arrival hall");
     expect(bay).not.toContain("Planet at zero");
-    expect(home).toContain("<PlayEnter />");
+    expect(home).toContain("<PlayEnter");
     expect(home).not.toContain("Arrival hall");
     expect(home).not.toContain("Planet at zero");
     expect(source("client/src/components/ArrivalHall.tsx")).toContain("<PlayPathwayChooser />");
