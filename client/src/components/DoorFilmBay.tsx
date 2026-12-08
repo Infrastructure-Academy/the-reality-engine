@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { Link } from "wouter";
-import { ChevronRight } from "lucide-react";
 import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
+import { ICardsGalleryEnter } from "@/components/PlayEnter";
 import {
   beginDoorFilmFromGesture,
   pauseDoorFilm,
@@ -12,9 +11,6 @@ import {
   subscribeDoorFilmFace,
   type DoorFace,
 } from "@/lib/doorFilmPlayback";
-import { beginPortalTeaserFromGesture } from "@/lib/portalTeaser";
-import { PORTAL_PATH } from "@shared/exhibitionPortal";
-import { WALK_PATH } from "@shared/hallPlan";
 import {
   exploreIntro,
   filmsForDoor,
@@ -105,34 +101,7 @@ export function DoorFilmBay({
 
   return (
     <section className="mb-6" data-testid={`door-film-bay-${door}`} aria-label={`${intro.title}. This door only.`}>
-      <Link
-        href={PORTAL_PATH}
-        data-testid="door-exhibition-portal"
-        onPointerDown={() => {
-          void beginPortalTeaserFromGesture();
-        }}
-        className="mb-3 flex min-h-14 w-full touch-manipulation items-center justify-between gap-3 rounded-xl border border-amber-300/80 bg-[#07111f] px-4 py-3 text-left text-amber-50 shadow-[0_0_24px_rgba(251,191,36,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-      >
-        <span>
-          <span className="block font-heading tracking-wide" style={EXHIBITION_PLATE_TYPE}>Exhibition portal</span>
-          <span className="mt-1 block text-xs text-amber-100/85">Arrival hall. Episode 1 starts here, oriented toward Relays 1–12.</span>
-        </span>
-        <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" aria-hidden="true" />
-      </Link>
-      <Link
-        href={WALK_PATH}
-        data-testid="door-enter-halls"
-        onPointerDown={() => {
-          void import("@/pages/HallWalk");
-        }}
-        className="mb-3 flex min-h-14 w-full touch-manipulation items-center justify-between gap-3 rounded-xl border border-amber-200 bg-[#2a140c] px-4 py-3 text-left text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-      >
-        <span>
-          <span className="block" style={EXHIBITION_PLATE_TYPE}>Enter the twelve halls</span>
-          <span className="mt-1 block text-xs text-amber-100/85">From the Arrival hall. Relays 1–12 are ahead. Fire is first.</span>
-        </span>
-        <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" aria-hidden="true" />
-      </Link>
+      <ICardsGalleryEnter />
       {rotate ? (
         <div className="mb-3 flex gap-2 overflow-x-auto" data-testid="explore-door-modes">
           {EXPLORE_MODES.map((item) => (

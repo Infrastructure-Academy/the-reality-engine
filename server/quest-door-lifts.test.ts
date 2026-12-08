@@ -107,12 +107,12 @@ describe("quest door lifts", () => {
     expect(source("client/index.html")).toContain('lang="en"');
   });
 
-  it("opens the existing exhibition portal from the Explore, Flight, and Scholar film lists", () => {
+  it("opens the Explore, Flight, and Scholar film lists on the iCards gallery", () => {
     const bay = source("client/src/components/DoorFilmBay.tsx");
-    expect(bay).toContain("href={PORTAL_PATH}");
-    expect(bay).toContain("beginPortalTeaserFromGesture");
-    expect(bay).toContain('data-testid="door-exhibition-portal"');
-    expect(bay).toContain("Exhibition portal");
+    expect(bay).toContain("<ICardsGalleryEnter />");
+    expect(source("client/src/components/PlayEnter.tsx")).toContain("Play the pots");
+    expect(bay).not.toContain("href={PORTAL_PATH}");
+    expect(bay).not.toContain("Arrival hall");
     expect(PORTAL_PATH).toBe("/portal");
     expect(source("client/src/pages/ExplorerSelect.tsx")).toContain('door="explore"');
     expect(source("client/src/pages/FlightDeck.tsx")).toContain('door="flight"');

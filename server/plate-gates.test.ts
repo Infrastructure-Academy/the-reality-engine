@@ -36,13 +36,13 @@ describe("Home plate gates", () => {
       "Chartered 30+",
       "Senior Leader 40+",
       "Industry Leader 50+",
-      "Champion 60+",
-      "Mentor Class 65+",
+      "Industry Champion 60+",
+      "Master Class 65+",
     ]);
     const names = PLATE_GATES.map((gate) => gate.name);
     expect(names).not.toContain("Academic");
-    expect(names).not.toContain("Industry Champion");
-    expect(names).not.toContain("Master Class");
+    expect(names).not.toContain("Mentor Class");
+    expect(names.filter((name) => name === "Champion")).toEqual([]);
   });
 
   it("keeps the legacy hooks and does not invent later-mode routes", () => {
@@ -71,15 +71,15 @@ describe("Home plate gates", () => {
     expect(playable.every((gate) => Boolean(gate.href))).toBe(true);
   });
 
-  it("leaves Graduate through Mentor Class unlinked", () => {
+  it("leaves Graduate through Master Class unlinked", () => {
     const later = PLATE_GATES.filter((gate) => gate.episode !== 1);
     expect(later.map((gate) => gate.name)).toEqual([
       "Graduate",
       "Chartered",
       "Senior Leader",
       "Industry Leader",
-      "Champion",
-      "Mentor Class",
+      "Industry Champion",
+      "Master Class",
     ]);
     expect(later.every((gate) => gate.href === null)).toBe(true);
   });
@@ -88,6 +88,8 @@ describe("Home plate gates", () => {
     const home = source("client/src/pages/Home.tsx");
     const gates = source("client/src/components/GameModeGates.tsx");
     expect(home).toContain("<GameModeGates />");
+    expect(home).toContain("<PlayEnter />");
+    expect(home).not.toContain('id="governance"');
     expect(home).not.toContain("PipelineHotspots");
     expect(gates).toContain("ComingSoonGate");
     expect(gates).toContain("episode-door-");
@@ -97,8 +99,14 @@ describe("Home plate gates", () => {
     expect(gates).not.toContain("Manus");
     expect(gates).not.toContain("MICE");
     expect(gates).not.toContain("Academic");
-    expect(gates).not.toContain("Industry Champion");
-    expect(gates).not.toContain("Master Class");
+    expect(gates).not.toContain("Mentor Class");
+    expect(source("client/src/components/PlayEnter.tsx")).toContain("Classic Explorer");
+    expect(source("client/src/components/PlayEnter.tsx")).toContain("Relay Spinner");
+    expect(source("client/src/components/PlayEnter.tsx")).toContain("Dungeon Crawl");
+    expect(source("client/src/components/PlayEnter.tsx")).toContain("Grey Matter");
+    expect(source("client/src/components/PlayEnter.tsx")).toContain('data-testid="watch-before-you-play"');
+    expect(source("client/src/components/PlayEnter.tsx")).toContain("iCards gallery");
+    expect(source("client/src/components/PlayEnter.tsx")).toContain("Play the pots");
     expect(gates).not.toContain("%");
     expect(gates).not.toContain("Memorial");
     expect(gates).not.toContain("Hui");

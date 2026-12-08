@@ -41,8 +41,8 @@ const ICONS: Record<string, LucideIcon> = {
   chartered: Medal,
   "senior-leader": Compass,
   "industry-leader": Building2,
-  champion: Flame,
-  "mentor-class": Users,
+  "industry-champion": Flame,
+  "master-class": Users,
 };
 
 const EPISODE_ICONS: Record<PlateEpisodeId, LucideIcon> = {
