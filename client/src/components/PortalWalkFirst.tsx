@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { FILM_SRC } from "@shared/exhibitionPortal";
 import { WALK_PATH, presentZone } from "@shared/hallPlan";
 import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
+import { QuestDoorLinks } from "@/components/QuestDoorLinks";
 import type { HallWalkHandle } from "@/walk/mountHallWalk";
 
 const CONTROLS = [
@@ -164,6 +165,7 @@ export function PortalWalkFirst() {
           Back to the landing
         </Link>
       </div>
+      <QuestDoorLinks testId="portal-door-links" />
       {failed ? (
         <p className="min-h-0 flex-1 px-3 py-6 text-amber-50" style={EXHIBITION_PLATE_TYPE} data-testid="portal-walk-fallback">
           This browser did not start the 3D walk. The halls are still on this page once WebGL is available.

@@ -24,6 +24,7 @@ import { XpCounter } from "@/components/XpCounter";
 import { StoryPlayBar } from "@/components/StoryPlayBar";
 import { ExhibitionClip } from "@/components/ExhibitionClip";
 import { EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
+import { QuestDoorLinks } from "@/components/QuestDoorLinks";
 import { FirePit } from "@/components/FirePit";
 import { beginFireBedFromGesture, pauseFireBed } from "@/lib/firePlayback";
 import { TectonFireLearnMore } from "@/components/TectonFireLearnMore";
@@ -841,6 +842,7 @@ export default function ExplorerRelay() {
           </div>
         </div>
       </header>
+      <QuestDoorLinks testId="hall-door-links" />
 
       <audio
         ref={hallAudio.cardRef}
