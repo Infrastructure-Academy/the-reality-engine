@@ -126,7 +126,7 @@ export default function HallWalk() {
           data-testid="hall-walk-back"
           className="portal-gold-control mt-1 inline-flex min-h-11 shrink-0 items-center self-start rounded-lg px-2"
         >
-          Back
+          Arrival hall
         </Link>
         <div className="min-w-0 flex-1">
           <h1 data-testid="hall-walk-label" className="text-amber-50" style={{ ...EXHIBITION_PLATE_TYPE, overflowWrap: "break-word" }}>

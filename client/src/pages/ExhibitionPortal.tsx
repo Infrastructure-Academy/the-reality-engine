@@ -29,6 +29,7 @@ import {
   LA_MENARA_TORUS,
   laMenaraPageHref,
 } from "@shared/laMenara";
+import { ArrivalHall } from "@/components/ArrivalHall";
 import { ExhibitionClip } from "@/components/ExhibitionClip";
 import { EXHIBITION_OPENING_TYPE, EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
 import { PlanetOpening } from "@/components/PlanetOpening";
@@ -187,7 +188,6 @@ export default function ExhibitionPortal() {
     setSound("idle");
     setSecond(0);
     setRun((value) => value + 1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function hearFilm() {
@@ -216,34 +216,28 @@ export default function ExhibitionPortal() {
   return (
     <div className="mobile-content-pad min-h-screen overflow-x-hidden bg-[#050912] text-amber-50" data-testid="portal-cut">
       <div className="mx-auto max-w-5xl">
-        <h1 className="sr-only">Exhibition portal</h1>
         {notice ? (
           <div className="px-3 pb-3">
             <ReturnNotice notice={notice} onClose={() => setNotice(null)} />
           </div>
         ) : null}
 
+        <ArrivalHall
+          lead={
+            <>
+              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-episode-1">
+                {`Episode ${EPISODE_ONE.id} · ${EPISODE_ONE.title}`}
+              </p>
+              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE}>{EPISODE_ONE.line}</p>
+            </>
+          }
+        />
+
         <PortalWalkFirst />
 
-        <div className="px-1 pt-1">
-          <section aria-label={LA_MENARA_TITLE} data-testid="portal-manuscript">
-            <DocumentLink href={LA_MENARA_PUBLIC_SRC} testId="portal-manuscript-file">
-              {LA_MENARA_TITLE}
-            </DocumentLink>
-            <p className="portal-page-line text-amber-100" style={EXHIBITION_OPENING_TYPE} data-testid="portal-manuscript-pages">
-              {`${LA_MENARA_PAGES} pages. 28 March 2026.`}
-            </p>
-            <DocumentLink href={LA_MENARA_SRC} testId="portal-manuscript-same-origin">
-              {LA_MENARA_SAME_ORIGIN_NOTE}
-            </DocumentLink>
-            <DocumentLink href={laMenaraPageHref(LA_MENARA_PROLOGUE.page)} testId="portal-manuscript-prologue">
-              {LA_MENARA_PROLOGUE.title}
-            </DocumentLink>
-          </section>
-          <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-cut-line">
-            The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.
-          </p>
-        </div>
+        <p className="px-1 text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-cut-line">
+          The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.
+        </p>
 
         <PlanetOpening
           reduced={reduced}
@@ -253,15 +247,17 @@ export default function ExhibitionPortal() {
           onRisen={() => undefined}
           onReset={resetToZero}
           onReturn={chooseHall}
-          lead={
-            <>
-              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-episode-1">
-                {`Episode ${EPISODE_ONE.id} · ${EPISODE_ONE.title}`}
-              </p>
-              <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE}>{EPISODE_ONE.line}</p>
-            </>
-          }
           state={<p className="text-amber-100" style={EXHIBITION_OPENING_TYPE}>{EPISODE_ONE.state}</p>}
+          below={
+            <div className="mt-2">
+              <p className="text-amber-100" style={EXHIBITION_OPENING_TYPE}>
+                The prologue names the well. It is not a hall, and it is not the arrival.
+              </p>
+              <DocumentLink href={laMenaraPageHref(LA_MENARA_PROLOGUE.page)} testId="portal-manuscript-prologue">
+                {LA_MENARA_PROLOGUE.title}
+              </DocumentLink>
+            </div>
+          }
         />
 
         <div className="px-1 pb-8">
@@ -283,11 +279,34 @@ export default function ExhibitionPortal() {
                 })}
               </ol>
 
+              <section className="mt-6" aria-label={LA_MENARA_TITLE} data-testid="portal-manuscript">
+                <p className="text-amber-100" style={EXHIBITION_OPENING_TYPE}>
+                  Manuscript of the halls above. The door for each relay is the hall button, not this file.
+                </p>
+                <DocumentLink href={LA_MENARA_PUBLIC_SRC} testId="portal-manuscript-file">
+                  {LA_MENARA_TITLE}
+                </DocumentLink>
+                <p className="portal-page-line text-amber-100" style={EXHIBITION_OPENING_TYPE} data-testid="portal-manuscript-pages">
+                  {`${LA_MENARA_PAGES} pages. 28 March 2026.`}
+                </p>
+                <DocumentLink href={LA_MENARA_SRC} testId="portal-manuscript-same-origin">
+                  {LA_MENARA_SAME_ORIGIN_NOTE}
+                </DocumentLink>
+              </section>
+
               <section className="mt-6" data-testid="portal-manuscript-torus">
                 <DocumentLink href={laMenaraPageHref(LA_MENARA_TORUS.page)} testId="portal-manuscript-torus-page">
                   {`${LA_MENARA_TORUS.mark} · ${LA_MENARA_TORUS.name}`}
                 </DocumentLink>
                 <p className="text-amber-50" style={EXHIBITION_PLATE_TYPE}>{LA_MENARA_TORUS.sunTzu}</p>
+                <Link
+                  href={CLOSE_PATH}
+                  data-testid="portal-torus-epilogue"
+                  className="mt-2 flex min-h-16 w-full touch-manipulation items-center rounded-xl border border-amber-300/80 bg-[#2a140c] px-3 py-2 text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+                  style={EXHIBITION_PLATE_TYPE}
+                >
+                  Open the epilogue.
+                </Link>
               </section>
 
               <section className="mt-6" data-testid="portal-earlier-cuts" aria-label="Earlier cuts">
