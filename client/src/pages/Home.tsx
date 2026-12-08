@@ -1098,7 +1098,7 @@ export default function Home() {
         >
           <span>
             <span className="block font-heading text-sm tracking-wide">Exhibition portal</span>
-            <span className="block text-xs text-amber-100/85">Episode 1 · Earthbound Foundations — The Lineage. Planet at zero, the issued film, and 13 halls.</span>
+            <span className="block text-xs text-amber-100/85">Arrival hall. Episode 1 starts here, oriented toward Relays 1–12.</span>
           </span>
           <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" aria-hidden="true" />
         </Link>
@@ -1112,7 +1112,7 @@ export default function Home() {
         >
           <span>
             <span className="block" style={EXHIBITION_PLATE_TYPE}>Enter the twelve halls</span>
-            <span className="mt-1 block text-amber-100/85" style={EXHIBITION_PLATE_TYPE}>Fire is first. FILM-0201 is the way in.</span>
+            <span className="mt-1 block text-amber-100/85" style={EXHIBITION_PLATE_TYPE}>Arrival hall first. Relays 1–12 are ahead. Fire is first.</span>
           </span>
           <ChevronRight className="h-5 w-5 shrink-0 text-amber-200" aria-hidden="true" />
         </Link>

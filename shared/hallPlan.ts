@@ -6,6 +6,7 @@
  * Feet. +x east, +z south, y up. The dungeon wrapper sits north of the entrance.
  */
 
+import { ARRIVAL_DETAIL, ARRIVAL_HALL_TITLE, isArrivalZone } from "./arrivalHall";
 import { LA_MENARA_PROLOGUE, LA_MENARA_RELAYS, LA_MENARA_TORUS } from "./laMenara";
 import { V6_FIRE, V6_TREE, v6ClipById, v6ClipSrc, v6HallClip } from "./exhibitionPortal";
 
@@ -473,10 +474,10 @@ export function presentZone(id: string): { title: string; detail: string; plate:
       page: LA_MENARA_PROLOGUE.page,
     };
   }
-  if (id === "corridor" || id === "vault") {
+  if (isArrivalZone(id)) {
     return {
-      title: "FILM-0201 · Video 2 — Dungeon Crawl",
-      detail: "The way in. Ages 10–12. 24 seconds. Fire is the first hall, on the west side of the spine.",
+      title: ARRIVAL_HALL_TITLE,
+      detail: ARRIVAL_DETAIL,
       plate: null,
       page: null,
     };

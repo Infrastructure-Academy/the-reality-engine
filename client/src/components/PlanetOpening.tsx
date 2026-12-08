@@ -1,17 +1,17 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
+import { WELL_UNDER_RELAYS } from "@shared/arrivalHall";
 import { CLOSE_PATH, FIRE_HALL_PATH, type HallCard } from "@shared/exhibitionPortal";
 import { FirePit } from "@/components/FirePit";
 import { EXHIBITION_OPENING_TYPE } from "@/components/ExplorerVideo";
 import { beginHallStoryForPath } from "@/lib/hallStory";
 import { beginFireBedFromGesture } from "@/lib/firePlayback";
-import { beginPortalTeaserFromGesture, pausePortalTeaser, setPortalTeaserSlot, silencePortalTeaser, subscribePortalTeaserFace, unmutePortalTeaser, type TeaserFace } from "@/lib/portalTeaser";
+import { pausePortalTeaser } from "@/lib/portalTeaser";
 
 /**
- * Episode 1 opening. The teaser plays the whole exhibition as you arrive:
- * halls 1 to 12, connected. Not a thirteenth hall beside them.
- * No planet is drawn. The zero sits below and holds up the thirteen hall buttons.
- * Solar system, smoulder, settled earth, then the control panel.
+ * The molten well under the relays. Smoulder, then settled earth.
+ * Not the arrival, and not the first door. The 72-second landing film
+ * plays in the Arrival hall. No planet is drawn here.
  */
 
 const SMOULDER_AT = 4.6;
@@ -53,10 +53,10 @@ function risenCount(time: number): number {
 }
 
 const BEAT_LINE: Record<Beat, string> = {
-  solar: "The teaser plays the whole exhibition as you arrive. Halls 1 to 12, connected, on a loop. The Fractal Connector is that connection, not a thirteenth hall beside them.",
-  smoulder: "A smouldering planet, slowly becoming settled earth. The zero is below.",
-  settled: "Settled earth. Fire is harnessed, some 12,000 years ago.",
-  pillars: "The thirteen rise from the zero. They are the control panel.",
+  solar: "Under the relays. The well is quiet. It is not the arrival.",
+  smoulder: "A smouldering planet, slowly becoming settled earth. The zero is below the relays.",
+  settled: "Settled earth. Fire is harnessed, some 12,000 years ago. Still under the relays.",
+  pillars: "The relays stand above the well. The zero is not a hall and not the arrival.",
 };
 
 const WASH: Record<Beat, string> = {
@@ -157,23 +157,16 @@ export function PlanetOpening({
   state?: ReactNode;
   /** Public way into the twelve halls. Leads to the walk. */
   dock?: ReactNode;
-  /** Manuscript. Sits under the halls, above the arrival film. */
+  /** Manuscript of the well. Sits under the relays, with the well. Not the arrival. */
   below?: ReactNode;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const shaftWrapRef = useRef<HTMLDivElement>(null);
   const zeroRef = useRef<HTMLButtonElement>(null);
   const shaftRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const slotRef = useRef<HTMLDivElement>(null);
   const [beat, setBeat] = useState<Beat>(reduced ? "pillars" : "solar");
   const [arrived, setArrived] = useState(reduced);
-  const [face, setFace] = useState<TeaserFace>("pending");
-  const [silenced, setSilenced] = useState(false);
   const [moreHalls, setMoreHalls] = useState(true);
-
-  function hearTeaser() {
-    void beginPortalTeaserFromGesture();
-  }
 
   function syncHallPeek() {
     const row = shaftWrapRef.current?.querySelector("[data-testid='portal-hall-row']");
@@ -186,16 +179,6 @@ export function PlanetOpening({
     if (!(row instanceof HTMLElement)) return;
     row.scrollBy({ left: Math.max(72, row.clientWidth * 0.72), behavior: "smooth" });
   }
-
-  useLayoutEffect(() => {
-    setPortalTeaserSlot(slotRef.current);
-    return () => setPortalTeaserSlot(null);
-  }, []);
-
-  useEffect(() => subscribePortalTeaserFace((next) => {
-    setFace(next);
-    setSilenced(next !== "audible");
-  }), []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -276,45 +259,13 @@ export function PlanetOpening({
 
   return (
     <div ref={rootRef} data-testid="portal-planet-sequence" data-beat={beat} data-settled={arrived ? "true" : "false"}>
-      <div
-        data-testid="portal-fire"
-        className="relative"
-        onPointerDown={() => {
-          pausePortalTeaser();
-          const attempt = beginFireBedFromGesture();
-          void attempt.story.catch(() => undefined);
-          void attempt.ambience.catch(() => undefined);
-        }}
-      >
-        <FirePit caption="" frameClassName="pointer-events-none absolute inset-0 block h-full w-full bg-[#140c08]" />
-        <div className="relative z-10 bg-gradient-to-b from-[#050912]/88 via-[#050912]/55 to-[#140c08]/35 px-0 pb-0 pt-0">
-          {lead}
-          <div className="flex items-center justify-between gap-3" data-testid="portal-fire-caption">
-            <div className="min-w-0">{state}</div>
-            <p className="shrink-0 text-right text-amber-50" style={EXHIBITION_OPENING_TYPE}>
-              Hear the fire
-            </p>
-          </div>
-        </div>
-      </div>
+      {lead}
       <div ref={shaftWrapRef} className="flex min-w-0 items-stretch gap-1 px-1 pt-0">
-        <button
-          ref={zeroRef}
-          type="button"
-          data-testid="portal-zero"
-          data-face="quiet"
-          onClick={onReset}
-          aria-label="0. The planet. Planetary Engine. Boundary-condition reset to explore."
-          className="portal-hall-medallion portal-hall-medallion-zero touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-        >
-          <span className="portal-hall-medallion-num">0</span>
-          <span className="portal-hall-medallion-name">Planetary Engine</span>
-        </button>
         <div className="flex min-w-0 flex-1 items-stretch gap-0.5">
           <div className="min-w-0 flex-1" style={{ containerType: "inline-size" }}>
             <div
               data-testid="portal-hall-row"
-              aria-label="Halls. Scroll sideways for later halls. The last card is the epilogue, not a thirteenth hall."
+              aria-label="Relays 1 to 12. Scroll sideways for later halls. The last card is the epilogue, not a thirteenth hall."
               onScroll={syncHallPeek}
               className="w-full min-w-0 touch-pan-x overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
@@ -345,77 +296,48 @@ export function PlanetOpening({
           ) : null}
         </div>
       </div>
-      {below}
-      {face === "audible" ? (
-        <button
-          type="button"
-          data-testid="portal-hear-teaser"
-          data-playing="true"
-          onClick={() => silencePortalTeaser()}
-          aria-label="Silence the film"
-          className="relative z-20 block w-full touch-manipulation bg-transparent px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-          style={EXHIBITION_OPENING_TYPE}
-        >
-          Sound
-        </button>
-      ) : face === "picture" ? (
-        <button
-          type="button"
-          data-testid="portal-hear-teaser"
-          data-playing="true"
-          onClick={() => {
-            void unmutePortalTeaser();
+      <section data-testid="portal-well" aria-label="Molten well, under the relays" className="px-1 pt-3">
+        <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-well-line">
+          {WELL_UNDER_RELAYS}
+        </p>
+        <div
+          data-testid="portal-fire"
+          className="relative mt-2 min-h-24 overflow-hidden rounded-2xl"
+          onPointerDown={() => {
+            pausePortalTeaser();
+            const attempt = beginFireBedFromGesture();
+            void attempt.story.catch(() => undefined);
+            void attempt.ambience.catch(() => undefined);
           }}
-          aria-label="Hear the film"
-          className="relative z-20 block w-full touch-manipulation bg-transparent px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-          style={EXHIBITION_OPENING_TYPE}
         >
-          Hear
-        </button>
-      ) : (
-        <button
-          type="button"
-          data-testid="portal-hear-teaser"
-          onClick={() => hearTeaser()}
-          className="relative z-20 block w-full touch-manipulation bg-transparent px-0 text-left text-amber-50 underline decoration-amber-200/50 underline-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-          style={EXHIBITION_OPENING_TYPE}
-        >
-          Tap to hear the film
-        </button>
-      )}
-      <div className="relative z-0 -mt-[29px] overflow-hidden rounded-2xl border border-amber-200/35 bg-[#070b16]">
-        <div className="relative">
-          <div ref={slotRef} data-testid="portal-teaser-slot" />
+          <FirePit caption="" frameClassName="pointer-events-none absolute inset-0 block h-full w-full bg-[#140c08]" />
           <div className={`pointer-events-none absolute inset-0 ${WASH[beat]}`} data-testid="portal-wash" />
-          <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-[#070b16] to-transparent px-3 pb-2 pt-8">
-            <p className="min-w-0 flex-1 text-left font-heading text-sm leading-snug text-amber-50">
-              The whole exhibition
-              <span className="mt-0.5 block text-xs font-normal text-amber-100/80">Halls 1 to 12, connected. Not a thirteenth hall beside them.</span>
-            </p>
-            {face !== "blocked" ? (
-              <button
-                type="button"
-                onClick={() => {
-                  const node = document.getElementById("portal-teaser-bed");
-                  if (!(node instanceof HTMLVideoElement)) return;
-                  if (node.muted || node.paused) {
-                    void unmutePortalTeaser();
-                    return;
-                  }
-                  silencePortalTeaser();
-                }}
-                aria-label={silenced ? "Hear the film" : "Silence the film"}
-                className="inline-flex h-11 min-w-11 touch-manipulation items-center justify-center rounded-full border border-amber-200/40 bg-black/50 px-3 font-heading text-xs text-amber-50"
-              >
-                {silenced ? "Hear" : "Sound"}
-              </button>
-            ) : null}
+          <div className="relative z-10 bg-gradient-to-b from-[#050912]/88 via-[#050912]/55 to-[#140c08]/35 px-2 py-2">
+            <div className="flex items-center justify-between gap-3" data-testid="portal-fire-caption">
+              <div className="min-w-0">{state}</div>
+              <p className="shrink-0 text-right text-amber-50" style={EXHIBITION_OPENING_TYPE}>
+                Hear the fire
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-      <p data-testid="portal-beat" className="mt-0 text-center text-sm leading-snug text-amber-50">
-        {BEAT_LINE[beat]}
-      </p>
+        <button
+          ref={zeroRef}
+          type="button"
+          data-testid="portal-zero"
+          data-face="quiet"
+          onClick={onReset}
+          aria-label="0. The molten well. Planetary Engine, under the relays. Not the arrival."
+          className="portal-hall-medallion portal-hall-medallion-zero mt-2 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+        >
+          <span className="portal-hall-medallion-num">0</span>
+          <span className="portal-hall-medallion-name">Planetary Engine</span>
+        </button>
+        <p data-testid="portal-beat" className="mt-2 text-amber-50" style={EXHIBITION_OPENING_TYPE}>
+          {BEAT_LINE[beat]}
+        </p>
+        {below}
+      </section>
       {dock ? <div className="px-1 pt-3">{dock}</div> : null}
     </div>
   );

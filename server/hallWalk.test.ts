@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { ARRIVAL_HALL_TITLE } from "../shared/arrivalHall";
 import { LA_MENARA_RELAYS, LA_MENARA_TORUS } from "../shared/laMenara";
 import { HALL_STORY_AUDIO, FIRE_STORY_AUDIO_URL } from "../client/src/lib/storyAudio";
 import { FIRE_AMBIENCE_URL } from "../client/src/lib/fireDoorAudio";
@@ -139,8 +140,11 @@ describe("twelve-hall walk", () => {
     const walkFirst = source("client/src/components/PortalWalkFirst.tsx");
     expect(portal).toContain("<PortalWalkFirst");
     expect(walkFirst).toContain('data-testid="portal-walk-first"');
-    expect(portal.indexOf("<PortalWalkFirst")).toBeLessThan(portal.indexOf('data-testid="portal-manuscript"'));
-    expect(portal.indexOf('data-testid="portal-manuscript"')).toBeLessThan(portal.indexOf('data-testid="portal-cut-line"'));
+    expect(portal.indexOf("<ArrivalHall")).toBeLessThan(portal.indexOf("<PortalWalkFirst"));
+    expect(portal.indexOf("<PortalWalkFirst")).toBeLessThan(portal.indexOf('data-testid="portal-cut-line"'));
+    expect(portal.indexOf('data-testid="portal-cut-line"')).toBeLessThan(portal.indexOf('data-testid="portal-manuscript"'));
+    expect(presentZone("corridor").title).toBe(ARRIVAL_HALL_TITLE);
+    expect(presentZone("vault").title).toBe(ARRIVAL_HALL_TITLE);
     expect(portal).toContain("The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.");
     expect(walkFirst).toContain('data-testid="portal-enter-halls"');
     expect(walkFirst).toContain('data-testid="portal-hear-voice"');
