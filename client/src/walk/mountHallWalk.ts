@@ -186,6 +186,44 @@ function relayPillarTexture(relay: number, title: string, when: string, accent =
   return texture;
 }
 
+const SUPPLIED_RELAY_CARD_SOURCES = [
+  "82f11f50-0df7-40c1-9018-fe3738f8aff2_31060bf7.jpg", // Fire
+  "9c0c3bf6-f497-44f9-8fa8-3ba3d885dcb5_00fb5a5f.jpg", // Tree
+  "relay_r03_river_cropped_7b101d85.jpg", // River
+  "relay_r04_horse_cropped_14bc4a46.jpg", // Horse
+  "b6cf56b4-b863-4c78-a9df-4a3c0f986245_8bb56926.jpg", // Roads
+  "11ea3068-ea4e-4f9b-823b-cf46daaf04b1_bb23fd77.jpg", // Ships
+  "60191938-25d6-4330-b9d0-5b2dd26d2811_9e3229c9.jpg", // Loom
+  "c2b8c9cc-68f5-48a8-8a52-4b739a7d9bd6_12311993.jpg", // Rail
+  "43e264f2-fdaa-467f-9a91-318382426e48_d91cc38c.jpg", // Engine
+  "a02b3156-e2a1-48c9-820d-fcab560dcaff_80549d93.jpg", // AAA Triad
+  "c47969d6-e1e7-4237-8498-71d42a2da5d1_1fdae64f.jpg", // Orbit
+  "e9cfd1b1-98e9-4ad9-bab6-266e99cac609_8b673dc7.jpg", // Human Nodes
+] as const;
+
+function suppliedRelayCardTexture(relay: number, fallback: CanvasTexture): CanvasTexture {
+  const file = SUPPLIED_RELAY_CARD_SOURCES[relay - 1];
+  if (!file) return fallback;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 768;
+  const context = canvas.getContext("2d");
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  if (!context) return fallback;
+  context.fillStyle = "#071422";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  const image = new Image();
+  image.crossOrigin = "anonymous";
+  image.onload = () => {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    texture.needsUpdate = true;
+  };
+  image.src = `https://www.infrastructure-academy.com/manus-storage/${file}`;
+  return texture;
+}
+
 function bed(id: string): HTMLAudioElement | null {
   const node = document.getElementById(id);
   return node instanceof HTMLAudioElement ? node : null;
@@ -441,18 +479,18 @@ export function mountHallWalk(
   materials.push(fireThreshold.material);
 
   const relayPillars = [
-    [1, "FIRE", "10,000 BCE", 0xff9f43],
-    [2, "TREE", "8,000 BCE", 0x75c878],
-    [3, "RIVER", "Continuity", 0x5ab6c8],
-    [4, "STONE WHEEL", "Mobility", 0xd1b46a],
-    [5, "FORGE", "Materials", 0xd87b45],
-    [6, "ROAD", "Networks", 0x9aa6b2],
-    [7, "GUNPOWDER", "Energy", 0xb58be6],
-    [8, "RAIL", "Time", 0x7da8c8],
-    [9, "STEEL", "Industry", 0xc47c5c],
-    [10, "ORBIT", "Planetary", 0x7488d8],
-    [11, "MODERN ORBIT", "Systems", 0x8c78c4],
-    [12, "HUMAN NODES", "The return", 0xe2c78a],
+    [1, "FIRE", "10,000 BCE · The First Spark", 0xff9f43],
+    [2, "TREE", "8,000 BCE · Agriculture and Settlement", 0x75c878],
+    [3, "RIVER", "5,000 BCE · Water Engineering", 0x5ab6c8],
+    [4, "HORSE", "4,000 BCE · Domestication and Mobility", 0xd1b46a],
+    [5, "ROADS", "3,000 BCE · Connecting Civilisations", 0xd87b45],
+    [6, "SHIPS", "2,000 BCE · Maritime Engineering", 0x9aa6b2],
+    [7, "LOOM", "1,000 BCE · Pattern and Programme", 0xb58be6],
+    [8, "RAIL", "1825 CE · The Iron Network", 0x7da8c8],
+    [9, "ENGINE", "1769 CE · Power Amplification", 0xc47c5c],
+    [10, "AAA TRIAD", "1903 CE · Actual · Augmented · Avatar", 0xd07088],
+    [11, "ORBIT", "1957 CE · Beyond the Atmosphere", 0x7488d8],
+    [12, "HUMAN NODES", "2024 CE · The Living Network", 0xe2c78a],
   ] as const;
   const relayCentre = { x: 60, z: -26 };
   const relayDeck = new Mesh(new CylinderGeometry(7.2, 8.2, 0.55, 32), new MeshLambertMaterial({ color: "#182944" }));
@@ -487,7 +525,8 @@ export function mountHallWalk(
     pillar.position.set(x, 4.25, z);
     const cap = new Mesh(new CylinderGeometry(1.65, 1.65, 0.35, 10), new MeshBasicMaterial({ color }));
     cap.position.set(x, 8.6, z);
-    const label = new Mesh(new PlaneGeometry(5.6, 8.2), new MeshBasicMaterial({ map: relayPillarTexture(relay, title, when, `#${color.toString(16).padStart(6, "0")}`) }));
+    const fallbackCard = relayPillarTexture(relay, title, when, `#${color.toString(16).padStart(6, "0")}`);
+    const label = new Mesh(new PlaneGeometry(5.6, 8.2), new MeshBasicMaterial({ map: suppliedRelayCardTexture(relay, fallbackCard) }));
     label.position.set(x, 5.2, z);
     label.lookAt(relayCentre.x, 5.2, relayCentre.z);
     scene.add(pillar, cap, label);
