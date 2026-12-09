@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Compass, Crown, Eye, Film, Headphones, Map, Pause, Play, Sparkles, Volume2 } from "lucide-react";
 import { HALL_CARDS, type HallCard } from "@shared/exhibitionPortal";
-import { WALK_PATH } from "@shared/hallPlan";
 import { davidSpeak, getVoiceEnabled, setVoiceEnabled } from "@/hooks/useDavidVoice";
 import type { HallWalkHandle } from "@/walk/mountHallWalk";
 
@@ -108,24 +107,40 @@ function HallRegister({ activeId }: { activeId: string }) {
 }
 
 function ControlPad({ handleRef }: { handleRef: React.MutableRefObject<HallWalkHandle | null> }) {
+  const lookControls = CONTROLS.filter((control) => control.id === "lookLeft" || control.id === "lookRight");
+  const moveControls = CONTROLS.filter((control) => control.id === "left" || control.id === "back" || control.id === "forward" || control.id === "right");
+  const press = (control: MoveControl, down: boolean) => handleRef.current?.hold(control, down);
+  const controlButton = (control: (typeof CONTROLS)[number], emphasis = false) => (
+    <button
+      key={control.id}
+      type="button"
+      aria-label={control.label}
+      className={`group min-h-11 rounded-md border px-2 py-1.5 text-[#f2e5c2] transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a] ${emphasis ? "border-[#e2c78a]/75 bg-[#b98c3d]/18" : "border-[#e2c78a]/20 bg-[#081426]/75 hover:border-[#e2c78a]/45"}`}
+      onPointerDown={(event) => {
+        event.currentTarget.setPointerCapture(event.pointerId);
+        press(control.id, true);
+      }}
+      onPointerUp={() => press(control.id, false)}
+      onPointerCancel={() => press(control.id, false)}
+    >
+      <span className="block text-lg leading-none" aria-hidden="true">{control.glyph}</span>
+      <span className="mt-1 block text-[9px] uppercase tracking-[0.12em] text-[#d7c9a7]/65 group-hover:text-[#f2e5c2]/85">{control.label}</span>
+    </button>
+  );
+
   return (
-    <div className="grid grid-cols-3 gap-2" aria-label="3D movement controls">
-      {CONTROLS.map((control) => (
-        <button
-          key={control.id}
-          type="button"
-          className="min-h-12 rounded-lg border border-[#e2c78a]/35 bg-[#0a1a2d] px-2 text-[#f2e5c2] transition active:scale-95 active:bg-[#b98c3d]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]"
-          onPointerDown={(event) => {
-            event.currentTarget.setPointerCapture(event.pointerId);
-            handleRef.current?.hold(control.id, true);
-          }}
-          onPointerUp={() => handleRef.current?.hold(control.id, false)}
-          onPointerCancel={() => handleRef.current?.hold(control.id, false)}
-        >
-          <span className="block text-xl leading-none" aria-hidden="true">{control.glyph}</span>
-          <span className="mt-1 block text-[10px] uppercase tracking-[0.14em] text-[#d7c9a7]/70">{control.label}</span>
-        </button>
-      ))}
+    <div className="rounded-lg border border-[#e2c78a]/15 bg-[#030812]/55 p-2.5" aria-label="3D movement controls">
+      <div className="flex items-center justify-between border-b border-[#e2c78a]/10 pb-2">
+        <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#e2c78a]/70">Navigation console</p>
+        <p className="text-[10px] text-[#d7c9a7]/50">Hold to move</p>
+      </div>
+      <div className="mt-2 grid grid-cols-2 gap-2" aria-label="Look controls">
+        {lookControls.map((control) => controlButton(control))}
+      </div>
+      <div className="mt-2 grid grid-cols-4 gap-2" aria-label="Movement controls">
+        {moveControls.map((control) => controlButton(control, control.id === "forward"))}
+      </div>
+      <p className="mt-2 text-center text-[10px] text-[#d7c9a7]/50">Drag across the scene to look around</p>
     </div>
   );
 }
@@ -295,9 +310,6 @@ export default function ManusExhibition() {
               <button type="button" onClick={() => setShowRegister((value) => !value)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#5ab6c8]/35 bg-[#0b2a3b]/35 px-3 text-xs uppercase tracking-[0.14em] text-[#bde9ed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ab6c8]">
                 <Map className="h-4 w-4" /> {showRegister ? "Hide relay register" : "Show relay register"}
               </button>
-              <Link href={WALK_PATH} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#e2c78a]/25 px-3 text-xs uppercase tracking-[0.14em] text-[#d7c9a7]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]">
-                <Play className="h-4 w-4" /> Open dedicated walk
-              </Link>
             </div>
           </div>
 

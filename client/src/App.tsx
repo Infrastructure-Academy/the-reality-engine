@@ -143,7 +143,7 @@ function QuestRoutes() {
         <Route path={"/admin/igo"} component={IgoAdmin} />
         <Route path={"/exhibition"} component={IGOUmbrella} />
         <Route path={"/portal/close"} component={ExhibitionClose} />
-        <Route path={"/portal/walk"} component={HallWalk} />
+        <Route path={"/portal/walk"} component={ManusExhibition} />
         <Route path={"/portal/eh2-manus"} component={ManusExhibition} />
         <Route path={"/portal/eh2"} component={ExhibitionPortal} />
         <Route path={"/portal"} component={Eh1Walk} />
