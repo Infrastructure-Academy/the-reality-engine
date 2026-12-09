@@ -95,3 +95,14 @@ The RDS harvest will be extensive. Each relay will have a parent relay-zone reco
 - MuseumNext, “Museum Wayfinding: Six Ways to Help Visitors Navigate”: https://www.museumnext.com/article/developing-wayfinding-systems-in-museums/
 - Architizer, “An Architect’s Guide To: Museum Planning”: https://www.architizer.com/blog/practice/details/architects-guide-museum-planning/
 - U.S. Access Board, “Chapter 7: Signs”: https://www.access-board.gov/ada/guides/chapter-7-signs/
+
+
+## BIM / wayfinding implementation revision v0.7
+
+The v0.6 drawing was not sufficient for architect review: it annotated a measured room schedule but did not implement the route and visitor-control logic implied by the garden and IKEA evidence. The controlling package is now v0.7 plus `eh2-bim-spatial-model-v01.ifc` and `eh2-circulation-wayfinding-schedule-v01.*`.
+
+The controlled model uses `EH2-LG-01` local coordinates in metres, with L00 as the exhibition level. It defines stable room IDs, pillar-door thresholds, waypoints, route segments, decisions, pauses, shortcuts, recovery paths and exit direction. Each relay mapping is explicit: `Pxx-DOOR` → `Rxx-HALL` → five Web stations (`Physical`, `Biological`, `Digital`, `Social`, `Consciousness`) → five integration levels (`L1 Notice` through `L5 Decide`). The Three.js twin must consume these identifiers rather than maintaining a separate invented layout.
+
+The primary visitor sequence is arrival outside → La Menara → DAVID orientation → Planetary Engine host court → labelled relay pillar-door → relay room → five Web branches → return threshold → next relay → shared archive/media → Fractal Connector / exit horizon. Visitors retain control through named destinations, visible decision points, shortcut/recovery branches and an accessible/quiet bypass. These are functional spatial objects in the schedule and IFC property sets, not visual decoration.
+
+The package remains provisional compact design-basis geometry. It does not claim a survey, final Revit model, statutory compliance, final fire/egress, MEP design, cadastral coordinates or final cost plan. ARR-01 and ARR-02 remain explicit reconciliation items before physical pricing.

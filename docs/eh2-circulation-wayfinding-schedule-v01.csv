@@ -1,0 +1,75 @@
+at,choice,clear_route_m,clear_width_m,cue,from,id,kind,label,location,logic,name,purpose,record_type,room_id,route_type,to,width_m,x_m,y_m,z_m
+,,,,,,WP-00,arrival,,,,Outside arrival,,waypoints,ARR-02,,,,7.5,18.0,0.0
+,,,,,,WP-01,threshold,,,,La Menara threshold,,waypoints,ARR-02,,,,7.5,20.0,0.0
+,,,,,,WP-02,orientation,,,,DAVID welcome clearing,,waypoints,ORI-01,,,,5.0,24.0,0.0
+,,,,,,WP-03,hub,,,,Planetary Engine garden court,,waypoints,HST-00,,,,15.0,28.0,0.0
+,,,,,,WP-R01,relay,,,,Relay 01 Fire zone,,waypoints,R01-HALL,,,,2.5,3.0,0.0
+,,,,,,WP-R02,relay,,,,Relay 02 Tree zone,,waypoints,R02-HALL,,,,7.5,3.0,0.0
+,,,,,,WP-R03,relay,,,,Relay 03 River zone,,waypoints,R03-HALL,,,,12.5,3.0,0.0
+,,,,,,WP-R04,relay,,,,Relay 04 Horse zone,,waypoints,R04-HALL,,,,17.5,3.0,0.0
+,,,,,,WP-R05,relay,,,,Relay 05 Roads zone,,waypoints,R05-HALL,,,,2.5,9.0,0.0
+,,,,,,WP-R06,relay,,,,Relay 06 Ships zone,,waypoints,R06-HALL,,,,7.5,9.0,0.0
+,,,,,,WP-R07,relay,,,,Relay 07 Loom zone,,waypoints,R07-HALL,,,,12.5,9.0,0.0
+,,,,,,WP-R08,relay,,,,Relay 08 Rail zone,,waypoints,R08-HALL,,,,17.5,9.0,0.0
+,,,,,,WP-R09,relay,,,,Relay 09 Engine zone,,waypoints,R09-HALL,,,,2.5,15.0,0.0
+,,,,,,WP-R10,relay,,,,Relay 10 AAA Triad zone,,waypoints,R10-HALL,,,,7.5,15.0,0.0
+,,,,,,WP-R11,relay,,,,Relay 11 Orbit zone,,waypoints,R11-HALL,,,,12.5,15.0,0.0
+,,,,,,WP-R12,relay,,,,Relay 12 Human Nodes zone,,waypoints,R12-HALL,,,,17.5,15.0,0.0
+,,,,,,WP-EXIT,completion,,,,Fractal Connector / exit horizon,,waypoints,CIR-01,,,,10.0,38.0,0.0
+,,,,,outside,TH-ARR-01,arrival,La Menara double-arch arrival,,,,,thresholds,,,ARR-02,1.5,,,
+,,,,,ARR-02,TH-ARR-02,threshold,DAVID handoff threshold,,,,,thresholds,,,ORI-01,1.5,,,
+,,,,,ORI-01,TH-HST-00,hub,Planetary Engine court opening,,,,,thresholds,,,HST-00,1.5,,,
+,,,,,HST-00,TH-P01,relay-door,P01 / R01 relay card-door,,,,,thresholds,,,R01-HALL,1.5,,,
+,,,,,HST-00,TH-P02,relay-door,P02 / R02 relay card-door,,,,,thresholds,,,R02-HALL,1.5,,,
+,,,,,HST-00,TH-P03,relay-door,P03 / R03 relay card-door,,,,,thresholds,,,R03-HALL,1.5,,,
+,,,,,HST-00,TH-P04,relay-door,P04 / R04 relay card-door,,,,,thresholds,,,R04-HALL,1.5,,,
+,,,,,HST-00,TH-P05,relay-door,P05 / R05 relay card-door,,,,,thresholds,,,R05-HALL,1.5,,,
+,,,,,HST-00,TH-P06,relay-door,P06 / R06 relay card-door,,,,,thresholds,,,R06-HALL,1.5,,,
+,,,,,HST-00,TH-P07,relay-door,P07 / R07 relay card-door,,,,,thresholds,,,R07-HALL,1.5,,,
+,,,,,HST-00,TH-P08,relay-door,P08 / R08 relay card-door,,,,,thresholds,,,R08-HALL,1.5,,,
+,,,,,HST-00,TH-P09,relay-door,P09 / R09 relay card-door,,,,,thresholds,,,R09-HALL,1.5,,,
+,,,,,HST-00,TH-P10,relay-door,P10 / R10 relay card-door,,,,,thresholds,,,R10-HALL,1.5,,,
+,,,,,HST-00,TH-P11,relay-door,P11 / R11 relay card-door,,,,,thresholds,,,R11-HALL,1.5,,,
+,,,,,HST-00,TH-P12,relay-door,P12 / R12 relay card-door,,,,,thresholds,,,R12-HALL,1.5,,,
+,,,,,CIR-01,TH-EXIT-01,exit,Completion / exit direction,,,,,thresholds,,,Fractal Connector,1.5,,,
+,,,1.5,,WP-00,SEG-01,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-01,,,,
+,,,1.5,,WP-01,SEG-02,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-02,,,,
+,,,1.5,,WP-02,SEG-03,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-03,,,,
+,,,1.5,,WP-03,SEG-04,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R01,,,,
+,,,1.5,,WP-R01,SEG-05,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R02,,,,
+,,,1.5,,WP-R02,SEG-06,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R03,,,,
+,,,1.5,,WP-R03,SEG-07,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R04,,,,
+,,,1.5,,WP-R04,SEG-08,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R05,,,,
+,,,1.5,,WP-R05,SEG-09,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R06,,,,
+,,,1.5,,WP-R06,SEG-10,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R07,,,,
+,,,1.5,,WP-R07,SEG-11,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R08,,,,
+,,,1.5,,WP-R08,SEG-12,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R09,,,,
+,,,1.5,,WP-R09,SEG-13,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R10,,,,
+,,,1.5,,WP-R10,SEG-14,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R11,,,,
+,,,1.5,,WP-R11,SEG-15,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-R12,,,,
+,,,1.5,,WP-R12,SEG-16,,,,visible forward sequence; landmark-to-landmark,,,primary_route,,primary,WP-EXIT,,,,
+,,,1.5,,HST-00,SC-01,,,,recover from hub to relay cross-aisle,,,shortcuts_and_recovery,,shortcut,CIR-02,,,,
+,,,1.5,,CIR-02,SC-02,,,,bypass a relay row without losing orientation,,,shortcuts_and_recovery,,shortcut,CIR-01,,,,
+,,,1.5,,MED-01,SC-03,,,,leave archive and rejoin the forward spine,,,shortcuts_and_recovery,,shortcut,CIR-01,,,,
+,,,1.5,,ORI-01,SC-04,,,,return to arrival if visitor needs to pause or exit early,,,shortcuts_and_recovery,,recovery,ARR-02,,,,
+WP-00,enter / read the invitation / continue,,,La Menara portal and DAVID light,,DP-00,,,,,,,decision_points,,,,,,,
+WP-02,understand route / choose pace,,,DAVID handoff and visible hub,,DP-01,,,,,,,decision_points,,,,,,,
+WP-03,choose relay pillar-door,,,12 labelled cards around Planetary Engine,,DP-HST,,,,,,,decision_points,,,,,,,
+WP-R01,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R01,,,,,,,decision_points,,,,,,,
+WP-R02,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R02,,,,,,,decision_points,,,,,,,
+WP-R03,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R03,,,,,,,decision_points,,,,,,,
+WP-R04,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R04,,,,,,,decision_points,,,,,,,
+WP-R05,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R05,,,,,,,decision_points,,,,,,,
+WP-R06,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R06,,,,,,,decision_points,,,,,,,
+WP-R07,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R07,,,,,,,decision_points,,,,,,,
+WP-R08,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R08,,,,,,,decision_points,,,,,,,
+WP-R09,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R09,,,,,,,decision_points,,,,,,,
+WP-R10,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R10,,,,,,,decision_points,,,,,,,
+WP-R11,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R11,,,,,,,decision_points,,,,,,,
+WP-R12,choose Web branch / return to relay threshold,,,five Web stations and visible exit point,,DP-R12,,,,,,,decision_points,,,,,,,
+WP-EXIT,complete / enter Fractal Connector,,,forward horizon and completion marker,,DP-EXIT,,,,,,,decision_points,,,,,,,
+,,1.5,,,,PAUSE-01,,,ARR-01,,,deep-time look-back and sensory reset,pause_and_orientation_points,,,,,,,
+,,1.5,,,,PAUSE-02,,,ORI-01,,,family orientation and guide handoff,pause_and_orientation_points,,,,,,,
+,,1.5,,,,PAUSE-03,,,HST-00,,,central clearing; choose next relay without blocking,pause_and_orientation_points,,,,,,,
+,,1.5,,,,PAUSE-04,,,MED-01,,,quiet archive / manuscript study,pause_and_orientation_points,,,,,,,
+,,1.5,,,,PAUSE-05,,,CIR-01,,,recovery before completion horizon,pause_and_orientation_points,,,,,,,

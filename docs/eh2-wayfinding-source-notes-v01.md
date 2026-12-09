@@ -36,3 +36,12 @@ The v0.6 plan shows a numbered red route from outside entry through La Menara, D
 The IKEA photographs supplied for review are therefore not being read as a request to copy a retail store. They are evidence of a complete wayfinding system: an overview board, department landmarks, explicit shortcuts, readable destinations, a primary sequence and a visitor’s ability to recover. EH2 must make those functions experiential in the first-person app, not merely mention them in a plan note.
 
 Maplewood is used as a spatial-thinking precedent for entry anchoring, a public circulation spine, clustered destinations, shared/support spaces and a complete visitor journey. Maplewood dimensions are not copied into EH2. EH2 retains the provisional compact 20 m × 40 m / 800 m² basis and must still receive surveyed, accessibility, fire, egress, MEP and statutory coordination.
+
+
+## Implemented BIM consequence — v0.7
+
+The evidence is now represented as implementable spatial logic rather than annotation. `eh2-circulation-wayfinding-schedule-v01.json` defines named destinations, waypoint coordinates, threshold/door IDs, a primary sequence, shortcuts, recovery, decision points, pauses and completion direction. `eh2-bim-spatial-model-v01.ifc` carries the corresponding 20 room spaces, thresholds, waypoints and Web-station proxies with stable property-set IDs. The v0.7 plan is generated from this same controlled data.
+
+The garden references are implemented as central host orientation, visible hierarchy, framed room reveals, primary and secondary routes, pause/recovery locations and choice without confusion. The IKEA evidence is implemented as a clear start, labelled destinations, deliberate sequence, route recovery, practical facilities/level information and a completion horizon. No commercial IKEA layout or retail pressure is being copied.
+
+The implementation rule for the digital twin is: a visitor approaches `Pxx-DOOR`, reads the relay card above it, crosses `TH-Pxx`, enters `Rxx-HALL`, explores its five Web stations and five integration levels, and returns to a shared route waypoint. This relationship is represented in the `relay_pillar_room_web_level_mappings` collection and in IFC property sets.
