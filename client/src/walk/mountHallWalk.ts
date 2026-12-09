@@ -356,6 +356,7 @@ export function mountHallWalk(
   materials.push(gateNavy, gateEdge, gateGlow);
   const gateBack = new Mesh(new BoxGeometry(16.8, 10.6, 0.7), gateNavy);
   gateBack.position.set(60, 4.55, portalZ + 0.3);
+  gateBack.visible = false;
   scene.add(gateBack);
   const gateBars = [
     [16.8, 0.18, 0.12, 60, 9.6], [16.8, 0.12, 0.12, 60, 9.15], [16.8, 0.12, 0.12, 60, 0.25],
@@ -400,6 +401,7 @@ export function mountHallWalk(
       screen.position.set(centreX + offset, 4.2 + Math.abs(offset) * 0.25, portalZ - 4.1); scene.add(screen);
     }
   }
+  voidMat.visible = false;
   // Art-deco circuit traces make the gate read as an exhibition simulator,
   // while the reflective ruling gives the visitor a strong approach line.
   for (const side of [-1, 1]) {
@@ -442,11 +444,33 @@ export function mountHallWalk(
       if (Number.isFinite(maxSize) && maxSize > 0) model.scale.setScalar(16 / maxSize);
       model.position.set(60, 0.02 - extent.minY * model.scale.y, portalZ - 0.65);
       generatedGate.add(model);
-      generatedGate.visible = true;
+      // Archived for later inspection; this generated result is not shown
+      // until it passes a visual gate-quality check.
+      generatedGate.visible = false;
     },
     undefined,
     () => { generatedGate.visible = false; },
   );
+  const arrivalBackdropCanvas = document.createElement("canvas");
+  arrivalBackdropCanvas.width = 1600; arrivalBackdropCanvas.height = 900;
+  const arrivalBackdropTexture = new CanvasTexture(arrivalBackdropCanvas);
+  arrivalBackdropTexture.colorSpace = SRGBColorSpace;
+  const arrivalBackdropImage = new Image();
+  arrivalBackdropImage.crossOrigin = "anonymous";
+  arrivalBackdropImage.onload = () => {
+    const context = arrivalBackdropCanvas.getContext("2d");
+    if (!context) return;
+    context.drawImage(arrivalBackdropImage, 0, 0, arrivalBackdropCanvas.width, arrivalBackdropCanvas.height);
+    arrivalBackdropTexture.needsUpdate = true;
+  };
+  arrivalBackdropImage.src = "/manus-storage/public/la-menara-arrival-environment_a97b5b72.jpg";
+  const arrivalBackdrop = new Mesh(
+    new PlaneGeometry(16.4, 9.2),
+    new MeshBasicMaterial({ map: arrivalBackdropTexture, transparent: true, opacity: 0.92, depthWrite: false }),
+  );
+  arrivalBackdrop.position.set(60, 4.65, portalZ + 0.8);
+  arrivalBackdrop.rotation.y = Math.PI;
+  scene.add(arrivalBackdrop);
 
   for (const z of [-164, -142, -122]) {
     for (const x of [50.2, 61.8]) {
