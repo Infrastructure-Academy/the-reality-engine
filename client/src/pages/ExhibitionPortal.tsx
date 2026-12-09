@@ -30,6 +30,7 @@ import {
   laMenaraPageHref,
 } from "@shared/laMenara";
 import { ArrivalHall } from "@/components/ArrivalHall";
+import { Eh1ImmersiveHall } from "@/components/Eh1ImmersiveHall";
 import { ExhibitionClip } from "@/components/ExhibitionClip";
 import { ExhibitionDavidHost } from "@/components/ExhibitionDavidHost";
 import { EXHIBITION_OPENING_TYPE, EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
@@ -214,6 +215,14 @@ export default function ExhibitionPortal() {
   }
 
   const held = v6HeldClips();
+
+  if (!eh2) {
+    return (
+      <div className="eh1-immersive-page bg-[#1a1612]" data-testid="portal-cut" data-eh1="immersive">
+        <Eh1ImmersiveHall />
+      </div>
+    );
+  }
 
   return (
     <div className="mobile-content-pad min-h-screen overflow-x-hidden bg-[#050912] text-amber-50" data-testid="portal-cut">

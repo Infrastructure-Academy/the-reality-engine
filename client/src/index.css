@@ -540,3 +540,18 @@
     pointer-events: none;
   }
 }
+
+  /* EH1 is the exhibition hall itself, filling the phone between the door bar and the tabs. */
+  .eh1-immersive-page {
+    height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
+    overflow: hidden;
+  }
+  .eh1-immersive-hall {
+    width: 100%;
+    height: 100%;
+  }
+  @media (max-width: 767px) {
+    .eh1-immersive-page {
+      height: calc(100svh - 36px - env(safe-area-inset-top, 0px) - 2.75rem - env(safe-area-inset-bottom, 0px));
+    }
+  }

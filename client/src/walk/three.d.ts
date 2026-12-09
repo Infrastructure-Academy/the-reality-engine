@@ -25,9 +25,32 @@ declare module "three" {
   export class Material extends Node {}
   export const SRGBColorSpace: string;
   export const RepeatWrapping: number;
+
+  export class Fog extends Node {}
+  export class Group extends Node {}
+  export class AmbientLight extends Node {}
+  export class DirectionalLight extends Node {}
+  export class SpotLight extends Node {}
+  export class MeshStandardMaterial extends Node {}
+  export class Vector2 extends Node {}
+  export class PMREMGenerator extends Node {
+    fromScene(...args: any[]): { texture: any };
+    dispose(): void;
+  }
+  export const ACESFilmicToneMapping: number;
+  export const AdditiveBlending: number;
+  export const DoubleSide: number;
+  export const PCFSoftShadowMap: number;
 }
+
 
 declare module "three/addons/utils/BufferGeometryUtils.js" {
   import type { BufferGeometry } from "three";
   export function mergeGeometries(geometries: BufferGeometry[], useGroups?: boolean): BufferGeometry | null;
+}
+
+declare module "three/examples/jsm/environments/RoomEnvironment.js" {
+  export class RoomEnvironment {
+    constructor();
+  }
 }
