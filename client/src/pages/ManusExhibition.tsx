@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
-import { Compass, Crown, Eye, Headphones, Map, Pause, Play, Sparkles, Volume2 } from "lucide-react";
+import { Compass, Crown, Eye, Film, Headphones, Map, Pause, Play, Sparkles, Volume2 } from "lucide-react";
 import { HALL_CARDS, type HallCard } from "@shared/exhibitionPortal";
 import { WALK_PATH } from "@shared/hallPlan";
 import { davidSpeak, getVoiceEnabled, setVoiceEnabled } from "@/hooks/useDavidVoice";
@@ -18,6 +18,28 @@ const CONTROLS: readonly { id: MoveControl; label: string; glyph: string }[] = [
   { id: "back", label: "Back", glyph: "↓" },
   { id: "right", label: "Strafe right", glyph: "→" },
 ];
+
+const EXHIBITION_FILMS = [
+  { id: "intro", label: "Planetary zero", sublabel: "Arrival film", src: "/portal/v6-exhibition/00_intro.mp4" },
+  { id: "fire", label: "Fire", sublabel: "Relay 01", src: "/portal/v6-exhibition/01_fire.mp4" },
+  { id: "tree", label: "Tree", sublabel: "Relay 02", src: "/portal/v6-exhibition/02_tree.mp4" },
+  { id: "river", label: "River", sublabel: "Relay 03", src: "/portal/v6-exhibition/03_river.mp4" },
+  { id: "stone-wheel", label: "Stone wheel", sublabel: "Relay 04", src: "/portal/v6-exhibition/04_stone_wheel.mp4" },
+  { id: "forge", label: "Forge", sublabel: "Relay 05", src: "/portal/v6-exhibition/05_forge.mp4" },
+  { id: "road", label: "Road", sublabel: "Relay 06", src: "/portal/v6-exhibition/06_road.mp4" },
+  { id: "gunpowder", label: "Gunpowder", sublabel: "Relay 07", src: "/portal/v6-exhibition/07_gunpowder.mp4" },
+  { id: "rail", label: "Rail and steam", sublabel: "Relay 08", src: "/portal/v6-exhibition/08_rail_steam.mp4" },
+  { id: "steel", label: "Steel", sublabel: "Relay 09", src: "/portal/v6-exhibition/09_steel.mp4" },
+  { id: "modern-orbit", label: "Modern orbit", sublabel: "Relays 10–11", src: "/portal/v6-exhibition/10_11_modern_orbit.mp4" },
+  { id: "human", label: "Human nodes", sublabel: "Relay 12", src: "/portal/v6-exhibition/12_human.mp4" },
+  { id: "close", label: "Fractal Connector", sublabel: "Epilogue", src: "/portal/v6-exhibition/13_close.mp4" },
+] as const;
+
+type ExhibitionFilm = (typeof EXHIBITION_FILMS)[number];
+
+function filmById(id: string): ExhibitionFilm {
+  return EXHIBITION_FILMS.find((film) => film.id === id) ?? EXHIBITION_FILMS[0];
+}
 
 const DAVID_LINES: Record<string, string> = {
   corridor: "You are at the threshold. Begin at the zero, then walk the relay sequence. The building will teach you its order.",
@@ -110,6 +132,7 @@ function ControlPad({ handleRef }: { handleRef: React.MutableRefObject<HallWalkH
 
 export default function ManusExhibition() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const walkSectionRef = useRef<HTMLElement>(null);
   const handleRef = useRef<HallWalkHandle | null>(null);
   const [zone, setZone] = useState<ZoneState>({ id: "corridor", notice: null });
   const [voiceOn, setVoiceOn] = useState(() => getVoiceEnabled());
@@ -117,10 +140,12 @@ export default function ManusExhibition() {
   const [walkReady, setWalkReady] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
+  const [selectedFilmId, setSelectedFilmId] = useState("intro");
 
   const currentHall = useMemo(() => hallById(zone.id), [zone.id]);
   const currentTitle = zoneTitle(zone.id);
   const currentLine = davidLine(zone.id);
+  const selectedFilm = filmById(selectedFilmId);
 
   const speakCurrent = useCallback(() => {
     if (!voiceOn) return;
@@ -163,6 +188,8 @@ export default function ManusExhibition() {
     if (!next) window.speechSynthesis?.cancel();
   };
 
+  const enterFloor = () => walkSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#030812] text-[#f4e8c9]" data-testid="manus-eh2">
       <section className="relative border-b border-[#e2c78a]/20 bg-[radial-gradient(circle_at_50%_0%,rgba(226,199,138,0.16),transparent_38%),linear-gradient(180deg,#071a2d_0%,#030812_80%)] px-4 pb-5 pt-5 sm:px-8">
@@ -180,13 +207,46 @@ export default function ManusExhibition() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-3 py-4 sm:px-8" aria-label="Three-dimensional exhibition walkthrough">
+      <section className="mx-auto max-w-6xl px-3 pt-4 sm:px-8 sm:pt-7" aria-label="Arrival film and exhibition sequence">
+        <div className="overflow-hidden rounded-2xl border border-[#e2c78a]/40 bg-[#050d19] shadow-[0_0_70px_rgba(5,18,35,0.85)]">
+          <div className="flex items-center justify-between gap-3 border-b border-[#e2c78a]/20 bg-[#08182a] px-4 py-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <Film className="h-4 w-4 shrink-0 text-[#e2c78a]" />
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#e2c78a]/75">The exhibition film</p>
+                <p className="truncate font-heading text-sm text-[#fff1c8]">{selectedFilm.label} · {selectedFilm.sublabel}</p>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-full border border-[#e2c78a]/30 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#d7c9a7]/75">Source film</span>
+          </div>
+          <div className="relative bg-black">
+            <video key={selectedFilm.src} className="aspect-video w-full object-cover" src={selectedFilm.src} autoPlay muted loop playsInline controls preload="metadata" aria-label={`${selectedFilm.label} exhibition film`} />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-4 pt-12 sm:px-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#e2c78a]">An Infrastructure Odyssey</p>
+              <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#f4e8c9]/85">Enter the designed exhibition first. The planetary zero opens into a sequence of distinct relay environments.</p>
+            </div>
+          </div>
+          <div className="border-t border-[#e2c78a]/20 bg-[#061120] p-3 sm:p-4">
+            <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Exhibition film sequence">
+              {EXHIBITION_FILMS.map((film) => (
+                <button key={film.id} type="button" onClick={() => setSelectedFilmId(film.id)} className={`min-w-[118px] rounded-lg border px-3 py-2 text-left transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a] ${selectedFilm.id === film.id ? "border-[#e2c78a] bg-[#b98c3d]/20" : "border-[#e2c78a]/20 bg-[#071426]"}`} aria-pressed={selectedFilm.id === film.id}>
+                  <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-[#e2c78a]/75">{film.sublabel}</span>
+                  <span className="mt-1 block text-xs text-[#f4e8c9]/85">{film.label}</span>
+                </button>
+              ))}
+            </div>
+            <button type="button" onClick={enterFloor} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#5ab6c8]/45 bg-[#0b2a3b]/60 px-3 text-xs uppercase tracking-[0.16em] text-[#bde9ed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ab6c8]"><Play className="h-4 w-4" /> Enter the 3D floor</button>
+          </div>
+        </div>
+      </section>
+
+      <section ref={walkSectionRef} className="mx-auto max-w-6xl scroll-mt-4 px-3 py-4 sm:px-8" aria-label="Three-dimensional exhibition walkthrough">
         <div className="overflow-hidden rounded-2xl border border-[#e2c78a]/35 bg-[#050d19] shadow-[0_0_60px_rgba(5,18,35,0.8)]">
           <div className="flex items-center justify-between gap-3 border-b border-[#e2c78a]/20 bg-[#08182a] px-3 py-2 sm:px-4">
             <div className="flex min-w-0 items-center gap-2">
               <Compass className="h-4 w-4 shrink-0 text-[#e2c78a]" />
               <div className="min-w-0">
-                <p className="truncate font-mono text-[10px] uppercase tracking-[0.2em] text-[#e2c78a]/75">Current station</p>
+                <p className="truncate font-mono text-[10px] uppercase tracking-[0.2em] text-[#e2c78a]/75">Walk the floor</p>
                 <p className="truncate font-heading text-sm text-[#fff1c8]">{currentTitle}</p>
               </div>
             </div>
