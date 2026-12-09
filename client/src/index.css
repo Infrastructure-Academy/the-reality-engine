@@ -286,7 +286,130 @@
   /* Mobile bottom padding when tab bar is present */
   @media (max-width: 767px) {
     .mobile-content-pad {
-      padding-bottom: 5rem;
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    }
+    /* The portal's first screen is short. A 44px sticky tab still holds the
+       Exhibition label and leaves the teaser control above it. */
+    body:has([data-testid="portal-cut"]) nav.fixed.bottom-0 > div {
+      height: 2.75rem !important;
+    }
+    body:has([data-testid="portal-cut"]) nav.fixed.bottom-0 button {
+      height: 2.5rem !important;
+    }
+  }
+
+  /* A classic scrollbar steals the width that keeps the 20pt page line
+     on one line. Overlay it so 360px still has room for that line. */
+  html:has([data-testid="portal-cut"]) {
+    scrollbar-width: none;
+  }
+  html:has([data-testid="portal-cut"])::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  /* 20pt stays. At 360 the line is a few pixels wider than the column, so a
+     slight tracking tighten keeps “254 pages. 28 March 2026.” on one line
+     and stops it pushing the teaser caption under the Exhibition tab. */
+  .portal-page-line {
+    white-space: nowrap;
+  }
+  @media (max-width: 389px) {
+    .portal-page-line {
+      letter-spacing: -0.022em;
+    }
+  }
+
+  [data-testid="portal-beat"] {
+    scroll-margin-bottom: calc(3.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .portal-stage-frame {
+    box-shadow:
+      inset 0 0 0 1px rgba(226, 199, 138, 0.92),
+      inset 0 0 0 5px rgba(7, 18, 36, 0.55),
+      inset 0 0 0 6px rgba(226, 199, 138, 0.4);
+  }
+
+  .portal-gold-control {
+    border: 1px solid rgba(226, 199, 138, 0.78);
+    background: linear-gradient(180deg, #1a314c 0%, #071422 100%);
+    color: #f6e7c1;
+    box-shadow: inset 0 0 0 1px rgba(226, 199, 138, 0.28);
+  }
+
+  .portal-move-control {
+    font-family: Cinzel, serif;
+    font-size: 0.875rem;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+
+  .portal-gold-control-primary {
+    border-color: #e2c78a;
+    background: linear-gradient(180deg, rgba(72, 52, 16, 0.55) 0%, #0c1c33 100%);
+  }
+
+  .portal-hall-slot {
+    width: 5.5rem;
+  }
+
+  .portal-hall-medallion {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 3.5rem;
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.05rem;
+    border: 1px solid #e2c78a;
+    background:
+      radial-gradient(circle at 50% 28%, rgba(226, 199, 138, 0.2), transparent 58%),
+      linear-gradient(180deg, #1a3654 0%, #071422 78%);
+    box-shadow: inset 0 0 0 1px rgba(226, 199, 138, 0.38);
+    padding: 0.28rem 0.22rem 0.32rem;
+    text-align: center;
+    color: #f6e7c1;
+  }
+
+  .portal-hall-medallion-zero {
+    width: 5.85rem;
+    flex-shrink: 0;
+  }
+
+  .portal-hall-medallion-num {
+    font-family: Cinzel, serif;
+    font-size: 0.95rem;
+    line-height: 1;
+    color: #f3d78a;
+  }
+
+  .portal-hall-medallion-name {
+    display: block;
+    max-width: 100%;
+    margin-top: 0.12rem;
+    font-family: Cinzel, serif;
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: #f6e7c1;
+  }
+
+  /* First screen of the portal: the walk fills the phone, above the Exhibition tab. */
+  .portal-walk-first {
+    box-sizing: border-box;
+    height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
+    max-height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
+    touch-action: pan-y;
+  }
+  @media (max-width: 767px) {
+    .portal-walk-first {
+      height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
+      max-height: calc(100svh - 36px - env(safe-area-inset-top, 0px));
+      padding-bottom: calc(2.75rem + env(safe-area-inset-bottom, 0px));
     }
   }
 
@@ -306,6 +429,84 @@
 
   .heat-dot-breathe {
     animation: heatBreathe 2.5s ease-in-out infinite;
+  }
+
+  /* Living fire on the Fire door cards. Transform and opacity only, so a phone can keep nine of them smooth. */
+  .fire-card {
+    overflow: hidden;
+  }
+  .fire-card::before,
+  .fire-card::after {
+    content: "";
+    position: absolute;
+    left: -8%;
+    right: -8%;
+    bottom: -30%;
+    height: 85%;
+    pointer-events: none;
+    border-radius: 50% 50% 0 0;
+  }
+  .fire-card::before {
+    background: radial-gradient(ellipse at 50% 100%, rgba(255, 150, 30, 0.55), rgba(180, 40, 0, 0.16) 42%, transparent 70%);
+    animation: fireFlicker 0.68s ease-in-out infinite;
+  }
+  .fire-card::after {
+    background:
+      radial-gradient(ellipse at 32% 100%, rgba(255, 220, 120, 0.45), transparent 46%),
+      radial-gradient(ellipse at 68% 100%, rgba(255, 80, 0, 0.4), transparent 48%);
+    animation: fireLick 0.91s ease-in-out infinite;
+  }
+  @keyframes fireFlicker {
+    0% { opacity: 0.45; transform: translate3d(0, 2%, 0) scale(1, 0.92); }
+    18% { opacity: 0.92; transform: translate3d(-2%, -6%, 0) scale(1.06, 1.08); }
+    37% { opacity: 0.38; transform: translate3d(2%, 0, 0) scale(0.94, 0.88); }
+    55% { opacity: 0.84; transform: translate3d(-1%, -4%, 0) scale(1.02, 1.12); }
+    74% { opacity: 0.5; transform: translate3d(3%, -1%, 0) scale(1.08, 0.9); }
+    100% { opacity: 0.7; transform: translate3d(0, -3%, 0) scale(0.98, 1.04); }
+  }
+  @keyframes fireLick {
+    0% { opacity: 0.3; transform: translate3d(0, 8%, 0) scaleX(0.9); }
+    40% { opacity: 0.75; transform: translate3d(-3%, -8%, 0) scaleX(1.08); }
+    100% { opacity: 0.42; transform: translate3d(3%, -2%, 0) scaleX(0.96); }
+  }
+
+  /* Slow light through the Tree hall canopy. Opacity only, so a phone stays smooth. Not a flame. */
+  .tree-canopy-light {
+    background: radial-gradient(ellipse at 50% 18%, rgba(186, 230, 150, 0.45), rgba(40, 120, 70, 0.08) 42%, transparent 70%);
+    mix-blend-mode: screen;
+    animation: treeCanopyBreath 7.5s ease-in-out infinite;
+  }
+  @keyframes treeCanopyBreath {
+    0%, 100% { opacity: 0.28; }
+    50% { opacity: 0.7; }
+  }
+  @keyframes latticeRun {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes latticePulse {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+  }
+  .lattice-run {
+    transform-box: view-box;
+    transform-origin: 320px 230px;
+    animation: latticeRun 48s linear infinite;
+  }
+  .lattice-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: latticePulse 2.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tree-canopy-light {
+      animation: none;
+      opacity: 0.4;
+    }
+    .lattice-run,
+    .lattice-pulse {
+      animation: none;
+    }
   }
 
   @keyframes confettiFall {

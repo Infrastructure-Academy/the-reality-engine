@@ -3,222 +3,41 @@ import { Button } from "@/components/ui/button";
 import { RELAYS, WEBS } from "@shared/gameData";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ChevronRight, Zap, Globe, BookOpen, Trophy, Library, Play, Volume2, Shield, ArrowDown, Gamepad2, Compass, Share2 } from "lucide-react";
+import { ChevronRight, Zap, Globe, BookOpen, Trophy, Library, Gamepad2, Compass, Share2 } from "lucide-react";
 import { SocialFollowButtons } from "@/components/SocialFollowButtons";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useT, useLanguage } from "@/contexts/LanguageContext";
 import { ImageLightbox } from "@/components/ImageLightbox";
-import { ContinueBanner } from "@/components/ContinueBanner";
-import { PipelineHotspots } from "@/components/PipelineHotspots";
+import { GameModeGates } from "@/components/GameModeGates";
+import { PlayEnter } from "@/components/PlayEnter";
+import { BadgeCollection } from "@/components/BadgeDisplay";
+import { useSharedDiscoveryXp } from "@/lib/sharedProgress";
 import { ShareCardGallery } from "@/components/ShareCardGallery";
 import { ShareCard } from "@/components/ShareCard";
 import { BrandI } from "@/components/BrandI";
-import { useState, useEffect, useMemo, useRef, useCallback, Fragment } from "react";
+import { useState, useEffect, useMemo, useCallback, Fragment } from "react";
+import { STATED_GENERATIONS } from "@shared/playerProgress";
+import { useLitRelays } from "@/lib/sharedProgress";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
 import { ImmersiveOpening } from "@/components/ImmersiveOpening";
 
 
 
-const INTRO_VIDEOS = [
-  {
-    id: "v1",
-    title: "V1 — Relay Spinner",
-    subtitle: "Ages 8–10",
-    tier: "Explorer",
-    color: "#ef4444",
-    borderColor: "border-red-500/30",
-    bgColor: "from-red-600/10",
-    url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/FINAL-v1-relay-spinner_641673d9.mp4",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/poster-v1-spinner_9f5e1782.jpg",
-    music: "Upbeat Anime EDM",
-    status: "APPROVED",
-  },
-  {
-    id: "v2",
-    title: "V2 — Dungeon Crawl",
-    subtitle: "Ages 10–12",
-    tier: "Explorer",
-    color: "#ef4444",
-    borderColor: "border-red-500/30",
-    bgColor: "from-red-600/10",
-    url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/FINAL-v2-dungeon-crawl_3914ce50.mp4",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/poster-v2-dungeon_bd3d6e87.jpg",
-    music: "Upbeat Anime EDM",
-    status: "APPROVED",
-  },
-  {
-    id: "v3",
-    title: "V3 — Grey Matter",
-    subtitle: "Ages 12–14",
-    tier: "Explorer",
-    color: "#ef4444",
-    borderColor: "border-red-500/30",
-    bgColor: "from-red-600/10",
-    url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/FINAL-v3-grey-matter_5eaff673.mp4",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/poster-v3-greymatter_7f73cf17.jpg",
-    music: "Heroic Brass",
-    status: "APPROVED",
-  },
-  {
-    id: "v4a",
-    title: "V4-A — Flight Deck Spec",
-    subtitle: "Ages 14–18",
-    tier: "Flight Deck",
-    color: "#06b6d4",
-    borderColor: "border-cyan-500/30",
-    bgColor: "from-cyan-600/10",
-    url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/FINAL-v4a-v2_4d1e0f2d.mp4",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/verify-FINAL-v4a-v2_4a74a196.png",
-    music: "Dark Ambient",
-    status: "APPROVED",
-  },
-  {
-    id: "v4b-starborne",
-    title: "V4-B — Starborne",
-    subtitle: "Ages 14–18",
-    tier: "Flight Deck",
-    color: "#06b6d4",
-    borderColor: "border-cyan-500/30",
-    bgColor: "from-cyan-600/10",
-    url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/FINAL-v4b-starborne-v2_3da00f9a.mp4",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/verify-FINAL-v4b-starborne-v2_77747490.png",
-    music: "Star Wars Brass 3%",
-    status: "APPROVED",
-  },
-  {
-    id: "v4b-starwars",
-    title: "V4-B — Star Wars Alt",
-    subtitle: "Ages 14–18",
-    tier: "Flight Deck",
-    color: "#06b6d4",
-    borderColor: "border-cyan-500/30",
-    bgColor: "from-cyan-600/10",
-    url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/FINAL-v4b-starwars-v2_4c907eed.mp4",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/verify-FINAL-v4b-starwars-v2_76a723ca.png",
-    music: "Star Wars Style 1%",
-    status: "APPROVED",
-  },
-  {
-    id: "v5a",
-    title: "V5-A — Scholar's Secret",
-    subtitle: "Ages 18+",
-    tier: "Scholar",
-    color: "#f59e0b",
-    borderColor: "border-amber-500/30",
-    bgColor: "from-amber-600/10",
-    url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/FINAL-v5a-v2_a35db770.mp4",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/verify-FINAL-v5a-v2_f6917b44.png",
-    music: "Classical Piano 3%",
-    status: "APPROVED",
-  },
-  {
-    id: "v5b",
-    title: "V5-B — Middle-Earth",
-    subtitle: "Ages 18+",
-    tier: "Scholar",
-    color: "#f59e0b",
-    borderColor: "border-amber-500/30",
-    bgColor: "from-amber-600/10",
-    url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/FINAL-v5b-v2_7d94978c.mp4",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/verify-FINAL-v5b-v2_192a8f1c.png",
-    music: "LOTR Orchestral 0.5%",
-    status: "APPROVED",
-  },
-];
-
-function VideoGallery() {
-  const t = useT();
-  const [activeVideo, setActiveVideo] = useState<string | null>(null);
-
+/* ── Relay Collection Tracker — shows personal relay progress from localStorage ── */
+function DoorBadges() {
+  const xp = useSharedDiscoveryXp();
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {INTRO_VIDEOS.map((video, i) => (
-        <motion.div
-          key={video.id}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: i * 0.06 }}
-          className={`rounded-xl border ${video.borderColor} bg-gradient-to-b ${video.bgColor} to-transparent overflow-hidden backdrop-blur-sm`}
-        >
-          {/* Video Player */}
-          <div className="relative aspect-video bg-black/50">
-            <video
-              src={video.url}
-              controls
-              preload="none"
-              playsInline
-              crossOrigin="anonymous"
-              poster={video.thumbnail}
-              className="w-full h-full object-cover"
-              onPlay={() => setActiveVideo(video.id)}
-              onPause={() => setActiveVideo(null)}
-            />
-            {activeVideo !== video.id && (
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="w-10 h-10 rounded-full bg-black/60 flex items-center justify-center">
-                  <Play className="w-4 h-4 text-white ml-0.5" />
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Info */}
-          <div className="p-3">
-            <div className="flex items-center justify-between mb-1">
-              <h4 className="text-xs font-heading font-bold tracking-wide" style={{ color: video.color }}>
-                {t(`video.${video.id}`) || video.title}
-              </h4>
-            </div>
-            <p className="text-[10px] text-muted-foreground">{t(`age.${video.id}`) || video.subtitle} • {t(`tier.${video.tier.toLowerCase().replace(/ /g, '')}`) || video.tier}</p>
-            <div className="flex items-center gap-1 mt-1.5">
-              <Volume2 className="w-3 h-3 text-muted-foreground/60" />
-              <span className="text-[10px] text-muted-foreground/60">{video.music}</span>
-            </div>
-            <span className={`inline-block mt-1.5 text-[9px] px-1.5 py-0.5 rounded-full font-bold tracking-wider ${
-              video.status === "APPROVED"
-                ? "bg-green-500/20 text-green-400 border border-green-500/30"
-                : video.status === "REPLACED"
-                ? "bg-slate-500/20 text-slate-400 border border-slate-500/30 line-through"
-                : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
-            }`}>
-              {t(`video.${video.status.toLowerCase()}`) || video.status}
-            </span>
-          </div>
-        </motion.div>
-      ))}
+    <div className="container max-w-4xl px-3 pb-6" data-testid="home-badge-collection">
+      <h3 className="mb-2 font-heading text-sm tracking-wide text-amber-100">Badges</h3>
+      <BadgeCollection totalXp={xp} />
     </div>
   );
 }
 
-/* ── Relay Collection Tracker — shows personal relay progress from localStorage ── */
 function RelayCollectionTracker() {
   const t = useT();
-  const [collection, setCollection] = useState<Set<number>>(new Set());
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("tre_spinner_collection");
-      if (saved) setCollection(new Set(JSON.parse(saved)));
-    } catch { /* ignore corrupt data */ }
-    setLoaded(true);
-  }, []);
-
-  // Listen for storage changes (e.g. if player collects a relay in another tab)
-  useEffect(() => {
-    const handler = () => {
-      try {
-        const saved = localStorage.getItem("tre_spinner_collection");
-        if (saved) setCollection(new Set(JSON.parse(saved)));
-      } catch { /* ignore */ }
-    };
-    window.addEventListener("storage", handler);
-    return () => window.removeEventListener("storage", handler);
-  }, []);
-
-  if (!loaded) return null;
-
+  const collection = useLitRelays();
   const count = collection.size;
   const hasAny = count > 0;
 
@@ -444,40 +263,6 @@ function WebDomainsTracker() {
   );
 }
 
-// ─── useCountUp hook (scroll-triggered counter animation) ───
-function useCountUp(target: number, duration = 2000) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const started = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started.current) {
-          started.current = true;
-          const start = performance.now();
-          const tick = (now: number) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            // Ease-out cubic
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.round(eased * target));
-            if (progress < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [target, duration]);
-
-  return { count, ref };
-}
-
 // ─── Dearden Field Animated Section (links to Explore) ───
 const WEB_ORDER = ["Natural", "Machine", "Digital", "Biological", "Consciousness"] as const;
 const WEB_COLORS: Record<string, string> = {
@@ -668,13 +453,8 @@ function DeardenFieldSection() {
                     const heatIntensity = heatVal / heatMax;
                     const isHeat = showHeatmap && heatVal > 0;
                     const isPersonal = !showHeatmap && active;
-                    const relayMeta = RELAYS[ri];
-                    const webMeta = WEBS[wi];
-                    const relayName = t(`relay.${relayMeta?.name?.toLowerCase().replace(/ /g, '')}`) || relayMeta?.name || `Relay ${relay}`;
-                    const webName = t(`web.${web.toLowerCase()}`) || web;
-                    const tooltipText = `${relayMeta?.emoji || ""} ${relayName} × ${webMeta?.icon || ""} ${webName}\n${active ? `✓ ${t("field.activated")} — 50,000 XP` : `${t("field.locked")} — 50,000 XP`}`;
                     return (
-                      <div key={key} className="flex items-center justify-center py-2 relative group/dot">
+                      <div key={key} className="flex items-center justify-center py-2" aria-hidden="true">
                         <div
                           className={`rounded-full transition-all duration-700 cursor-pointer ${isPersonal ? "animate-pulse" : ""} ${isHeat ? "heat-dot-breathe" : ""}`}
                           style={{
@@ -690,11 +470,6 @@ function DeardenFieldSection() {
                             animationDelay: isHeat ? `${(wi * 12 + ri) * 0.05}s` : undefined,
                           }}
                         />
-                        {/* Hover tooltip */}
-                        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1.5 rounded-lg bg-black/90 border border-white/10 backdrop-blur-sm opacity-0 group-hover/dot:opacity-100 transition-opacity duration-200 pointer-events-none z-50 whitespace-pre text-center min-w-max">
-                          <span className="text-[10px] text-white/90 leading-relaxed">{tooltipText}</span>
-                          <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-black/90" />
-                        </div>
                       </div>
                     );
                   })}
@@ -812,25 +587,9 @@ const PERSPECTIVE_INFO: Record<string, { name: string; color: string; icon: stri
 
 function YourArchetypeCard() {
   const t = useT();
-  const [collection, setCollection] = useState<Set<number>>(new Set());
+  const collection = useLitRelays();
   const [showCommunity, setShowCommunity] = useState(false);
   const [showShareCard, setShowShareCard] = useState(false);
-
-  // Initial load + live storage listener for cross-tab updates
-  const readCollection = useCallback(() => {
-    try {
-      const saved = localStorage.getItem("tre_spinner_collection");
-      if (saved) setCollection(new Set(JSON.parse(saved)));
-    } catch { /* ignore */ }
-  }, []);
-
-  useEffect(() => { readCollection(); }, [readCollection]);
-
-  useEffect(() => {
-    const handler = () => readCollection();
-    window.addEventListener("storage", handler);
-    return () => window.removeEventListener("storage", handler);
-  }, [readCollection]);
 
   // Community archetype distribution
   const { data: communityData } = trpc.dearden.communityArchetype.useQuery(undefined, {
@@ -1082,16 +841,7 @@ function YourArchetypeCard() {
 // ─── 500 Generations Timeline Strip (interactive with counter + relay glow) ───
 function GenerationsTimelineStrip() {
   const t = useT();
-  const { count: genCount, ref: counterRef } = useCountUp(500, 2500);
-
-  // Read relay collection from localStorage for glow effect
-  const [collection, setCollection] = useState<Set<number>>(new Set());
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("tre_spinner_collection");
-      if (saved) setCollection(new Set(JSON.parse(saved)));
-    } catch { /* ignore */ }
-  }, []);
+  const collection = useLitRelays();
 
   // Perspective mapping for the desktop figure
   const perspectiveOf = (n: number) => RELAY_PERSPECTIVES[n] || "outrider";
@@ -1099,50 +849,38 @@ function GenerationsTimelineStrip() {
   const perspectiveColor: Record<string, string> = { west: "#3b82f6", east: "#ef4444", outrider: "#f59e0b" };
 
   return (
-    <div className="container max-w-5xl pb-6 pt-2" ref={counterRef}>
+    <div className="container max-w-5xl pb-6 pt-2">
       <div className="text-center mb-4">
         <p className="text-[10px] tracking-[0.3em] uppercase text-amber-400/60 mb-1">{t("dearden.12000years")}</p>
-        <h3 className="font-heading text-lg md:text-xl text-foreground">
-          <span className="text-amber-400 tabular-nums font-bold text-2xl md:text-3xl">{genCount}</span>{" "}
+        <h3 className="font-heading text-lg md:text-xl text-foreground" aria-label={`${STATED_GENERATIONS} ${t("misc.generations")}`}>
+          <span className="text-amber-400 tabular-nums font-bold text-2xl md:text-3xl">{STATED_GENERATIONS}</span>{" "}
           <span>{t("misc.generations")}</span>
         </h3>
         <p className="text-[10px] text-muted-foreground/60 mt-1">{t("dearden.fromFire")}</p>
       </div>
 
-      {/* ── MOBILE: compact grid (unchanged) ── */}
+      {/* ── MOBILE: readable relay titles at iPhone width ── */}
       <div className="md:hidden">
-        <div className="relative">
-          <div className="absolute top-4 left-0 right-0 h-0.5 bg-gradient-to-r from-red-500 via-amber-500 via-blue-500 to-purple-500 opacity-40" />
-          <div className="grid grid-cols-6 gap-y-6 gap-x-1">
-            {RELAYS.map((relay) => {
-              const collected = collection.has(relay.number - 1);
-              return (
-                <Link key={relay.number} href={`/explore?relay=${relay.number}`}>
-                  <div className="flex flex-col items-center gap-1 group cursor-pointer">
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all group-hover:scale-110 ${
-                        collected ? "ring-2 ring-offset-1 ring-offset-background" : ""
-                      }`}
-                      style={{
-                        borderColor: collected ? relay.color : `${relay.color}60`,
-                        background: collected ? `${relay.color}30` : `${relay.color}15`,
-                        boxShadow: collected
-                          ? `0 0 12px ${relay.color}60, 0 0 24px ${relay.color}30`
-                          : `0 0 8px ${relay.color}20`,
-                      }}
-                    >
-                      <span className={`text-sm ${collected ? "" : "grayscale opacity-60"}`}>{relay.emoji}</span>
-                    </div>
-                    <span className={`text-[8px] font-heading tracking-wider text-center leading-tight transition-colors ${
-                      collected ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
-                    }`}>
-                      {t(`relay.${relay.name.toLowerCase().replace(/ /g, '')}`) || relay.name}
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+        <div className="mb-3 h-0.5 bg-gradient-to-r from-red-500 via-amber-500 via-blue-500 to-purple-500 opacity-60" />
+        <div className="grid grid-cols-2 gap-2">
+          {RELAYS.map((relay) => {
+            const collected = collection.has(relay.number - 1);
+            const name = t(`relay.${relay.name.toLowerCase().replace(/ /g, "")}`) || relay.name;
+            const subtitle = t(`relay.subtitle.${relay.number}`) || relay.subtitle;
+            return (
+              <Link key={relay.number} href={`/explore?relay=${relay.number}`} className="block h-full">
+                <div className={`flex min-h-11 items-center gap-2 rounded-lg border px-2 py-2 ${
+                  collected ? "border-amber-400/50 bg-amber-500/10" : "border-border/40 bg-card/20"
+                }`}>
+                  <span className={`text-xl leading-none ${collected ? "" : "grayscale opacity-70"}`} aria-hidden="true">{relay.emoji}</span>
+                  <span className="min-w-0 text-left">
+                    <span className="block text-xs font-heading tracking-wide text-foreground">{name}</span>
+                    <span className="block text-[11px] leading-snug text-muted-foreground">{subtitle}</span>
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
 
@@ -1275,6 +1013,8 @@ export default function Home() {
   const { user, isAuthenticated } = useAuth();
   const t = useT();
   const { lang } = useLanguage();
+  const relaysLit = useLitRelays().size;
+  const earned = relaysLit > 0;
 
   return (
     <div className="min-h-screen bg-background text-foreground bg-starfield relative overflow-hidden mobile-content-pad">
@@ -1310,12 +1050,6 @@ export default function Home() {
                 <span className="hidden sm:inline"><span className="brand-i">i</span>GO</span>
               </Button>
             </Link>
-            <a href="#governance">
-              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground gap-1.5">
-                <Shield className="w-4 h-4" />
-                <span className="hidden sm:inline">{t("home.governance")}</span>
-              </Button>
-            </a>
             <Link href="/resources">
               <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground gap-1.5">
                 <Library className="w-4 h-4" />
@@ -1337,9 +1071,27 @@ export default function Home() {
         </div>
       </header>
 
-      {/* DAVID's first five minutes: the player enters a world before seeing the dashboard. */}
+      {/* DAVID's immersive first chapter sits before the returning-player scoreboard. */}
       <ImmersiveOpening />
 
+      <PlayEnter
+        choose={(
+          <Link
+            href="/explore"
+            aria-label={t("home.playNow")}
+            data-testid="home-play-now"
+            className="inline-flex min-h-12 w-full touch-manipulation items-center justify-center rounded-lg bg-amber-400 px-4 font-heading text-base text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          >
+            Choose how you play
+          </Link>
+        )}
+      />
+
+      {earned ? <GameModeGates /> : null}
+      {earned ? <RelayCollectionTracker /> : null}
+      {earned ? <DoorBadges /> : null}
+
+      {earned ? <>
       {/* Hero Section */}
       <section className="relative z-10 pt-6 pb-4 md:pt-10 md:pb-6">
         <div className="container text-center">
@@ -1378,28 +1130,6 @@ export default function Home() {
             ))}
           </motion.div>
 
-          {/* Returning player banner */}
-          <div className="max-w-lg mx-auto mt-3">
-            <ContinueBanner />
-          </div>
-
-          {/* Direct game entry — a real link with a mobile-safe touch target */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-4 flex justify-center"
-          >
-            <Link
-              href="/explore"
-              aria-label={t("home.playNow")}
-              data-testid="home-play-now"
-              className="inline-flex min-h-12 min-w-44 touch-manipulation items-center justify-center gap-2 rounded-lg border border-red-400/50 bg-red-500/10 px-6 py-3 text-red-300 transition-colors hover:border-red-300 hover:bg-red-500/20 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-              <span className="text-sm font-heading tracking-[0.2em] uppercase">{t("home.playNow")}</span>
-            </Link>
-          </motion.div>
         </div>
       </section>
 
@@ -1418,31 +1148,8 @@ export default function Home() {
           </p>
         </div>
 
-        {/* ── PIPELINE DASHBOARD + PLAYER'S JOURNEY ── */}
-        {/* Side-by-side on desktop, stacked on mobile */}
-        <div className="container max-w-7xl px-2 md:px-4">
-          <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 items-stretch">
-            {/* Pipeline — instant dashboard */}
-            <div className="lg:w-1/2 flex items-center glow-pulse overflow-hidden">
-              <PipelineHotspots />
-            </div>
-            {/* Player's Journey — the growth story */}
-            <div className="lg:w-1/2 glow-pulse overflow-hidden" style={{ aspectRatio: '2752/1536' }}>
-              <ImageLightbox
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/igo-player-glory-arc_01ca1bbc.png"
-                alt="The Player's Journey — From Spark to Master: 11 game modes showing lifelong learning progression from age 8 to 65+"
-                className="w-full h-full object-contain rounded-lg"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* ── YOUR RELAY COLLECTION ── */}
-        <RelayCollectionTracker />
-
-        {/* ── YOUR WEB DOMAINS + DEARDEN FIELD ── */}
-        <WebDomainsTracker />
-        <DeardenFieldSection />
+        {relaysLit === 12 ? <WebDomainsTracker /> : null}
+        {relaysLit === 12 ? <DeardenFieldSection /> : null}
 
         {/* ── YOUR CIVILISATIONAL LEAN (archetype preview) ── */}
         <YourArchetypeCard />
@@ -1509,149 +1216,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Youth Intro Videos — All 8 */}
-      <section className="relative z-10 pb-16">
-        <div className="container max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-center mb-8"
-          >
-            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-2">{t("home.watchBefore")}</p>
-            <h3 className="font-heading text-2xl md:text-3xl text-gold-gradient mb-2">{t("home.youthVideos")}</h3>
-            <p className="text-sm text-muted-foreground max-w-xl mx-auto">{t("home.youthVideosDesc")}</p>
-          </motion.div>
-
-          <VideoGallery />
-        </div>
-      </section>
-
-      {/* Evidence iCards — Police Audit */}
-      <section className="relative z-10 pb-16">
-        <div className="container max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-center mb-6"
-          >
-            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-2">{t("home.evidenceRecords")}</p>
-            <h3 className="font-heading text-xl md:text-2xl text-gold-gradient mb-2">{t("home.audioVerification")}</h3>
-            <p className="text-xs text-muted-foreground max-w-lg mx-auto">{t("home.audioVerificationDesc")}</p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
-              className="rounded-xl border border-green-500/30 overflow-hidden bg-gradient-to-b from-green-600/5 to-transparent"
-            >
-              <ImageLightbox
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/iCard-AudioVerification-compressed_b40c5c74.png"
-                alt="Audio Verification Record — All 4 Videos PASS"
-                className="w-full h-auto object-contain"
-              />
-              <div className="p-3">
-                <h4 className="text-xs font-heading font-bold text-green-400 tracking-wide">{t("home.audioRecord")}</h4>
-                <p className="text-[10px] text-muted-foreground mt-1">{t("home.audioRecordDesc")}</p>
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
-              className="rounded-xl border border-amber-500/30 overflow-hidden bg-gradient-to-b from-amber-600/5 to-transparent"
-            >
-              <ImageLightbox
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/iCard-Complete-8Video-Manifest-compressed_d4f5f271.png"
-                alt="Complete 8-Video Delivery Manifest"
-                className="w-full h-auto object-contain"
-              />
-              <div className="p-3">
-                <h4 className="text-xs font-heading font-bold text-amber-400 tracking-wide">{t("home.deliveryManifest")}</h4>
-                <p className="text-[10px] text-muted-foreground mt-1">{t("home.deliveryManifestDesc")}</p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Governance & Architecture iCards */}
-      <section id="governance" className="relative z-10 pb-16 scroll-mt-20">
-        <div className="container max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-center mb-8"
-          >
-            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-2">{t("home.governanceFramework")}</p>
-            <h3 className="font-heading text-xl md:text-2xl text-gold-gradient mb-2">{t("home.systemArchitecture")}</h3>
-            <p className="text-xs text-muted-foreground max-w-lg mx-auto">{t("home.governanceDesc")}</p>
-          </motion.div>
-
-          {/* Row 1: Four Sites Architecture — full width landscape */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="rounded-xl border border-gold-dim/30 overflow-hidden bg-gradient-to-b from-amber-600/5 to-transparent mb-4"
-          >
-            <ImageLightbox
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/four-sites-v2-block443_eff0a556.png"
-              alt="The Four Sites — System Architecture V2. iAAi 3+1 Construction Governance Model. Memorial (Lead Agent, DAVID — Isaac), ACAD (Contractor, MAX), Chart Room (Observer +1, KANTEI — Jenny), TRE Game (Government Inspector, CHECKER). Block 443, 5 April 2026."
-              className="w-full h-auto object-contain"
-              loading="lazy"
-            />
-            <div className="p-3">
-              <h4 className="text-xs font-heading font-bold text-gold-dim tracking-wide">{t("home.fourSites")}</h4>
-              <p className="text-[10px] text-muted-foreground mt-1">{t("home.fourSitesDesc")}</p>
-            </div>
-          </motion.div>
-
-          {/* Row 2: GOV-010 + iA⁴i Evolution */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.15 }}
-              className="rounded-xl border border-green-500/30 overflow-hidden bg-gradient-to-b from-green-600/5 to-transparent"
-            >
-              <ImageLightbox
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/icard-gov-010-v2(4)_46056c50.png"
-                alt="iAAi GOV-010 — Beta PoC Disclaimer Pattern. Chart Room (KANTEI), ACAD (MAX), Memorial (DAVID), TRE Game (CHECKER). Block 410, 26 March 2026."
-                className="w-full h-auto object-contain"
-                loading="lazy"
-              />
-              <div className="p-3">
-                <h4 className="text-xs font-heading font-bold text-green-400 tracking-wide">{t("home.gov010")}</h4>
-                <p className="text-[10px] text-muted-foreground mt-1">{t("home.gov010Desc")}</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.25 }}
-              className="rounded-xl border border-amber-500/30 overflow-hidden bg-gradient-to-b from-amber-600/5 to-transparent"
-            >
-              <ImageLightbox
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/icard-ia4i-powers(1)_20c32329.png"
-                alt="iA4i — The Evolution. Stage 0: 4ECL (Four Elements Consulting). Stage 1: iA2i. Stage 2: iA3i. Stage 3: iA4i. Stage 4: Compressed Symbol. The Four A's: Assess, Apply, Answers, Awareness. SYM-001."
-                className="w-full h-auto object-contain"
-                loading="lazy"
-              />
-              <div className="p-3">
-                <h4 className="text-xs font-heading font-bold text-amber-400 tracking-wide">{t("home.ia4iEvolution")}</h4>
-                <p className="text-[10px] text-muted-foreground mt-1">{t("home.ia4iEvolutionDesc")}</p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-
 
       {/* The Living Experiment — Infographic */}
       <section className="relative z-10 py-12 border-t border-gold-dim/20">
@@ -1670,8 +1234,7 @@ export default function Home() {
           </p>
         </div>
       </section>
-
-
+      </> : null}
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-border/50 py-6">

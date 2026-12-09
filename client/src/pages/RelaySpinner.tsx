@@ -4,12 +4,16 @@ import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
 import { RELAYS } from "@shared/gameData";
 import { INVENTIONS, type Invention } from "@shared/inventions";
+import { hydrateTotalXp } from "@shared/playerProgress";
+import { loadDiscoveries, noteDiscovery } from "@/lib/sharedProgress";
+import { rememberEnterPlace } from "@/lib/enterLoop";
+import { EnterObjective } from "@/components/EnterObjective";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Dices, Star, Sparkles, RotateCw, Gift, Zap, BookOpen, ChevronDown, ChevronUp } from "lucide-react";
 import { playDiscoverySound, playXpSound, hapticDiscovery } from "@/hooks/useSoundEffects";
 import { XpCounter } from "@/components/XpCounter";
 import { SoundToggle } from "@/components/SoundToggle";
-import { ExplorerVideo } from "@/components/ExplorerVideo";
+import { DoorFilmBay } from "@/components/DoorFilmBay";
 import { useT } from "@/contexts/LanguageContext";
 
 // ─── Guest ID ───
@@ -85,7 +89,7 @@ function SpinningReel({ targetIndex, spinning, delay }: { targetIndex: number; s
   const relay = RELAYS[displayIndex];
   return (
     <motion.div
-      className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl border-2 flex flex-col items-center justify-center gap-0.5 transition-all"
+      className="w-[5.4rem] h-28 sm:w-24 sm:h-28 rounded-xl border-2 flex flex-col items-center justify-center gap-0.5 px-1 transition-all"
       style={{
         borderColor: spinning ? "#ffffff30" : `${relay.color}60`,
         backgroundColor: spinning ? "#ffffff08" : `${relay.color}10`,
@@ -94,7 +98,8 @@ function SpinningReel({ targetIndex, spinning, delay }: { targetIndex: number; s
       transition={spinning ? { repeat: Infinity, duration: 0.15 } : {}}
     >
       <span className="text-2xl sm:text-3xl">{relay.emoji}</span>
-      <span className="text-[9px] font-mono text-muted-foreground leading-none">{relay.name}</span>
+      <span className="text-[9px] font-mono text-foreground/80 leading-none">{relay.name}</span>
+      <span className="text-[8px] text-center leading-tight text-muted-foreground line-clamp-3">{relay.subtitle}</span>
     </motion.div>
   );
 }
@@ -103,16 +108,25 @@ export default function RelaySpinner() {
   const t = useT();
   const [, navigate] = useLocation();
   const guestId = useMemo(() => getGuestId(), []);
+  useEffect(() => {
+    rememberEnterPlace({
+      mode: "spinner",
+      label: "Relay Spinner",
+      href: "/explore/spinner",
+      detail: "Fire · spin once",
+    });
+  }, []);
 
   // Profile
   const profileMutation = trpc.profile.getOrCreate.useMutation();
   const addXpMutation = trpc.profile.addXp.useMutation();
+  const progressMutation = trpc.progress.upsert.useMutation();
   const [profileId, setProfileId] = useState<number | null>(null);
 
   useEffect(() => {
     profileMutation.mutate(
       { guestId, mode: "explorer" },
-      { onSuccess: (p) => { if (p) setProfileId(p.id); } }
+      { onSuccess: (p) => { if (p) { setProfileId(p.id); setTotalXp((prev) => hydrateTotalXp(prev, p.totalXp)); } } }
     );
   }, [guestId]);
 
@@ -138,10 +152,20 @@ export default function RelaySpinner() {
 
   // Discovery tracking — inventions unlocked per relay
   const [discoveries, setDiscoveries] = useState<Record<number, number[]>>(() => {
+    const shared: Record<number, number[]> = {};
+    for (const [relay, items] of Object.entries(loadDiscoveries())) {
+      shared[Number(relay) - 1] = items;
+    }
     try {
       const saved = localStorage.getItem("tre_spinner_discoveries");
-      return saved ? JSON.parse(saved) : {};
-    } catch { return {}; }
+      const local = saved ? JSON.parse(saved) as Record<string, number[]> : {};
+      const merged = { ...shared };
+      for (const [index, items] of Object.entries(local)) {
+        const key = Number(index);
+        merged[key] = Array.from(new Set([...(merged[key] ?? []), ...items]));
+      }
+      return merged;
+    } catch { return shared; }
   });
 
   // Save collection and discoveries to localStorage
@@ -219,6 +243,16 @@ export default function RelaySpinner() {
         const nextIdx = existing.length;
         const updated = { ...discoveries, [dominantRelay]: [...existing, nextIdx] };
         setDiscoveries(updated);
+        noteDiscovery(dominantRelay + 1, nextIdx);
+        if (profileId) {
+          progressMutation.mutate({
+            profileId,
+            relayNumber: dominantRelay + 1,
+            discoveredItems: updated[dominantRelay],
+            completionPct: Math.round((updated[dominantRelay].length / Math.max(relayInventions.length, 1)) * 100),
+            xpEarned: 0,
+          });
+        }
       }
 
       // Jackpot adds to collection
@@ -226,12 +260,15 @@ export default function RelaySpinner() {
         setCollection(prev => new Set(Array.from(prev).concat([newReels[0]])));
       }
     }, 1400);
-  }, [spinning, spinsRemaining, profileId, discoveries]);
+  }, [spinning, spinsRemaining, profileId, discoveries, progressMutation]);
 
   const totalDiscoveries = Object.values(discoveries).reduce((sum, arr) => sum + arr.length, 0);
 
   return (
     <div className="min-h-screen bg-background text-foreground bg-starfield relative mobile-content-pad">
+      <div className="container pt-3">
+        <EnterObjective relay="Fire" objective="Spin once for Fire." action="" />
+      </div>
       {/* Ambient glow */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-80 h-80 bg-blue-500/8 rounded-full blur-[100px]" />
@@ -239,23 +276,21 @@ export default function RelaySpinner() {
 
       {/* Header — compact */}
       <header className="sticky top-0 z-20 border-b border-border/50 backdrop-blur-md bg-background/80">
-        <div className="container flex items-center justify-between h-11">
-          <div className="flex items-center gap-1.5">
+        <div className="container flex flex-wrap items-center justify-between gap-1 py-1">
+          <div className="flex items-center gap-1">
             <Link href="/">
-              <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground h-8 px-2">
-                <ArrowLeft className="w-3.5 h-3.5" /> Home
+              <Button variant="ghost" size="sm" className="min-h-11 gap-1 text-muted-foreground px-2">
+                <ArrowLeft className="w-4 h-4" /> Home
               </Button>
             </Link>
-            <span className="text-muted-foreground/40">|</span>
             <Link href="/explore">
-              <Button variant="ghost" size="sm" className="text-xs text-muted-foreground h-8 px-2">
+              <Button variant="ghost" size="sm" className="min-h-11 text-xs text-muted-foreground px-2">
                 Modes
               </Button>
             </Link>
-            <span className="text-muted-foreground/40">|</span>
             <Link href="/explore/prologue">
-              <Button variant="ghost" size="sm" className="text-xs text-muted-foreground gap-1 h-8 px-2">
-                <BookOpen className="w-3 h-3" /> Story
+              <Button variant="ghost" size="sm" className="min-h-11 text-xs text-muted-foreground gap-1 px-2">
+                <BookOpen className="w-4 h-4" /> Story
               </Button>
             </Link>
           </div>
@@ -263,19 +298,14 @@ export default function RelaySpinner() {
             <span className="px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase bg-blue-600 text-white">{t("spinner.badge")}</span>
             <XpCounter value={totalXp} compact color="gold" />
           </div>
-          <SoundToggle compact color="gold" />
+          <div className="[&_button]:min-h-11 [&_button]:min-w-11 [&_button]:px-3">
+            <SoundToggle color="gold" />
+          </div>
         </div>
       </header>
 
       <div className="container py-3 max-w-lg mx-auto">
-        {/* Intro Video — compact button */}
-        <ExplorerVideo
-          videoUrl="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/FINAL-v1-relay-spinner_641673d9.mp4"
-          title="Spin the Story of Everything"
-          subtitle="20s intro"
-          accentColor="#3b82f6"
-          glowColor="rgba(59,130,246,0.15)"
-        />
+        <DoorFilmBay door="explore" mode="spinner" />
 
         {/* Spins remaining — inline compact */}
         <div className="flex items-center justify-center gap-2 mb-3">
@@ -315,7 +345,8 @@ export default function RelaySpinner() {
           <Button
             onClick={handleSpin}
             disabled={spinning || spinsRemaining <= 0}
-            className="w-full h-12 text-base font-heading tracking-wider bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white disabled:opacity-40"
+            className="w-full min-h-11 h-12 text-base font-heading tracking-wider bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white disabled:opacity-40"
+            data-testid="spinner-lever"
             size="lg"
           >
             {spinning ? (
@@ -378,7 +409,8 @@ export default function RelaySpinner() {
                       ? "border-gold/40 bg-gold/10"
                       : "border-border/30 bg-card/20 opacity-40"
                   }`}
-                  title={collected ? `${relay.name} — Collected!` : `${relay.name} — Need Jackpot`}
+                  title={`${relay.name} — ${relay.subtitle}`}
+                  aria-label={`${relay.name}. ${relay.subtitle}`}
                 >
                   <span className="text-base">{relay.emoji}</span>
                   <span className="text-[7px] font-mono text-muted-foreground leading-none">{relay.name}</span>

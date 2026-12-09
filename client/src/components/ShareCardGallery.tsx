@@ -3,6 +3,7 @@ import { Share2, Copy, Check, Download, ChevronLeft, ChevronRight } from "lucide
 import { Button } from "@/components/ui/button";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { useT } from "@/contexts/LanguageContext";
+import { QUEST_PUBLIC_URL } from "@/const";
 
 interface ShareCard {
   id: string;
@@ -20,7 +21,7 @@ const SHARE_CARDS: ShareCard[] = [
     imageUrl:
       "/manus-storage/share-card-civil-truth-fixed_7ef0693a.png",
     shareText:
-      "Infrastructure is the invisible foundation of civilisation. Civil engineering — the skill now lost — iAAi recovers it digitally.\n\nrealityeng-epdhlkrn.manus.space — Infrastructure Academy | iAAi",
+      "Infrastructure is the invisible foundation of civilisation. Civil engineering — the skill now lost — iAAi recovers it digitally.\n\napp.infrastructure-academy.com — Infrastructure Academy | iAAi",
   },
   {
     id: "authenticity",
@@ -29,7 +30,7 @@ const SHARE_CARDS: ShareCard[] = [
     imageUrl:
       "/manus-storage/share-card-authenticity-fixed_da4880dd.png",
     shareText:
-      "iGO is built on authenticity and reputational certainty — a real civil engineer, real infrastructure, real education.\n\nrealityeng-epdhlkrn.manus.space — Infrastructure Academy | iAAi",
+      "iGO is built on authenticity and reputational certainty — a real civil engineer, real infrastructure, real education.\n\napp.infrastructure-academy.com — Infrastructure Academy | iAAi",
   },
   {
     id: "founder",
@@ -38,11 +39,11 @@ const SHARE_CARDS: ShareCard[] = [
     imageUrl:
       "/manus-storage/share-card-founder-fixed_10188111.png",
     shareText:
-      '"iGO is not eGO or GOslow — it is a shaping tool and an edutainment Rosetta Stone to be played with like a toy. Learning was always meant to be fun." — Ir. Nigel T. Dearden\n\nrealityeng-epdhlkrn.manus.space — Infrastructure Academy | iAAi',
+      '"iGO is not eGO or GOslow — it is a shaping tool and an edutainment Rosetta Stone to be played with like a toy. Learning was always meant to be fun." — Ir. Nigel T. Dearden\n\napp.infrastructure-academy.com — Infrastructure Academy | iAAi',
   },
 ];
 
-const SITE_URL = "https://realityeng-epdhlkrn.manus.space";
+const SITE_URL = QUEST_PUBLIC_URL;
 const SWIPE_THRESHOLD = 50; // minimum px to trigger swipe
 
 /** Copy text to clipboard with fallback */
@@ -126,6 +127,7 @@ function useSwipe(onSwipeLeft: () => void, onSwipeRight: () => void) {
 function ShareCardItem({ card }: { card: ShareCard }) {
   const t = useT();
   const [copied, setCopied] = useState(false);
+  const [imageReady, setImageReady] = useState(true);
 
   const handleShare = async () => {
     if (navigator.share) {
@@ -183,14 +185,17 @@ function ShareCardItem({ card }: { card: ShareCard }) {
 
   return (
     <div className="flex flex-col">
-      {/* Card image with lightbox */}
-      <div className="rounded-lg overflow-hidden border border-amber-500/20 mb-3">
-        <ImageLightbox
-          src={card.imageUrl}
-          alt={`${card.title} — ${card.subtitle}`}
-          className="w-full h-auto object-contain"
-        />
-      </div>
+      {/* Drop the frame when the file is missing, so Pages does not show a blank card. */}
+      {imageReady ? (
+        <div className="rounded-lg overflow-hidden border border-amber-500/20 mb-3">
+          <ImageLightbox
+            src={card.imageUrl}
+            alt={`${card.title} — ${card.subtitle}`}
+            className="w-full h-auto object-contain"
+            onError={() => setImageReady(false)}
+          />
+        </div>
+      ) : null}
 
       {/* Card info */}
       <h4 className="font-heading text-sm tracking-wider text-foreground mb-0.5">{card.title}</h4>
@@ -216,15 +221,17 @@ function ShareCardItem({ card }: { card: ShareCard }) {
         >
           {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Copy className="w-3.5 h-3.5" />}
         </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={handleDownload}
-          className="gap-1.5 border-border/40 text-muted-foreground hover:text-foreground text-xs"
-          title="Download image"
-        >
-          <Download className="w-3.5 h-3.5" />
-        </Button>
+        {imageReady ? (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleDownload}
+            className="gap-1.5 border-border/40 text-muted-foreground hover:text-foreground text-xs"
+            title="Download image"
+          >
+            <Download className="w-3.5 h-3.5" />
+          </Button>
+        ) : null}
       </div>
     </div>
   );

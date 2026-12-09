@@ -9,9 +9,12 @@ import { ArrowLeft, Brain, Zap, Clock, Shield, Eye, Lightbulb, ChevronRight, Che
 import { playDiscoverySound, playXpSound, hapticDiscovery } from "@/hooks/useSoundEffects";
 import { XpCounter } from "@/components/XpCounter";
 import { SoundToggle } from "@/components/SoundToggle";
-import { ExplorerVideo } from "@/components/ExplorerVideo";
+import { DoorFilmBay } from "@/components/DoorFilmBay";
 import { SiteHeader } from "@/components/SiteHeader";
 import { useT } from "@/contexts/LanguageContext";
+import { PROGRESS_EVENT, hydrateTotalXp } from "@shared/playerProgress";
+import { rememberEnterPlace } from "@/lib/enterLoop";
+import { EnterObjective } from "@/components/EnterObjective";
 
 // ─── Guest ID ───
 function getGuestId(): string {
@@ -99,6 +102,14 @@ export default function GreyMatter() {
   const t = useT();
   const [, navigate] = useLocation();
   const guestId = useMemo(() => getGuestId(), []);
+  useEffect(() => {
+    rememberEnterPlace({
+      mode: "greymatter",
+      label: "Grey Matter",
+      href: "/explore/greymatter",
+      detail: "Fire · learn the first power",
+    });
+  }, []);
 
   // Profile
   const profileMutation = trpc.profile.getOrCreate.useMutation();
@@ -108,7 +119,7 @@ export default function GreyMatter() {
   useEffect(() => {
     profileMutation.mutate(
       { guestId, mode: "explorer" },
-      { onSuccess: (p) => { if (p) setProfileId(p.id); } }
+      { onSuccess: (p) => { if (p) { setProfileId(p.id); setTotalXp((prev) => hydrateTotalXp(prev, p.totalXp)); } } }
     );
   }, [guestId]);
 
@@ -126,6 +137,7 @@ export default function GreyMatter() {
   // Persistence
   useEffect(() => {
     localStorage.setItem("tre_gm_missions", JSON.stringify(missions));
+    window.dispatchEvent(new Event(PROGRESS_EVENT));
   }, [missions]);
 
   const currentMission = missions[currentRelay] || INITIAL_MISSION;
@@ -192,6 +204,9 @@ export default function GreyMatter() {
   return (
     <div className="min-h-screen bg-background text-foreground bg-starfield relative mobile-content-pad">
       <SiteHeader title={t("greymatter.title")} showBack />
+      <div className="container pt-3">
+        <EnterObjective relay="Fire" objective="Learn the first Fire power." action="" />
+      </div>
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-80 h-80 bg-amber-500/8 rounded-full blur-[100px]" />
       </div>
@@ -255,14 +270,7 @@ export default function GreyMatter() {
       </header>
 
       <div className="container py-2 max-w-lg mx-auto">
-        {/* Intro Video */}
-        <ExplorerVideo
-          videoUrl="https://d2xsxph8kpxj0f.cloudfront.net/310419663030220481/EPdHLKrneifLpbtrLUugQB/FINAL-v3-grey-matter_5eaff673.mp4"
-          title={t("greymatter.videoTitle")}
-          subtitle="30s intro"
-          accentColor="#d4a843"
-          glowColor="rgba(212,168,67,0.15)"
-        />
+        <DoorFilmBay door="explore" mode="grey" />
 
         {/* Clock & Transformation Status */}
         <div className="rounded-xl border border-border/50 bg-card/30 backdrop-blur-sm p-3 mb-2">
@@ -468,9 +476,8 @@ export default function GreyMatter() {
               🧠
             </motion.p>
             <p className="font-heading text-2xl font-bold tracking-wider text-gold-gradient mb-2">
-              BY THE POWER OF GREY MATTER!
+              BY THE POWER OF GREY MATTER — I HAVE THE KNOWLEDGE!
             </p>
-            <p className="font-heading text-xl font-bold text-amber-400 mb-2">{t("greymatter.haveKnowledge")}</p>
             <p className="text-sm text-muted-foreground">
               You are now <span className="text-gold font-bold">iMan</span>. All 12 powers earned.
               The Civilisation Clock has been pushed back to {clockTime.label}.

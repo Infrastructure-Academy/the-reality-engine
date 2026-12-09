@@ -6,64 +6,17 @@
  * and GDP v2.1 Section 15.4 Design Implications.
  */
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useLocation, Link } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, Volume2, VolumeX } from "lucide-react";
-import { davidSpeak, davidStop, getVoiceEnabled, setVoiceEnabled } from "@/hooks/useDavidVoice";
-import { useT } from "@/contexts/LanguageContext";
-
-const PROLOGUE_SCENES = [
-  {
-    id: "scene1",
-    text: "The clock reads one minute to midnight.",
-    subtext: "Not a clock on a wall. The Civilisation Clock — the one that measures whether humanity remembers what it built.",
-    davidLine: "The clock reads one minute to midnight. Not a clock on a wall. The Civilisation Clock. The one that measures whether humanity remembers what it built.",
-    visual: "clock",
-    delay: 0,
-  },
-  {
-    id: "scene2",
-    text: "Twelve thousand years of infrastructure — fire, roads, engines, satellites — reduced to a fading signal.",
-    subtext: "The knowledge is still there. Scattered across twelve relays. But no one is listening.",
-    davidLine: "Twelve thousand years of infrastructure. Fire. Roads. Engines. Satellites. All of it reduced to a fading signal. The knowledge is still there, scattered across twelve relays. But no one is listening.",
-    visual: "signal",
-    delay: 0,
-  },
-  {
-    id: "scene3",
-    text: "Except you.",
-    subtext: "You are the last human after midnight. The one who chose to look back before moving forward.",
-    davidLine: "Except you. You are the last human after midnight. The one who chose to look back before moving forward.",
-    visual: "human",
-    delay: 0,
-  },
-  {
-    id: "scene4",
-    text: "My name is DAVID.",
-    subtext: "I am your guide through the twelve Civilisational Relays. Each one holds the inventions that built this world. Your mission: rediscover them. Every discovery pushes the clock back from midnight.",
-    davidLine: "My name is DAVID. I am your guide through the twelve Civilisational Relays. Each one holds the inventions that built this world. Your mission is to rediscover them. Every discovery pushes the clock back from midnight.",
-    visual: "david",
-    delay: 0,
-  },
-  {
-    id: "scene5",
-    text: "But this is not just a journey of discovery.",
-    subtext: "At the end of each relay, you will face a choice. A real dilemma from history. What you choose will shape who you become — Builder, Philosopher, Pragmatist, or Visionary.",
-    davidLine: "But this is not just a journey of discovery. At the end of each relay, you will face a choice. A real dilemma from history. What you choose will shape who you become. Builder. Philosopher. Pragmatist. Or Visionary.",
-    visual: "choice",
-    delay: 0,
-  },
-  {
-    id: "scene6",
-    text: "The first relay awaits. Fire — the eternal constant.",
-    subtext: "Are you ready to begin?",
-    davidLine: "The first relay awaits. Fire. The eternal constant. Are you ready to begin?",
-    visual: "fire",
-    delay: 0,
-  },
-];
+import { davidStop } from "@/hooks/useDavidVoice";
+import { useLanguage, useT } from "@/contexts/LanguageContext";
+import { declareStoryPlayback } from "@/lib/storyAudio";
+import { resolveStoryLocale } from "@/lib/storyLocale";
+import { prologueRecordingUrl } from "@/lib/prologueAudio";
+import { PROLOGUE_BEGIN_LABEL, PROLOGUE_SCENES } from "@shared/prologueScenes";
 
 const VISUAL_ELEMENTS: Record<string, { emoji: string; gradient: string }> = {
   clock: { emoji: "🕐", gradient: "from-red-600/30 via-orange-600/20 to-transparent" },
@@ -76,11 +29,49 @@ const VISUAL_ELEMENTS: Record<string, { emoji: string; gradient: string }> = {
 
 export default function Prologue() {
   const t = useT();
+  const { lang } = useLanguage();
+  const locale = resolveStoryLocale(lang, typeof navigator === "undefined" ? [] : navigator.languages ?? []);
   const [, navigate] = useLocation();
   const [currentScene, setCurrentScene] = useState(0);
-  const [voiceOn, setVoiceOn] = useState(getVoiceEnabled);
+  const [voiceOn, setVoiceOn] = useState(true);
   const [isNarrating, setIsNarrating] = useState(false);
   const [hasSeenPrologue, setHasSeenPrologue] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const voiceOnRef = useRef(voiceOn);
+  voiceOnRef.current = voiceOn;
+  const localeRef = useRef(locale);
+  localeRef.current = locale;
+  const generation = useRef(0);
+
+  const startScene = useCallback((index: number): Promise<void> => {
+    const audio = audioRef.current;
+    if (!audio) return Promise.resolve();
+    generation.current += 1;
+    const mine = generation.current;
+    if (!voiceOnRef.current) {
+      audio.pause();
+      return Promise.resolve();
+    }
+    const scene = PROLOGUE_SCENES[index];
+    const url = scene ? prologueRecordingUrl(scene.id, localeRef.current) : null;
+    if (!url) {
+      audio.pause();
+      return Promise.resolve();
+    }
+    declareStoryPlayback();
+    const absolute = new URL(url, window.location.href).href;
+    if (audio.src !== absolute) {
+      audio.src = url;
+      audio.currentTime = 0;
+    } else if (audio.ended) {
+      audio.currentTime = 0;
+    }
+    const pending = audio.play();
+    if (!pending) return Promise.resolve();
+    return pending.then(() => {
+      if (generation.current !== mine) return;
+    });
+  }, []);
 
   // Check if player has already seen the prologue
   useEffect(() => {
@@ -90,48 +81,83 @@ export default function Prologue() {
     }
   }, []);
 
-  // DAVID narrates each scene
   useEffect(() => {
-    if (voiceOn && currentScene < PROLOGUE_SCENES.length) {
-      setIsNarrating(true);
-      const timer = setTimeout(() => {
-        davidSpeak(PROLOGUE_SCENES[currentScene].davidLine, {
-          rate: 0.82,
-          pitch: 0.85,
-          onEnd: () => setIsNarrating(false),
-        });
-      }, 800);
-      return () => {
-        clearTimeout(timer);
-        davidStop();
-      };
+    davidStop();
+    return () => {
+      audioRef.current?.pause();
+    };
+  }, []);
+
+  // Sonia reads the scene. A blocked autoplay waits for the next tap.
+  useEffect(() => {
+    if (!voiceOn) {
+      audioRef.current?.pause();
+      setIsNarrating(false);
+      return;
     }
-  }, [currentScene, voiceOn]);
+    let removeGesture = () => {};
+    let cancelled = false;
+    const attempt = startScene(currentScene);
+    const mine = generation.current;
+    attempt
+      .then(() => {
+        if (!cancelled && prologueRecordingUrl(PROLOGUE_SCENES[currentScene]?.id ?? "", locale)) setIsNarrating(true);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setIsNarrating(false);
+        const onDown = () => {
+          startScene(currentScene)
+            .then(() => setIsNarrating(true))
+            .catch(() => setIsNarrating(false));
+          window.removeEventListener("pointerdown", onDown, true);
+        };
+        window.addEventListener("pointerdown", onDown, true);
+        removeGesture = () => window.removeEventListener("pointerdown", onDown, true);
+      });
+    return () => {
+      cancelled = true;
+      removeGesture();
+      if (generation.current === mine) audioRef.current?.pause();
+    };
+  }, [currentScene, voiceOn, locale, startScene]);
 
   const handleNext = useCallback(() => {
     davidStop();
-    setIsNarrating(false);
     if (currentScene < PROLOGUE_SCENES.length - 1) {
-      setCurrentScene(prev => prev + 1);
+      const next = currentScene + 1;
+      void startScene(next).then(() => setIsNarrating(true)).catch(() => setIsNarrating(false));
+      setCurrentScene(next);
     } else {
+      audioRef.current?.pause();
+      setIsNarrating(false);
       // Mark prologue as seen and proceed to Relay 1
       localStorage.setItem("tre_prologue_seen", "true");
       navigate("/explore/1");
     }
-  }, [currentScene, navigate]);
+  }, [currentScene, navigate, startScene]);
 
   const handleSkip = useCallback(() => {
     davidStop();
+    generation.current += 1;
+    audioRef.current?.pause();
+    setIsNarrating(false);
     localStorage.setItem("tre_prologue_seen", "true");
     navigate("/explore/1");
   }, [navigate]);
 
   const toggleVoice = useCallback(() => {
-    const next = !voiceOn;
+    const next = !voiceOnRef.current;
+    voiceOnRef.current = next;
     setVoiceOn(next);
-    setVoiceEnabled(next);
-    if (!next) davidStop();
-  }, [voiceOn]);
+    if (!next) {
+      generation.current += 1;
+      audioRef.current?.pause();
+      setIsNarrating(false);
+      return;
+    }
+    void startScene(currentScene).then(() => setIsNarrating(true)).catch(() => setIsNarrating(false));
+  }, [currentScene, startScene]);
 
   const scene = PROLOGUE_SCENES[currentScene];
   const visual = VISUAL_ELEMENTS[scene.visual];
@@ -140,6 +166,7 @@ export default function Prologue() {
 
   return (
     <div className="min-h-screen bg-background text-foreground bg-starfield relative overflow-hidden mobile-content-pad">
+      <audio ref={audioRef} data-testid="prologue-recording" preload="auto" onEnded={() => setIsNarrating(false)} />
       {/* Ambient gradient background */}
       <div className={`absolute inset-0 bg-gradient-to-br ${visual.gradient} transition-all duration-1000 pointer-events-none`} />
 
@@ -181,15 +208,7 @@ export default function Prologue() {
 
       {/* Main scene content */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-[70vh] px-6">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={scene.id}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -30 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-center max-w-lg"
-          >
+          <div key={scene.id} className="text-center max-w-lg">
             {/* Visual emoji */}
             <motion.div
               initial={{ scale: 0.5, opacity: 0 }}
@@ -201,24 +220,14 @@ export default function Prologue() {
             </motion.div>
 
             {/* Main text */}
-            <motion.h1
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-              className="font-heading text-2xl md:text-3xl font-bold leading-tight mb-4 text-foreground"
-            >
+            <h1 className="font-heading text-2xl md:text-3xl font-bold leading-tight mb-4 text-foreground">
               {scene.text}
-            </motion.h1>
+            </h1>
 
             {/* Subtext */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6, duration: 0.5 }}
-              className="text-base md:text-lg text-muted-foreground leading-relaxed"
-            >
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
               {scene.subtext}
-            </motion.p>
+            </p>
 
             {/* DAVID narrating indicator */}
             {voiceOn && isNarrating && (
@@ -231,8 +240,7 @@ export default function Prologue() {
                 <span className="text-[9px] text-amber-400/60 font-mono">{t("prologue.davidNarrating")}</span>
               </motion.div>
             )}
-          </motion.div>
-        </AnimatePresence>
+          </div>
       </div>
 
       {/* Bottom navigation */}
@@ -244,7 +252,7 @@ export default function Prologue() {
         >
           {isLastScene ? (
             <>
-              BEGIN RELAY 1 🔥
+              {PROLOGUE_BEGIN_LABEL} 🔥
               <ChevronRight className="w-5 h-5" />
             </>
           ) : (

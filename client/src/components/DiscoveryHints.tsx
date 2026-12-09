@@ -117,8 +117,8 @@ function applyLabelToTabBar() {
   const label = document.createElement("div");
   label.textContent = "TAP TO NAVIGATE";
   label.style.cssText = `
-    position: absolute;
-    top: -28px;
+    position: fixed;
+    bottom: calc(4rem + 6px);
     left: 50%;
     transform: translateX(-50%);
     background: rgba(212,168,67,0.9);
@@ -132,8 +132,7 @@ function applyLabelToTabBar() {
     z-index: 60;
     animation: hint-fade-out 6s ease-out forwards;
   `;
-  (nav as HTMLElement).style.position = "relative";
-  nav.appendChild(label);
+  document.body.appendChild(label);
   
   const cleanup = () => { if (label.parentNode) label.remove(); };
   nav.addEventListener("click", cleanup, { once: true });

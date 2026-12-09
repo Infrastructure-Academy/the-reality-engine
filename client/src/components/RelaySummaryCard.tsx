@@ -22,6 +22,12 @@ interface RelaySummaryCardProps {
   timeSpent?: number; // seconds
   onContinue: () => void;
   nextRelayNumber?: number;
+  /** Visitor-facing name for this relay's set. Fire uses harnessed discoveries. */
+  discoveryNoun?: string;
+  /** Spoken summary. Tree has no track, so the door does not invent one. */
+  narrate?: boolean;
+  /** Label when this hall does not open another finished hall. */
+  endLabel?: string;
 }
 
 export function RelaySummaryCard({
@@ -32,6 +38,9 @@ export function RelaySummaryCard({
   timeSpent,
   onContinue,
   nextRelayNumber,
+  discoveryNoun,
+  narrate = true,
+  endLabel,
 }: RelaySummaryCardProps) {
   const t = useT();
   const relay = RELAYS.find((r) => r.number === relayNumber);
@@ -42,15 +51,13 @@ export function RelaySummaryCard({
 
   // DAVID narrates a unique line when the summary card appears
   useEffect(() => {
-    if (!narrated) {
-      // Small delay so the card animation plays first
-      const timer = setTimeout(() => {
-        narrateRelaySummary(relayNumber, inventionsFound, totalInventions);
-        setNarrated(true);
-      }, 600);
-      return () => clearTimeout(timer);
-    }
-  }, [relayNumber, inventionsFound, totalInventions, narrated]);
+    if (!narrate || narrated) return;
+    const timer = setTimeout(() => {
+      narrateRelaySummary(relayNumber, inventionsFound, totalInventions);
+      setNarrated(true);
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [relayNumber, inventionsFound, totalInventions, narrated, narrate]);
 
   return (
     <motion.div
@@ -120,8 +127,12 @@ export function RelaySummaryCard({
           <Sparkles className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
           <p className="text-xs text-muted-foreground leading-relaxed">
             {isPerfect
-              ? `Perfect discovery! You found every invention in the ${relay?.name} relay. The ${relay?.webType} web reveals its secrets to the persistent explorer.`
-              : `You discovered ${inventionsFound} of ${totalInventions} inventions. Return later to uncover what you missed — each relay holds hidden connections.`
+              ? discoveryNoun
+                ? `Perfect discovery. You found every harnessed discovery in the ${relay?.name} relay. The ${relay?.webType} web reveals its secrets to the persistent explorer.`
+                : `Perfect discovery! You found every invention in the ${relay?.name} relay. The ${relay?.webType} web reveals its secrets to the persistent explorer.`
+              : discoveryNoun
+                ? `You discovered ${inventionsFound} of ${totalInventions} harnessed discoveries. Return later to uncover what you missed — each relay holds hidden connections.`
+                : `You discovered ${inventionsFound} of ${totalInventions} inventions. Return later to uncover what you missed — each relay holds hidden connections.`
             }
           </p>
         </div>
@@ -141,7 +152,7 @@ export function RelaySummaryCard({
         ) : (
           <>
             <CheckCircle2 className="w-4 h-4 mr-2" />
-            All Relays Complete!
+            {endLabel ?? "All Relays Complete!"}
           </>
         )}
       </Button>
@@ -153,7 +164,7 @@ export function RelaySummaryCard({
       )}
 
       {/* DAVID voice indicator */}
-      {getVoiceEnabled() && (
+      {narrate && getVoiceEnabled() && (
         <div className="flex items-center justify-center gap-1.5 mt-3">
           <Volume2 className="w-3 h-3 text-amber-400/60 animate-pulse" />
           <span className="text-[9px] text-amber-400/60 font-mono">DAVID NARRATING</span>

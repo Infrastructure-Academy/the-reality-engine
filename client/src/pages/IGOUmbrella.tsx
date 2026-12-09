@@ -14,6 +14,7 @@ import {
   CheckCircle2, Sparkles, Target, BookOpen, Shield, Zap, Trophy, Clock
 } from "lucide-react";
 import { useT } from "@/contexts/LanguageContext";
+import { QuestInstrumentBay } from "@/components/QuestInstruments";
 
 // ─── 12 MODES A–L (v4 terminology) ───
 const MODES = [
@@ -87,7 +88,7 @@ const IMPACT_STATS = [
 
 export default function IGOUmbrella() {
   const t = useT();
-  const [showContent, setShowContent] = useState(false);
+  const [showContent, setShowContent] = useState(true);
   const [selectedAge, setSelectedAge] = useState<number | null>(null);
   const [filterEpisode, setFilterEpisode] = useState<number | null>(null);
   const [selectedMode, setSelectedMode] = useState<typeof MODES[0] | null>(null);
@@ -112,7 +113,7 @@ export default function IGOUmbrella() {
     },
   });
 
-  const { data: igoStats } = trpc.igo.stats.useQuery();
+  const { data: igoStats } = trpc.igo.publicTotal.useQuery();
 
   const registerRef = useRef<HTMLDivElement>(null);
   const exhibitionRef = useRef<HTMLDivElement>(null);
@@ -223,6 +224,10 @@ export default function IGOUmbrella() {
             <p className="text-amber-400/70 italic text-lg sm:text-xl max-w-2xl mx-auto mb-6">
               {t("igo.tagline")}
             </p>
+          </div>
+
+          <div className="mb-10">
+            <QuestInstrumentBay variant="both" />
           </div>
 
           {/* Value proposition */}

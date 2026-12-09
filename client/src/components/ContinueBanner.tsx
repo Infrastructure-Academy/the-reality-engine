@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, X, Flame, Dices, Sword, Brain } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { RELAYS } from "@shared/gameData";
+import { GREY_MATTER_PATH, PROGRESS_EVENT, continueDungeonLabel } from "@shared/playerProgress";
+import { loadEnterPlace } from "@/lib/enterLoop";
 
 type SavedProgress = {
   mode: string;
@@ -18,6 +19,18 @@ function detectProgress(): SavedProgress | null {
   try {
     const hasGuest = localStorage.getItem("tre_guest_id");
     if (!hasGuest) return null;
+
+    const saved = loadEnterPlace();
+    if (saved) {
+      return {
+        mode: saved.mode,
+        label: saved.label,
+        icon: saved.mode === "spinner" ? Dices : saved.mode === "dungeon" ? Sword : saved.mode === "greymatter" ? Brain : Flame,
+        color: "#f59e0b",
+        href: saved.href,
+        detail: saved.detail,
+      };
+    }
 
     // Check Spinner progress
     const spinnerCollection = localStorage.getItem("tre_spinner_collection");
@@ -38,15 +51,15 @@ function detectProgress(): SavedProgress | null {
     // Check Dungeon Crawl progress
     const dungeonCreated = localStorage.getItem("tre_dungeon_created");
     if (dungeonCreated === "true") {
-      const dungeonRelay = parseInt(localStorage.getItem("tre_dungeon_relay") || "0", 10);
-      const relayName = RELAYS[dungeonRelay]?.name || "Fire";
+      const storedRelay = parseInt(localStorage.getItem("tre_dungeon_relay") || "1", 10);
+      const relay = continueDungeonLabel(Number.isFinite(storedRelay) ? storedRelay : 1, RELAYS);
       return {
         mode: "dungeon",
         label: "Dungeon Crawl",
         icon: Sword,
         color: "#a855f7",
         href: "/explore/dungeon",
-        detail: `Relay ${dungeonRelay + 1}: ${relayName}`,
+        detail: `Relay ${relay.number}: ${relay.name}`,
       };
     }
 
@@ -61,7 +74,7 @@ function detectProgress(): SavedProgress | null {
           label: "Grey Matter",
           icon: Brain,
           color: "#6b7280",
-          href: "/explore/grey-matter",
+          href: GREY_MATTER_PATH,
           detail: `${completed} missions completed`,
         };
       }
@@ -91,12 +104,14 @@ export function ContinueBanner() {
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    // Check if dismissed this session
     if (sessionStorage.getItem("tre_continue_dismissed") === "1") {
       setDismissed(true);
       return;
     }
-    setProgress(detectProgress());
+    const refresh = () => setProgress(detectProgress());
+    refresh();
+    window.addEventListener(PROGRESS_EVENT, refresh);
+    return () => window.removeEventListener(PROGRESS_EVENT, refresh);
   }, []);
 
   const handleDismiss = () => {
@@ -117,6 +132,7 @@ export function ContinueBanner() {
         className="relative z-10 mb-4"
       >
         <div
+          data-testid="continue-saved-place"
           className="relative rounded-xl border px-4 py-3 flex items-center gap-3 backdrop-blur-sm"
           style={{
             borderColor: `${progress.color}40`,
@@ -142,14 +158,13 @@ export function ContinueBanner() {
           </div>
 
           {/* Continue Button */}
-          <Link href={progress.href}>
-            <Button
-              size="sm"
-              className="shrink-0 gap-1.5 font-heading tracking-wider text-xs text-white"
-              style={{ backgroundColor: progress.color }}
-            >
-              <Play className="w-3 h-3" /> Continue
-            </Button>
+          <Link
+            href={progress.href}
+            data-testid="continue-saved-action"
+            className="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-lg px-4 font-heading text-base text-amber-950"
+            style={{ backgroundColor: progress.color }}
+          >
+            <Play className="h-4 w-4" /> Continue
           </Link>
 
           {/* Dismiss */}
