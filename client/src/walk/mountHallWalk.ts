@@ -462,8 +462,23 @@ export function mountHallWalk(
   const relayOrbit = new Mesh(new TorusGeometry(6.1, 0.12, 8, 48), new MeshBasicMaterial({ color: 0xe2c78a }));
   relayOrbit.position.set(relayCentre.x, 4.5, relayCentre.z);
   relayOrbit.rotation.x = Math.PI / 2;
-  scene.add(relayDeck, relayGlobe, relayOrbit);
-  materials.push(relayDeck.material, relayGlobe.material, relayOrbit.material);
+  // The supplied still places the learner/guide at the handoff point in front
+  // of the planetary host. Keep this figure in the world, not in the HUD.
+  const guideMaterial = new MeshLambertMaterial({ color: "#8ad9e8", emissive: 0x18465a, emissiveIntensity: 0.7 });
+  const guideBody = new Mesh(new CylinderGeometry(0.42, 0.7, 1.8, 10), guideMaterial);
+  guideBody.position.set(relayCentre.x, 1.65, relayCentre.z + 7.2);
+  const guideHead = new Mesh(new SphereGeometry(0.45, 12, 10), guideMaterial);
+  guideHead.position.set(relayCentre.x, 2.9, relayCentre.z + 7.2);
+  const guideArmLeft = new Mesh(new BoxGeometry(2.0, 0.18, 0.18), guideMaterial);
+  guideArmLeft.position.set(relayCentre.x - 0.85, 2.15, relayCentre.z + 7.2);
+  guideArmLeft.rotation.z = -0.28;
+  const guideArmRight = new Mesh(new BoxGeometry(2.0, 0.18, 0.18), guideMaterial);
+  guideArmRight.position.set(relayCentre.x + 0.85, 2.15, relayCentre.z + 7.2);
+  guideArmRight.rotation.z = 0.28;
+  const handoff = new Mesh(new CylinderGeometry(0.9, 1.05, 2.2, 12), new MeshBasicMaterial({ color: 0x111d2d }));
+  handoff.position.set(relayCentre.x, 1.1, relayCentre.z + 7.2);
+  scene.add(relayDeck, relayGlobe, relayOrbit, guideBody, guideHead, guideArmLeft, guideArmRight, handoff);
+  materials.push(relayDeck.material, relayGlobe.material, relayOrbit.material, guideMaterial, handoff.material);
   relayPillars.forEach(([relay, title, when, color], index) => {
     const angle = -Math.PI / 2 + (index / relayPillars.length) * Math.PI * 2;
     const x = relayCentre.x + Math.cos(angle) * 28;
