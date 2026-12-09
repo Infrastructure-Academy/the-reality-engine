@@ -342,41 +342,82 @@ export function mountHallWalk(
     materials.push(slabMat);
     scene.add(trim, slab);
   }
-  // La Menara arrival: the supplied reference is a dark, monumental double
-  // arch with a warm ruled edge. Build two adjacent arched openings from
-  // visible voussoir blocks so the threshold reads as architecture in-world.
+  // La Menara arrival: a monumental, navy-and-gold art-deco simulator gate.
+  // This is deliberately built from live Three.js geometry rather than a flat
+  // image: the visitor can approach, look around, and walk through it.
   const portalZ = -50;
-  const stone = new MeshLambertMaterial({ color: "#27364a" });
-  const voidMat = new MeshLambertMaterial({ color: "#050911" });
-  materials.push(stone);
+  const gateNavy = new MeshLambertMaterial({ color: "#071426", emissive: 0x020611, emissiveIntensity: 0.42 });
+  const gateEdge = new MeshBasicMaterial({ color: 0xe2c78a });
+  const gateGlow = new MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: 0.82 });
+  const voidMat = new MeshLambertMaterial({ color: "#02050b", emissive: 0x010207, emissiveIntensity: 0.6 });
   materials.push(voidMat);
-  const portalPieces: Mesh[] = [];
-  const arch = (centreX: number, radiusX: number, radiusY: number, width: number, depth: number, material: Material) => {
-    const centreY = 1.0;
-    for (let index = 0; index <= 12; index += 1) {
-      const theta = Math.PI - (index / 12) * Math.PI;
-      const piece = new Mesh(new BoxGeometry(width, 0.78, depth), material);
-      piece.position.set(centreX + Math.cos(theta) * radiusX, centreY + Math.sin(theta) * radiusY, portalZ);
-      piece.rotation.z = Math.atan2(radiusY * Math.cos(theta), -radiusX * Math.sin(theta));
-      portalPieces.push(piece);
-    }
-  };
-  for (const centreX of [56.8, 63.2]) {
-    const voidDoor = new Mesh(new BoxGeometry(4.8, 7.0, 0.42), voidMat);
-    voidDoor.position.set(centreX, 3.5, portalZ + 0.14);
-    scene.add(voidDoor);
-    arch(centreX, 2.45, 4.55, 1.15, 1.45, stone);
-    arch(centreX, 2.03, 3.95, 0.46, 1.62, frameMat);
+  materials.push(gateNavy, gateEdge, gateGlow);
+  const gateBack = new Mesh(new BoxGeometry(16.8, 10.6, 0.7), gateNavy);
+  gateBack.position.set(60, 4.55, portalZ + 0.3);
+  scene.add(gateBack);
+  const gateBars = [
+    [16.8, 0.18, 0.12, 60, 9.6], [16.8, 0.12, 0.12, 60, 9.15], [16.8, 0.12, 0.12, 60, 0.25],
+    [0.2, 9.35, 0.12, 51.8, 4.9], [0.2, 9.35, 0.12, 68.2, 4.9],
+  ] as const;
+  for (const [sx, sy, sz, x, y] of gateBars) {
+    const bar = new Mesh(new BoxGeometry(sx, sy, sz), gateEdge);
+    bar.position.set(x, y, portalZ - 0.12);
+    scene.add(bar);
   }
-  const leftPier = new Mesh(new BoxGeometry(1.25, 8.1, 1.45), stone);
-  leftPier.position.set(53.2, 4.05, portalZ);
-  const centrePier = new Mesh(new BoxGeometry(1.0, 7.3, 1.62), stone);
-  centrePier.position.set(60, 3.65, portalZ);
-  const rightPier = new Mesh(new BoxGeometry(1.25, 8.1, 1.45), stone);
-  rightPier.position.set(66.8, 4.05, portalZ);
-  const crown = new Mesh(new BoxGeometry(15.8, 1.0, 1.45), stone);
-  crown.position.set(60, 8.15, portalZ);
-  scene.add(...portalPieces, leftPier, centrePier, rightPier, crown);
+  const gateText = (title: string, subtitle: string) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1400; canvas.height = 220;
+    const ctx = canvas.getContext("2d");
+    const texture = new CanvasTexture(canvas); texture.colorSpace = SRGBColorSpace;
+    if (ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#e2c78a"; ctx.font = "600 52px Georgia, serif"; ctx.fillText(title, 700, 84);
+      ctx.fillStyle = "#f7e8bb"; ctx.font = "26px sans-serif"; ctx.letterSpacing = "8px"; ctx.fillText(subtitle, 700, 145);
+      ctx.strokeStyle = "#e2c78a"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(260, 177); ctx.lineTo(1140, 177); ctx.stroke();
+    }
+    return texture;
+  };
+  const gateTitle = new Mesh(new PlaneGeometry(12.5, 2.0), new MeshBasicMaterial({ map: gateText("LA MENARA", "EXHIBITION SIMULATOR") }));
+  gateTitle.position.set(60, 8.0, portalZ - 0.22); scene.add(gateTitle); materials.push(gateTitle.material);
+  for (const centreX of [56.6, 63.4]) {
+    const voidDoor = new Mesh(new BoxGeometry(5.0, 7.3, 0.38), voidMat);
+    voidDoor.position.set(centreX, 3.6, portalZ - 0.1); scene.add(voidDoor);
+    const outerArch = new Mesh(new TorusGeometry(2.6, 0.26, 12, 48, Math.PI), gateEdge);
+    outerArch.position.set(centreX, 1.15, portalZ - 0.42); scene.add(outerArch);
+    const innerArch = new Mesh(new TorusGeometry(2.27, 0.09, 10, 48, Math.PI), gateGlow);
+    innerArch.position.set(centreX, 1.15, portalZ - 0.48); scene.add(innerArch);
+    for (const side of [-1, 1]) {
+      const jamb = new Mesh(new BoxGeometry(0.52, 2.65, 0.42), gateEdge);
+      jamb.position.set(centreX + side * 2.6, 1.28, portalZ - 0.42); scene.add(jamb);
+    }
+    const roomLight = new PointLight(0x66cfee, 1.8, 18, 2);
+    roomLight.position.set(centreX, 3.2, portalZ - 3.8); scene.add(roomLight);
+    for (const offset of [-1.3, 0, 1.3]) {
+      const screen = new Mesh(new BoxGeometry(0.78, 0.52, 0.04), new MeshBasicMaterial({ color: 0x5ab6c8 }));
+      screen.position.set(centreX + offset, 4.2 + Math.abs(offset) * 0.25, portalZ - 4.1); scene.add(screen);
+    }
+  }
+  // Art-deco circuit traces make the gate read as an exhibition simulator,
+  // while the reflective ruling gives the visitor a strong approach line.
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 5; i += 1) {
+      const trace = new Mesh(new BoxGeometry(0.06, 2.8 + i * 0.25, 0.05), gateGlow);
+      trace.position.set(60 + side * (5.0 + i * 0.58), 2.0 + i * 0.34, portalZ - 0.47); scene.add(trace);
+      const node = new Mesh(new SphereGeometry(0.11, 8, 6), gateGlow);
+      node.position.set(60 + side * (5.0 + i * 0.58), 3.45 + i * 0.34, portalZ - 0.53); scene.add(node);
+    }
+  }
+  for (let x = 48; x <= 72; x += 2) {
+    const line = new Mesh(new BoxGeometry(0.035, 0.025, 18), new MeshBasicMaterial({ color: 0x9c7a3c, transparent: true, opacity: 0.68 }));
+    line.position.set(x, 0.06, portalZ - 8); scene.add(line);
+  }
+  for (let z = portalZ - 17; z <= portalZ + 3; z += 2) {
+    const line = new Mesh(new BoxGeometry(24, 0.025, 0.035), new MeshBasicMaterial({ color: 0x9c7a3c, transparent: true, opacity: 0.68 }));
+    line.position.set(60, 0.06, z); scene.add(line);
+  }
+  const gateLight = new PointLight(0xffbd68, 2.8, 30, 2);
+  gateLight.position.set(60, 4.5, portalZ - 3.5); scene.add(gateLight);
 
   for (const z of [-164, -142, -122]) {
     for (const x of [50.2, 61.8]) {
