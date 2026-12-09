@@ -1,0 +1,11 @@
+# Inspection of the supplied Maplewood proposal
+
+Source inspected: `The Reality Engine Exhibition — BIOBIT iAAi Centre of Excellence copy.pptx`, shared through the supplied OneDrive link. The PowerPoint viewer reports 12 slides.
+
+The proposal is a strong concept and visitor-experience brief. It includes a cutaway-style section for the Maplewood venue showing two levels, a 16 ft lower level, a 12 ft upper level and a 28 ft total cathedral zone. It also states a 5,000 m² venue basis, 12 relay zones, two levels, 2,000+ parking spaces and metro access. Another slide gives the single-path journey and nominal relay allocations: 12 relay zones plus Planetary Engine and Torus/epilogue, with individual zone areas such as 300, 350, 400 and 500 m².
+
+The deck does not present the complete exhibition as a measured architect’s floor/block plan. The observed slides show programme intent, room/zone areas, a cutaway/sectional concept and selected experience images. They do not establish one coordinated plan with an outer building envelope, setting-out grid, room boundary geometry, door and threshold positions, corridor widths, coordinates, accessible route, egress route, support rooms, service route, wall/partition build-ups, level datums or a room-by-room schedule that reconciles to a total.
+
+The cutaways are therefore valuable evidence of spatial ambition, height and experiential intensity, but they are not a substitute for a coordinated measured layout. EH2 must retain the proposal’s journey logic while creating a separate compact Hong Kong design basis. The EH2 plan should be developed as a controlled spatial register: every room, door, pillar-door, Web station, circulation segment and support space receives a stable ID, level, origin coordinate, length, width, area and status. The digital twin must read those same coordinates so a visitor’s route through the 3D environment corresponds to the physical route.
+
+The current EH2 20 m × 40 m / 800 m² plan is a provisional concept-level property-development block plan, not yet a construction or statutory submission. The next architect-validation package must add a dimension string, coordinate grid, door schedule, circulation/wayfinding schedule, accessible route, egress and fire-strategy placeholders, level/height schedule, support-space schedule and an area reconciliation against the RDS.

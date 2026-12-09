@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="2500" viewBox="0 0 1900 2500">
+<rect width="100%" height="100%" fill="#f5f1e8"/>
+<text x="70" y="55" font-family="Arial, sans-serif" font-size="25px" fill="#17324d" text-anchor="start" font-weight="bold">AN INFRASTRUCTURE ODYSSEY — EARTHBOUND FOUNDATIONS</text>
+<text x="70" y="88" font-family="Arial, sans-serif" font-size="15px" fill="#6b5a43" text-anchor="start" font-weight="bold">EH2 COMPACT HONG KONG DESIGN-BASIS BLOCK PLAN · v0.1 · LOCAL GRID EH2-LG-01</text>
+<text x="70" y="120" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Architect review drawing: all dimensions in metres; areas are grossing/design-basis allocations, not construction-ready survey dimensions.</text>
+<rect x="190" y="180" width="960" height="1920" fill="#fffdf8" stroke="#17324d" stroke-width="3" rx="0"/>
+<line x1="190" y1="180" x2="190" y2="2100" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="430" y1="180" x2="430" y2="2100" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="670" y1="180" x2="670" y2="2100" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="910" y1="180" x2="910" y2="2100" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="1150" y1="180" x2="1150" y2="2100" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="190" y1="180" x2="1150" y2="180" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="190" y1="468" x2="1150" y2="468" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="190" y1="756" x2="1150" y2="756" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="190" y1="1044" x2="1150" y2="1044" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="190" y1="1332" x2="1150" y2="1332" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="190" y1="1620" x2="1150" y2="1620" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<line x1="190" y1="1908" x2="1150" y2="1908" stroke="#d9d0c0" stroke-width="1" stroke-dasharray="5 6"/>
+<rect x="190" y="948" width="240" height="288" fill="#6d3d2a" stroke="#17324d" stroke-width="1.5" rx="0"/>
+<text x="198" y="969" font-family="Arial, sans-serif" font-size="12px" fill="#ffffff" text-anchor="start" font-weight="bold">ARR-01 · Deep look-back vault</text>
+<text x="198" y="987" font-family="Arial, sans-serif" font-size="11px" fill="#ffffff" text-anchor="start" font-weight="normal">5 × 6 m · 30 m²</text>
+<rect x="430" y="948" width="240" height="288" fill="#6d3d2a" stroke="#17324d" stroke-width="1.5" rx="0"/>
+<text x="438" y="969" font-family="Arial, sans-serif" font-size="12px" fill="#ffffff" text-anchor="start" font-weight="bold">ARR-02 · La Menara threshold / arrival</text>
+<text x="438" y="987" font-family="Arial, sans-serif" font-size="11px" fill="#ffffff" text-anchor="start" font-weight="normal">5 × 6 m · 30 m²</text>
+<rect x="670" y="564" width="480" height="384" fill="#4a2f68" stroke="#17324d" stroke-width="1.5" rx="0"/>
+<text x="678" y="585" font-family="Arial, sans-serif" font-size="12px" fill="#ffffff" text-anchor="start" font-weight="bold">HST-00 · Planetary Engine host court</text>
+<text x="678" y="603" font-family="Arial, sans-serif" font-size="11px" fill="#ffffff" text-anchor="start" font-weight="normal">10 × 8 m · 80 m²</text>
+<rect x="190" y="756" width="480" height="192" fill="#315e63" stroke="#17324d" stroke-width="1.5" rx="0"/>
+<text x="198" y="777" font-family="Arial, sans-serif" font-size="12px" fill="#ffffff" text-anchor="start" font-weight="bold">ORI-01 · DAVID orientation / handoff</text>
+<text x="198" y="795" font-family="Arial, sans-serif" font-size="11px" fill="#ffffff" text-anchor="start" font-weight="normal">10 × 4 m · 40 m²</text>
+<rect x="670" y="564" width="480" height="288" fill="#315e63" stroke="#17324d" stroke-width="1.5" rx="0"/>
+<text x="678" y="585" font-family="Arial, sans-serif" font-size="12px" fill="#ffffff" text-anchor="start" font-weight="bold">MED-01 · Media / manuscript / archive</text>
+<text x="678" y="603" font-family="Arial, sans-serif" font-size="11px" fill="#ffffff" text-anchor="start" font-weight="normal">10 × 6 m · 60 m²</text>
+<rect x="190" y="180" width="960" height="192" fill="#d8c9a4" stroke="#17324d" stroke-width="1.5" rx="0"/>
+<text x="198" y="201" font-family="Arial, sans-serif" font-size="12px" fill="#17324d" text-anchor="start" font-weight="bold">CIR-01 · Public circulation / walls / clearances</text>
+<text x="198" y="219" font-family="Arial, sans-serif" font-size="11px" fill="#17324d" text-anchor="start" font-weight="normal">20 × 4 m · 80 m²</text>
+<rect x="190" y="1236" width="960" height="96" fill="#d8c9a4" stroke="#17324d" stroke-width="1.5" rx="0"/>
+<text x="198" y="1257" font-family="Arial, sans-serif" font-size="12px" fill="#17324d" text-anchor="start" font-weight="bold">CIR-02 · Relay access cross-aisle</text>
+<text x="198" y="1275" font-family="Arial, sans-serif" font-size="11px" fill="#17324d" text-anchor="start" font-weight="normal">20 × 2 m · 40 m²</text>
+<text x="670.0" y="1289.0" font-family="Arial, sans-serif" font-size="11px" fill="#17324d" text-anchor="middle" font-weight="bold">CROSS-AISLE / 2 m CLEAR</text>
+<rect x="190" y="372" width="960" height="192" fill="#68727c" stroke="#17324d" stroke-width="1.5" rx="0"/>
+<text x="198" y="393" font-family="Arial, sans-serif" font-size="12px" fill="#ffffff" text-anchor="start" font-weight="bold">BOS-01 · Toilets / storage / plant / staff / service</text>
+<text x="198" y="411" font-family="Arial, sans-serif" font-size="11px" fill="#ffffff" text-anchor="start" font-weight="normal">20 × 4 m · 80 m²</text>
+<rect x="190" y="1812" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="310.0" y="1840" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R01-HALL</text>
+<text x="310.0" y="1859" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">01 Fire</text>
+<text x="310.0" y="1877" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="228.4" cy="1860.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="228.4" y="1864.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="391.6" cy="1860.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="391.6" y="1864.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="228.4" cy="2052.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="228.4" y="2056.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="391.6" cy="2052.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="391.6" y="2056.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="310.0" cy="1960.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="310.0" y="1964.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="430" y="1812" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="550.0" y="1840" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R02-HALL</text>
+<text x="550.0" y="1859" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">02 Tree</text>
+<text x="550.0" y="1877" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="468.4" cy="1860.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="468.4" y="1864.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="631.6" cy="1860.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="631.6" y="1864.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="468.4" cy="2052.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="468.4" y="2056.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="631.6" cy="2052.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="631.6" y="2056.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="550.0" cy="1960.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="550.0" y="1964.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="670" y="1812" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="790.0" y="1840" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R03-HALL</text>
+<text x="790.0" y="1859" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">03 River</text>
+<text x="790.0" y="1877" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="708.4" cy="1860.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="708.4" y="1864.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="871.6" cy="1860.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="871.6" y="1864.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="708.4" cy="2052.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="708.4" y="2056.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="871.6" cy="2052.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="871.6" y="2056.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="790.0" cy="1960.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="790.0" y="1964.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="910" y="1812" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="1030.0" y="1840" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R04-HALL</text>
+<text x="1030.0" y="1859" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">04 Horse</text>
+<text x="1030.0" y="1877" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="948.4" cy="1860.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="948.4" y="1864.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="1111.6" cy="1860.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="1111.6" y="1864.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="948.4" cy="2052.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="948.4" y="2056.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="1111.6" cy="2052.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="1111.6" y="2056.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="1030.0" cy="1960.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="1030.0" y="1964.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="190" y="1524" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="310.0" y="1552" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R05-HALL</text>
+<text x="310.0" y="1571" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">05 Roads</text>
+<text x="310.0" y="1589" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="228.4" cy="1572.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="228.4" y="1576.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="391.6" cy="1572.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="391.6" y="1576.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="228.4" cy="1764.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="228.4" y="1768.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="391.6" cy="1764.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="391.6" y="1768.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="310.0" cy="1672.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="310.0" y="1676.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="430" y="1524" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="550.0" y="1552" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R06-HALL</text>
+<text x="550.0" y="1571" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">06 Ships</text>
+<text x="550.0" y="1589" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="468.4" cy="1572.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="468.4" y="1576.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="631.6" cy="1572.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="631.6" y="1576.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="468.4" cy="1764.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="468.4" y="1768.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="631.6" cy="1764.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="631.6" y="1768.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="550.0" cy="1672.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="550.0" y="1676.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="670" y="1524" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="790.0" y="1552" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R07-HALL</text>
+<text x="790.0" y="1571" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">07 Loom</text>
+<text x="790.0" y="1589" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="708.4" cy="1572.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="708.4" y="1576.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="871.6" cy="1572.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="871.6" y="1576.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="708.4" cy="1764.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="708.4" y="1768.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="871.6" cy="1764.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="871.6" y="1768.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="790.0" cy="1672.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="790.0" y="1676.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="910" y="1524" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="1030.0" y="1552" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R08-HALL</text>
+<text x="1030.0" y="1571" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">08 Rail</text>
+<text x="1030.0" y="1589" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="948.4" cy="1572.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="948.4" y="1576.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="1111.6" cy="1572.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="1111.6" y="1576.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="948.4" cy="1764.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="948.4" y="1768.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="1111.6" cy="1764.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="1111.6" y="1768.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="1030.0" cy="1672.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="1030.0" y="1676.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="190" y="1236" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="310.0" y="1264" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R09-HALL</text>
+<text x="310.0" y="1283" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">09 Engine</text>
+<text x="310.0" y="1301" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="228.4" cy="1284.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="228.4" y="1288.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="391.6" cy="1284.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="391.6" y="1288.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="228.4" cy="1476.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="228.4" y="1480.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="391.6" cy="1476.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="391.6" y="1480.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="310.0" cy="1384.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="310.0" y="1388.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="430" y="1236" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="550.0" y="1264" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R10-HALL</text>
+<text x="550.0" y="1283" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">10 AAA Triad</text>
+<text x="550.0" y="1301" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="468.4" cy="1284.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="468.4" y="1288.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="631.6" cy="1284.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="631.6" y="1288.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="468.4" cy="1476.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="468.4" y="1480.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="631.6" cy="1476.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="631.6" y="1480.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="550.0" cy="1384.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="550.0" y="1388.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="670" y="1236" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="790.0" y="1264" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R11-HALL</text>
+<text x="790.0" y="1283" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">11 Orbit</text>
+<text x="790.0" y="1301" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="708.4" cy="1284.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="708.4" y="1288.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="871.6" cy="1284.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="871.6" y="1288.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="708.4" cy="1476.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="708.4" y="1480.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="871.6" cy="1476.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="871.6" y="1480.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="790.0" cy="1384.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="790.0" y="1388.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<rect x="910" y="1236" width="240" height="288" fill="#223b56" stroke="#f5f1e8" stroke-width="2" rx="0"/>
+<text x="1030.0" y="1264" font-family="Arial, sans-serif" font-size="13px" fill="#ffffff" text-anchor="middle" font-weight="bold">R12-HALL</text>
+<text x="1030.0" y="1283" font-family="Arial, sans-serif" font-size="12px" fill="#f7e7bd" text-anchor="middle" font-weight="bold">12 Human Nodes</text>
+<text x="1030.0" y="1301" font-family="Arial, sans-serif" font-size="10px" fill="#ffffff" text-anchor="middle" font-weight="normal">5 Webs × L1–L5</text>
+<circle cx="948.4" cy="1284.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="948.4" y="1288.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<circle cx="1111.6" cy="1284.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="1111.6" y="1288.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="948.4" cy="1476.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="948.4" y="1480.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<circle cx="1111.6" cy="1476.0" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="1111.6" y="1480.0" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="1030.0" cy="1384.8" r="11" fill="#e0b866" stroke="#fffdf8" stroke-width="1"/>
+<text x="1030.0" y="1388.8" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<text x="200" y="2088" font-family="Arial, sans-serif" font-size="11px" fill="#17324d" text-anchor="start" font-weight="normal">SW ORIGIN (0,0) · X → east · Y → north</text>
+<line x1="210" y1="1824" x2="1130" y2="1824" stroke="#e0b866" stroke-width="3"/>
+<text x="1120" y="1818" font-family="Arial, sans-serif" font-size="9px" fill="#8a6a38" text-anchor="end" font-weight="bold">FORWARD</text>
+<line x1="210" y1="1536" x2="1130" y2="1536" stroke="#e0b866" stroke-width="3"/>
+<text x="1120" y="1530" font-family="Arial, sans-serif" font-size="9px" fill="#8a6a38" text-anchor="end" font-weight="bold">FORWARD</text>
+<line x1="210" y1="1248" x2="1130" y2="1248" stroke="#e0b866" stroke-width="3"/>
+<text x="1120" y="1242" font-family="Arial, sans-serif" font-size="9px" fill="#8a6a38" text-anchor="end" font-weight="bold">FORWARD</text>
+<line x1="190" y1="145" x2="1150" y2="145" stroke="#8a6a38" stroke-width="1"/>
+<text x="670.0" y="138" font-family="Arial, sans-serif" font-size="13px" fill="#8a6a38" text-anchor="middle" font-weight="normal">20 m overall</text>
+<line x1="145" y1="180" x2="145" y2="2100" stroke="#8a6a38" stroke-width="1"/>
+<text x="135" y="1140.0" font-family="Arial, sans-serif" font-size="13px" fill="#8a6a38" text-anchor="middle" font-weight="normal">40 m overall</text>
+<line x1="190" y1="2135" x2="430" y2="2135" stroke="#8a6a38" stroke-width="1"/>
+<text x="310.0" y="2128" font-family="Arial, sans-serif" font-size="13px" fill="#8a6a38" text-anchor="middle" font-weight="normal">5 m relay bay</text>
+<line x1="100" y1="1812" x2="100" y2="2100" stroke="#8a6a38" stroke-width="1"/>
+<text x="90" y="1956.0" font-family="Arial, sans-serif" font-size="13px" fill="#8a6a38" text-anchor="middle" font-weight="normal">6 m relay bay</text>
+<line x1="1200" y1="260" x2="1200" y2="210" stroke="#17324d" stroke-width="2"/>
+<text x="1200" y="200" font-family="Arial, sans-serif" font-size="16px" fill="#17324d" text-anchor="middle" font-weight="bold">N</text>
+<text x="1240" y="250" font-family="Arial, sans-serif" font-size="18px" fill="#17324d" text-anchor="start" font-weight="bold">LEGEND / USAGE</text>
+<rect x="1240" y="271" width="22" height="22" fill="#223b56" stroke="#17324d" stroke-width="1" rx="0"/>
+<text x="1274" y="288" font-family="Arial, sans-serif" font-size="13px" fill="#17324d" text-anchor="start" font-weight="bold">Relay</text>
+<text x="1410" y="288" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">5 m × 6 m = 30 m² each</text>
+<rect x="1240" y="303" width="22" height="22" fill="#6d3d2a" stroke="#17324d" stroke-width="1" rx="0"/>
+<text x="1274" y="320" font-family="Arial, sans-serif" font-size="13px" fill="#17324d" text-anchor="start" font-weight="bold">Arrival</text>
+<text x="1410" y="320" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">deep look-back + La Menara</text>
+<rect x="1240" y="335" width="22" height="22" fill="#4a2f68" stroke="#17324d" stroke-width="1" rx="0"/>
+<text x="1274" y="352" font-family="Arial, sans-serif" font-size="13px" fill="#17324d" text-anchor="start" font-weight="bold">Host</text>
+<text x="1410" y="352" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Planetary Engine / handoff</text>
+<rect x="1240" y="367" width="22" height="22" fill="#315e63" stroke="#17324d" stroke-width="1" rx="0"/>
+<text x="1274" y="384" font-family="Arial, sans-serif" font-size="13px" fill="#17324d" text-anchor="start" font-weight="bold">Shared learning</text>
+<text x="1410" y="384" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">DAVID, media, archive</text>
+<rect x="1240" y="399" width="22" height="22" fill="#d8c9a4" stroke="#17324d" stroke-width="1" rx="0"/>
+<text x="1274" y="416" font-family="Arial, sans-serif" font-size="13px" fill="#17324d" text-anchor="start" font-weight="bold">Circulation</text>
+<text x="1410" y="416" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">clear routes / walls / egress</text>
+<rect x="1240" y="431" width="22" height="22" fill="#68727c" stroke="#17324d" stroke-width="1" rx="0"/>
+<text x="1274" y="448" font-family="Arial, sans-serif" font-size="13px" fill="#17324d" text-anchor="start" font-weight="bold">Back of house</text>
+<text x="1410" y="448" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">toilets, storage, plant, staff</text>
+<text x="1240" y="500" font-family="Arial, sans-serif" font-size="15px" fill="#17324d" text-anchor="start" font-weight="bold">Relay station marks</text>
+<circle cx="1250" cy="532" r="10" fill="#e0b866" stroke="#17324d"/>
+<text x="1250" y="536" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">P</text>
+<text x="1268" y="536" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Physical</text>
+<circle cx="1440" cy="532" r="10" fill="#e0b866" stroke="#17324d"/>
+<text x="1440" y="536" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">B</text>
+<text x="1458" y="536" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Biological</text>
+<circle cx="1250" cy="562" r="10" fill="#e0b866" stroke="#17324d"/>
+<text x="1250" y="566" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">D</text>
+<text x="1268" y="566" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Digital</text>
+<circle cx="1440" cy="562" r="10" fill="#e0b866" stroke="#17324d"/>
+<text x="1440" y="566" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">S</text>
+<text x="1458" y="566" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Social</text>
+<circle cx="1250" cy="592" r="10" fill="#e0b866" stroke="#17324d"/>
+<text x="1250" y="596" font-family="Arial, sans-serif" font-size="10px" fill="#17324d" text-anchor="middle" font-weight="bold">C</text>
+<text x="1268" y="596" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Consciousness</text>
+<text x="1240" y="640" font-family="Arial, sans-serif" font-size="15px" fill="#17324d" text-anchor="start" font-weight="bold">RDS / BIM handoff</text>
+<text x="1240" y="666" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">• Stable room and collateral IDs</text>
+<text x="1240" y="688" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">• Coordinates in EH2-LG-01 local grid</text>
+<text x="1240" y="710" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">• 60 stations / 300 integration nodes</text>
+<text x="1240" y="732" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">• Pending collateral shown separately</text>
+<text x="1240" y="754" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">• BIM-informed; IFC/openBIM handoff target</text>
+<text x="1240" y="820" font-family="Arial, sans-serif" font-size="15px" fill="#17324d" text-anchor="start" font-weight="bold">AREA SUMMARY</text>
+<text x="1240" y="846" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Arrival: 60 m²</text>
+<text x="1240" y="868" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Shared host: 80 m²</text>
+<text x="1240" y="890" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Shared learning: 100 m²</text>
+<text x="1240" y="912" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Circulation: 120 m²</text>
+<text x="1240" y="934" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Back of house: 80 m²</text>
+<text x="1240" y="956" font-family="Arial, sans-serif" font-size="12px" fill="#5c6670" text-anchor="start" font-weight="normal">Relay: 360 m²</text>
+<text x="1240" y="978" font-family="Arial, sans-serif" font-size="13px" fill="#17324d" text-anchor="start" font-weight="bold">TOTAL: 800 m² gross basis</text>
+<text x="70" y="2465" font-family="Arial, sans-serif" font-size="11px" fill="#5c6670" text-anchor="start" font-weight="normal">Source: EH2 Complete RDS Register v0.1 · Fire collateral confirmed; non-Fire pending harvest slots are labelled in the register.</text>
+</svg>
