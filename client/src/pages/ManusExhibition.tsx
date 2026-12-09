@@ -452,13 +452,7 @@ export default function ManusExhibition() {
                 <p className="mt-1 text-xs text-[#fff1c8]">WASD / arrows / drag to look</p>
               </div>
             </div>
-            {zone.id === "entrance" ? <div className="absolute inset-x-3 bottom-16 z-10 rounded-xl border border-[#e2c78a]/45 bg-[#030812]/90 p-3 shadow-2xl backdrop-blur-md sm:bottom-5 sm:left-1/2 sm:right-auto sm:w-[min(92vw,720px)] sm:-translate-x-1/2">
-              <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#e2c78a]">La Menara · twelve relay pillars</p>
-              <p className="mt-1 text-xs text-[#f4e8c9]/80">Walk through the double arch. Choose the first pillar to enter the first relay.</p>
-              <div className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-6">
-                {RELAY_PILLARS.map((relay, index) => <button key={relay} type="button" disabled={index !== 0} onClick={() => { setSelectedRelay(1); handleRef.current?.enterRelay(1); }} className={`min-h-10 rounded border px-1 text-[9px] uppercase tracking-[0.08em] ${index === 0 ? "border-orange-300/70 bg-orange-500/15 text-[#fff1c8]" : "border-[#e2c78a]/15 bg-[#081426]/70 text-[#d7c9a7]/45"}`} aria-label={index === 0 ? "Select Relay 1 Fire" : `${relay} relay not yet available`}>{String(index + 1).padStart(2, "0")} · {relay}</button>)}
-              </div>
-            </div> : null}
+            {zone.id === "entrance" ? <button type="button" onClick={() => { setSelectedRelay(1); handleRef.current?.enterRelay(1); }} className="absolute bottom-16 left-1/2 z-10 min-h-11 -translate-x-1/2 rounded-full border border-orange-300/65 bg-[#030812]/75 px-4 text-[10px] uppercase tracking-[0.16em] text-[#fff1c8] shadow-lg backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 sm:bottom-5" aria-label="Select Relay 1 Fire">Enter Relay 01 · Fire</button> : null}
             {zone.id === "fire" ? <FireZonePanel branchId={fireBranch} openedCard={fireCard} onOpenCard={setFireCard} onCloseCard={() => setFireCard(null)} showAll={fireShowAll} onToggleAll={() => setFireShowAll((value) => !value)} dilemmaChoice={fireDilemma} onDilemmaChoice={setFireDilemma} visited={fireVisited} /> : null}
           </div>
 

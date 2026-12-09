@@ -300,7 +300,9 @@ export function buildWorld(): World {
     open,
     zoneOf,
     zones,
-    spawn: { x: 56, z: -48, yaw: 0 },
+    // Begin in the vault, facing south toward the La Menara double arch.
+    // The visitor must cross the threshold before the relay register opens up.
+    spawn: { x: 60, z: -64, yaw: 0 },
     vaultReturn: { x: 64, z: -96, yaw: 0 },
     holodeck: { x: 200, z: 115, r: Math.sqrt(5000 / Math.PI) },
   };

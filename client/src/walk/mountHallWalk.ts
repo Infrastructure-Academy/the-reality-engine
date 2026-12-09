@@ -304,13 +304,41 @@ export function mountHallWalk(
     materials.push(slabMat);
     scene.add(trim, slab);
   }
-  const leftPost = new Mesh(new BoxGeometry(0.7, 9, 0.7), frameMat);
-  leftPost.position.set(54.4, 4.5, -56);
-  const rightPost = new Mesh(new BoxGeometry(0.7, 9, 0.7), frameMat);
-  rightPost.position.set(65.6, 4.5, -56);
-  const lintel = new Mesh(new BoxGeometry(12, 0.7, 0.7), frameMat);
-  lintel.position.set(60, 8.8, -56);
-  scene.add(leftPost, rightPost, lintel);
+  // La Menara arrival: the supplied reference is a dark, monumental double
+  // arch with a warm ruled edge. Build two adjacent arched openings from
+  // visible voussoir blocks so the threshold reads as architecture in-world.
+  const portalZ = -50;
+  const stone = new MeshLambertMaterial({ color: "#27364a" });
+  const voidMat = new MeshLambertMaterial({ color: "#050911" });
+  materials.push(stone);
+  materials.push(voidMat);
+  const portalPieces: Mesh[] = [];
+  const arch = (centreX: number, radiusX: number, radiusY: number, width: number, depth: number, material: Material) => {
+    const centreY = 1.0;
+    for (let index = 0; index <= 12; index += 1) {
+      const theta = Math.PI - (index / 12) * Math.PI;
+      const piece = new Mesh(new BoxGeometry(width, 0.78, depth), material);
+      piece.position.set(centreX + Math.cos(theta) * radiusX, centreY + Math.sin(theta) * radiusY, portalZ);
+      piece.rotation.z = Math.atan2(radiusY * Math.cos(theta), -radiusX * Math.sin(theta));
+      portalPieces.push(piece);
+    }
+  };
+  for (const centreX of [56.8, 63.2]) {
+    const voidDoor = new Mesh(new BoxGeometry(4.8, 7.0, 0.42), voidMat);
+    voidDoor.position.set(centreX, 3.5, portalZ + 0.14);
+    scene.add(voidDoor);
+    arch(centreX, 2.45, 4.55, 1.15, 1.45, stone);
+    arch(centreX, 2.03, 3.95, 0.46, 1.62, frameMat);
+  }
+  const leftPier = new Mesh(new BoxGeometry(1.25, 8.1, 1.45), stone);
+  leftPier.position.set(53.2, 4.05, portalZ);
+  const centrePier = new Mesh(new BoxGeometry(1.0, 7.3, 1.62), stone);
+  centrePier.position.set(60, 3.65, portalZ);
+  const rightPier = new Mesh(new BoxGeometry(1.25, 8.1, 1.45), stone);
+  rightPier.position.set(66.8, 4.05, portalZ);
+  const crown = new Mesh(new BoxGeometry(15.8, 1.0, 1.45), stone);
+  crown.position.set(60, 8.15, portalZ);
+  scene.add(...portalPieces, leftPier, centrePier, rightPier, crown);
 
   for (const z of [-164, -142, -122]) {
     for (const x of [50.2, 61.8]) {
@@ -426,18 +454,27 @@ export function mountHallWalk(
     [11, "MODERN ORBIT", "Systems", 0x8c78c4],
     [12, "HUMAN NODES", "The return", 0xe2c78a],
   ] as const;
+  const relayCentre = { x: 60, z: -26 };
+  const relayDeck = new Mesh(new CylinderGeometry(7.2, 8.2, 0.55, 32), new MeshLambertMaterial({ color: "#182944" }));
+  relayDeck.position.set(relayCentre.x, 0.45, relayCentre.z);
+  const relayGlobe = new Mesh(new SphereGeometry(4.25, 24, 16), new MeshBasicMaterial({ color: 0xe2c78a, wireframe: true, transparent: true, opacity: 0.82 }));
+  relayGlobe.position.set(relayCentre.x, 4.5, relayCentre.z);
+  const relayOrbit = new Mesh(new TorusGeometry(6.1, 0.12, 8, 48), new MeshBasicMaterial({ color: 0xe2c78a }));
+  relayOrbit.position.set(relayCentre.x, 4.5, relayCentre.z);
+  relayOrbit.rotation.x = Math.PI / 2;
+  scene.add(relayDeck, relayGlobe, relayOrbit);
+  materials.push(relayDeck.material, relayGlobe.material, relayOrbit.material);
   relayPillars.forEach(([relay, title, when, color], index) => {
-    const row = index < 6 ? 0 : 1;
-    const column = index % 6;
-    const x = 27 + column * 13;
-    const z = -38 + row * 23;
+    const angle = -Math.PI / 2 + (index / relayPillars.length) * Math.PI * 2;
+    const x = relayCentre.x + Math.cos(angle) * 28;
+    const z = relayCentre.z + Math.sin(angle) * 17;
     const pillar = new Mesh(new CylinderGeometry(1.25, 1.55, 8.5, 10), new MeshLambertMaterial({ color: "#253754", emissive: color, emissiveIntensity: relay === 1 ? 0.35 : 0.08 }));
     pillar.position.set(x, 4.25, z);
     const cap = new Mesh(new CylinderGeometry(1.65, 1.65, 0.35, 10), new MeshBasicMaterial({ color }));
     cap.position.set(x, 8.6, z);
     const label = new Mesh(new PlaneGeometry(5.6, 8.2), new MeshBasicMaterial({ map: relayPillarTexture(relay, title, when, `#${color.toString(16).padStart(6, "0")}`) }));
-    label.position.set(x, 4.3, z + (row === 0 ? -1.5 : 1.5));
-    label.rotation.y = row === 0 ? 0 : Math.PI;
+    label.position.set(x, 5.2, z);
+    label.lookAt(relayCentre.x, 5.2, relayCentre.z);
     scene.add(pillar, cap, label);
     materials.push(pillar.material, cap.material, label.material);
   });
