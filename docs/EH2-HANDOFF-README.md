@@ -62,7 +62,7 @@ EH2 adds museum and accessibility requirements: consistent room naming, informat
 
 Sources:
 
-- BBC: https://www.bbc.com/worklife/article/20180201-how-ikea-has-changed-what-we-shop
+- BBC: https://www.bbc.com/worklife/article/20180201-how-ikea-has-changed-the-way-weshop
 - MuseumNext: https://www.museumnext.com/article/developing-wayfinding-systems-in-museums/
 - Architizer museum planning: https://www.architizer.com/blog/practice/details/architects-guide-museum-planning/
 - U.S. Access Board signs: https://www.access-board.gov/ada/guides/chapter-7-signs/
@@ -92,3 +92,13 @@ A future session must re-run the checks after any spatial or route change. Never
 ### ManusAI commitment to the Infrastructure Academy Project and website archive
 
 ManusAI will preserve the owner’s authored source record, maintain explicit provenance for supplied and pending materials, keep the EH2 physical plan and Guided Learning Platform twin aligned through the controlled register, and leave a clear hand-forward record whenever the session or sandbox changes.
+
+## Persistent CDN copies
+
+The hand-forward README and the current architect plan are also stored outside the working tree:
+
+- README: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/koShfNIAULpaouMu.md
+- Design basis: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/vrVoZhpYnlyVraPP.md
+- Plan PDF: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/VZmnWqKqruZltSmS.pdf
+- Plan PNG: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/lYhPerppMgiJNSzS.png
+- Plan SVG: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/cWnctNGZmExUXpdJ.svg
