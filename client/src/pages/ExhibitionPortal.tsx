@@ -31,6 +31,7 @@ import {
 } from "@shared/laMenara";
 import { ArrivalHall } from "@/components/ArrivalHall";
 import { ExhibitionClip } from "@/components/ExhibitionClip";
+import { ExhibitionDavidHost } from "@/components/ExhibitionDavidHost";
 import { EXHIBITION_OPENING_TYPE, EXHIBITION_PLATE_TYPE } from "@/components/ExplorerVideo";
 import { PlanetOpening } from "@/components/PlanetOpening";
 import { PortalWalkFirst } from "@/components/PortalWalkFirst";
@@ -159,6 +160,7 @@ function ReturnNotice({ notice, onClose }: { notice: ReturnTurn; onClose: () => 
 
 export default function ExhibitionPortal() {
   const [, navigate] = useLocation();
+  const eh2 = window.location.pathname === "/portal/eh2";
   const reduced = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [sound, setSound] = useState<Sound>("idle");
@@ -216,6 +218,7 @@ export default function ExhibitionPortal() {
   return (
     <div className="mobile-content-pad min-h-screen overflow-x-hidden bg-[#050912] text-amber-50" data-testid="portal-cut">
       <div className="mx-auto max-w-5xl">
+        {eh2 ? <ExhibitionDavidHost /> : null}
         {notice ? (
           <div className="px-3 pb-3">
             <ReturnNotice notice={notice} onClose={() => setNotice(null)} />

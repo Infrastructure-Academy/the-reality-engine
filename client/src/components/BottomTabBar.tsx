@@ -1,5 +1,5 @@
 import { useLocation, Link } from "wouter";
-import { Home, Flame, Rocket, GraduationCap, Trophy, Gamepad2, Library, MessageSquarePlus, Layers, Landmark } from "lucide-react";
+import { Home, Flame, Rocket, GraduationCap, Trophy, Gamepad2, Library, MessageSquarePlus, Layers, Landmark, Sparkles } from "lucide-react";
 import { useIsMobile } from "@/hooks/useMobile";  // .tsx file
 import { useGamepad, type GamepadButtonName } from "@/hooks/useGamepad";
 import { useCallback, useState, useEffect } from "react";
@@ -15,6 +15,7 @@ const TABS = [
   { path: "/create", labelKey: "tab.scholar", icon: GraduationCap },
   { path: "/leaderboard", labelKey: "tab.board", icon: Trophy },
   { path: PORTAL_PATH, labelKey: "tab.exhibition", icon: Landmark },
+  { path: "/portal/eh2", labelKey: "tab.eh2", icon: Sparkles },
 ] as const;
 
 export function BottomTabBar() {
@@ -65,11 +66,14 @@ export function BottomTabBar() {
 
       {/* Bottom tab bar */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-t border-border/50 safe-area-bottom">
-        <div className="flex items-center justify-around h-16 px-1">
+        <div className="flex h-16 items-center justify-start overflow-x-auto px-1">
           {TABS.map((tab) => {
             const Icon = tab.icon;
-            const isActive =
-              tab.path === "/"
+            const isActive = tab.path === "/portal/eh2"
+              ? location === tab.path
+              : tab.path === PORTAL_PATH && location === "/portal/eh2"
+                ? false
+              : tab.path === "/"
                 ? location === "/"
                 : location.startsWith(tab.path.split("/").slice(0, 2).join("/"));
 

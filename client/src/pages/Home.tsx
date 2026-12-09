@@ -20,6 +20,7 @@ import { STATED_GENERATIONS } from "@shared/playerProgress";
 import { useLitRelays } from "@/lib/sharedProgress";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
+import { ImmersiveOpening } from "@/components/ImmersiveOpening";
 
 
 
@@ -1069,6 +1070,9 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {/* DAVID's immersive first chapter sits before the returning-player scoreboard. */}
+      <ImmersiveOpening />
 
       <PlayEnter
         choose={(
