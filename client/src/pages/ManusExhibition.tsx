@@ -1,11 +1,32 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
-import { Compass, Crown, Eye, Film, Headphones, Map, Pause, Play, Sparkles, Volume2 } from "lucide-react";
-import { HALL_CARDS, type HallCard } from "@shared/exhibitionPortal";
+import { ArrowRight, BookOpen, Compass, Film, Flame, GitBranch, Headphones, Layers, Map, Pause, Play, Volume2, X } from "lucide-react";
+import { HALL_CARDS, type HallCard, v6ClipSrc } from "@shared/exhibitionPortal";
+import { TECTON_FIRE_DECK, tectonIcardSrc, type TectonFireCard } from "@shared/tectonFireDeck";
+import { RELAY_DILEMMAS } from "@shared/relayDilemmas";
 import { davidSpeak, getVoiceEnabled, setVoiceEnabled } from "@/hooks/useDavidVoice";
-import type { HallWalkHandle } from "@/walk/mountHallWalk";
+import type { FireBranchId, HallWalkHandle } from "@/walk/mountHallWalk";
 
 type ZoneState = { id: string; notice: string | null };
+
+type FireBranch = {
+  id: FireBranchId;
+  label: string;
+  description: string;
+  cards: number[];
+  enables: string;
+  color: string;
+};
+
+const FIRE_BRANCHES: FireBranch[] = [
+  { id: "physical", label: "Physical web", description: "Heat becomes shelter, tools, food, and material transformation.", cards: [1, 22, 27], enables: "Tree · River · Forge", color: "#e2c78a" },
+  { id: "biological", label: "Biological web", description: "Cooking, ecology, and controlled burn alter bodies, habitats, and settlement.", cards: [23, 35, 37], enables: "Tree · River · Human Nodes", color: "#75c878" },
+  { id: "digital", label: "Digital web", description: "Signal, glass, and propulsion carry Fire into information and orbit.", cards: [4, 26, 31], enables: "Loom · Rail · Orbit", color: "#5ab6c8" },
+  { id: "social", label: "Social web", description: "Shared flame becomes ritual, memory, warning, and collective organisation.", cards: [2, 5, 14], enables: "Tree · Roads · Human Nodes", color: "#d87b45" },
+  { id: "consciousness", label: "Consciousness web", description: "Myth and science turn a physical phenomenon into meaning, method, and choice.", cards: [15, 16, 46], enables: "Loom · Orbit · Fractal Connector", color: "#b58be6" },
+];
+
+const FIRE_DEMO_CARDS = new Set(FIRE_BRANCHES.flatMap((branch) => branch.cards));
 
 type MoveControl = "forward" | "back" | "left" | "right" | "lookLeft" | "lookRight";
 
@@ -19,19 +40,19 @@ const CONTROLS: readonly { id: MoveControl; label: string; glyph: string }[] = [
 ];
 
 const EXHIBITION_FILMS = [
-  { id: "intro", label: "Planetary formation", sublabel: "Deep look-back", src: "/portal/v6-exhibition/00_intro.mp4" },
-  { id: "fire", label: "Fire", sublabel: "10,000 BCE · Relay 01", src: "/portal/v6-exhibition/01_fire.mp4" },
-  { id: "tree", label: "Tree", sublabel: "Relay 02", src: "/portal/v6-exhibition/02_tree.mp4" },
-  { id: "river", label: "River", sublabel: "Relay 03", src: "/portal/v6-exhibition/03_river.mp4" },
-  { id: "stone-wheel", label: "Stone wheel", sublabel: "Relay 04", src: "/portal/v6-exhibition/04_stone_wheel.mp4" },
-  { id: "forge", label: "Forge", sublabel: "Relay 05", src: "/portal/v6-exhibition/05_forge.mp4" },
-  { id: "road", label: "Road", sublabel: "Relay 06", src: "/portal/v6-exhibition/06_road.mp4" },
-  { id: "gunpowder", label: "Gunpowder", sublabel: "Relay 07", src: "/portal/v6-exhibition/07_gunpowder.mp4" },
-  { id: "rail", label: "Rail and steam", sublabel: "Relay 08", src: "/portal/v6-exhibition/08_rail_steam.mp4" },
-  { id: "steel", label: "Steel", sublabel: "Relay 09", src: "/portal/v6-exhibition/09_steel.mp4" },
-  { id: "modern-orbit", label: "Modern orbit", sublabel: "Relays 10–11", src: "/portal/v6-exhibition/10_11_modern_orbit.mp4" },
-  { id: "human", label: "Human nodes", sublabel: "Relay 12", src: "/portal/v6-exhibition/12_human.mp4" },
-  { id: "close", label: "Fractal Connector", sublabel: "Epilogue", src: "/portal/v6-exhibition/13_close.mp4" },
+  { id: "intro", label: "Planetary formation", sublabel: "Deep look-back", src: v6ClipSrc("00_intro.mp4") },
+  { id: "fire", label: "Fire", sublabel: "10,000 BCE · Relay 01", src: v6ClipSrc("01_fire.mp4") },
+  { id: "tree", label: "Tree", sublabel: "Relay 02", src: v6ClipSrc("02_tree.mp4") },
+  { id: "river", label: "River", sublabel: "Relay 03", src: v6ClipSrc("03_river.mp4") },
+  { id: "stone-wheel", label: "Stone wheel", sublabel: "Relay 04", src: v6ClipSrc("04_stone_wheel.mp4") },
+  { id: "forge", label: "Forge", sublabel: "Relay 05", src: v6ClipSrc("05_forge.mp4") },
+  { id: "road", label: "Road", sublabel: "Relay 06", src: v6ClipSrc("06_road.mp4") },
+  { id: "gunpowder", label: "Gunpowder", sublabel: "Relay 07", src: v6ClipSrc("07_gunpowder.mp4") },
+  { id: "rail", label: "Rail and steam", sublabel: "Relay 08", src: v6ClipSrc("08_rail_steam.mp4") },
+  { id: "steel", label: "Steel", sublabel: "Relay 09", src: v6ClipSrc("09_steel.mp4") },
+  { id: "modern-orbit", label: "Modern orbit", sublabel: "Relays 10–11", src: v6ClipSrc("10_11_modern_orbit.mp4") },
+  { id: "human", label: "Human nodes", sublabel: "Relay 12", src: v6ClipSrc("12_human.mp4") },
+  { id: "close", label: "Fractal Connector", sublabel: "Epilogue", src: v6ClipSrc("13_close.mp4") },
 ] as const;
 
 type ExhibitionFilm = (typeof EXHIBITION_FILMS)[number];
@@ -145,6 +166,86 @@ function ControlPad({ handleRef }: { handleRef: React.MutableRefObject<HallWalkH
   );
 }
 
+function FireZonePanel({
+  branchId,
+  openedCard,
+  onOpenCard,
+  onCloseCard,
+  showAll,
+  onToggleAll,
+  dilemmaChoice,
+  onDilemmaChoice,
+  visited,
+}: {
+  branchId: FireBranchId | null;
+  openedCard: number | null;
+  onOpenCard: (number: number) => void;
+  onCloseCard: () => void;
+  showAll: boolean;
+  onToggleAll: () => void;
+  dilemmaChoice: string | null;
+  onDilemmaChoice: (choiceId: string) => void;
+  visited: FireBranchId[];
+}) {
+  const branch = FIRE_BRANCHES.find((item) => item.id === branchId) ?? FIRE_BRANCHES[0];
+  const card = openedCard ? TECTON_FIRE_DECK[openedCard - 1] : null;
+  const dilemma = RELAY_DILEMMAS.find((item) => item.relayNumber === 1)!;
+  const [mobileHintVisible, setMobileHintVisible] = useState(false);
+
+  useEffect(() => {
+    if (window.innerWidth > 768) return;
+    try {
+      if (localStorage.getItem("eh2-fire-panel-hint-seen") === "1") return;
+    } catch { /* private browsing */ }
+    setMobileHintVisible(true);
+    const timer = window.setTimeout(() => {
+      setMobileHintVisible(false);
+      try { localStorage.setItem("eh2-fire-panel-hint-seen", "1"); } catch { /* private browsing */ }
+    }, 6000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const dismissMobileHint = () => {
+    if (!mobileHintVisible) return;
+    setMobileHintVisible(false);
+    try { localStorage.setItem("eh2-fire-panel-hint-seen", "1"); } catch { /* private browsing */ }
+  };
+
+  return (
+    <aside onPointerDown={dismissMobileHint} onScroll={dismissMobileHint} className="absolute inset-x-3 bottom-3 top-3 z-20 overflow-y-auto rounded-xl border border-[#e2c78a]/45 bg-[#030812]/92 p-3 text-[#f4e8c9] shadow-[0_16px_55px_rgba(0,0,0,0.55)] backdrop-blur-md sm:bottom-5 sm:left-auto sm:right-5 sm:top-auto sm:max-h-[min(70dvh,560px)] sm:w-[min(94vw,430px)] sm:p-4" aria-label="Fire Zone discovery panel">
+      <div className="flex items-start justify-between gap-3 border-b border-[#e2c78a]/20 pb-3">
+        <div>
+          <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#e2c78a]">Fire Zone · Relay 01</p>
+          <h2 className="mt-1 flex items-center gap-2 font-heading text-xl text-[#fff1c8]"><Flame className="h-5 w-5 text-orange-400" /> {branch.label}</h2>
+        </div>
+        <span className="rounded-full border border-[#e2c78a]/25 px-2 py-1 font-mono text-[9px] text-[#d7c9a7]/70">{visited.length}/5 webs</span>
+      </div>
+      {mobileHintVisible ? <p role="status" className="mt-2 rounded border border-[#5ab6c8]/25 bg-[#0b2a3b]/45 px-2 py-1.5 text-[10px] text-[#bde9ed] sm:hidden">Swipe up inside this panel to keep exploring · the Relay 1 choice is below</p> : null}
+      <p className="mt-3 text-sm leading-relaxed text-[#f4e8c9]/85">{branch.description}</p>
+      <div className="mt-3 rounded-lg border border-[#5ab6c8]/25 bg-[#0b2a3b]/45 p-3">
+        <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#9bdde4]">Forward substrate</p>
+        <p className="mt-1 text-xs text-[#d9f3f3]">Fire enables → {branch.enables}</p>
+      </div>
+      <div className="mt-4 border-t border-[#e2c78a]/15 pt-3">
+        <div className="flex items-center gap-2"><GitBranch className="h-4 w-4 text-orange-300" /><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-orange-200/80">A choice at the first relay</p></div>
+        <p className="mt-2 text-xs leading-relaxed text-[#f4e8c9]/85">{dilemma.scenario}</p>
+        <div className="mt-2 grid grid-cols-2 gap-2">{dilemma.choices.map((choice) => <button key={choice.id} type="button" onClick={() => onDilemmaChoice(choice.id)} className={`min-h-11 rounded-lg border p-2 text-left text-xs ${dilemmaChoice === choice.id ? "border-orange-300 bg-orange-500/15 text-[#fff1c8]" : "border-[#e2c78a]/20 bg-[#081426] text-[#f4e8c9]/85"}`}><span className="font-semibold">{choice.label}</span><span className="mt-1 block text-[10px] text-[#d7c9a7]/70">{choice.description}</span></button>)}</div>
+        {dilemmaChoice ? <p className="mt-2 rounded border border-orange-300/25 bg-orange-500/10 p-2 text-xs text-orange-100">{dilemma.choices.find((choice) => choice.id === dilemmaChoice)?.davidResponse}</p> : null}
+      </div>
+      <div className="mt-3 flex items-center gap-2"><Layers className="h-4 w-4 text-[#e2c78a]" /><p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#e2c78a]/80">Representative iCards</p></div>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        {branch.cards.map((number) => {
+          const item = TECTON_FIRE_DECK[number - 1];
+          return <button key={number} type="button" onClick={() => onOpenCard(number)} className="touch-manipulation rounded-lg border border-[#e2c78a]/25 bg-[#081426] p-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]"><img src={tectonIcardSrc(number)} alt="" className="aspect-[1400/1885] w-full rounded object-cover" /><span className="mt-1 block truncate text-[10px] text-[#fff1c8]">{String(item.number).padStart(2, "0")} {item.name}</span></button>;
+        })}
+      </div>
+      <button type="button" onClick={onToggleAll} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#e2c78a]/35 bg-[#b98c3d]/10 px-3 text-[10px] uppercase tracking-[0.14em] text-[#fff1c8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]"><BookOpen className="h-4 w-4" /> {showAll ? "Close all 48 iCards" : "Browse all 48 Fire iCards"}</button>
+      {showAll ? <div className="mt-2 grid grid-cols-4 gap-1.5" aria-label="All 48 Fire iCards">{TECTON_FIRE_DECK.map((item) => <button key={item.number} type="button" onClick={() => onOpenCard(item.number)} className={`min-h-10 rounded border px-1 text-left text-[9px] ${FIRE_DEMO_CARDS.has(item.number) ? "border-[#e2c78a]/50 bg-[#b98c3d]/15 text-[#fff1c8]" : "border-[#e2c78a]/15 bg-[#081426] text-[#d7c9a7]/70"}`}>{String(item.number).padStart(2, "0")}<br />{item.name}</button>)}</div> : null}
+      {card ? <div className="fixed inset-3 z-30 overflow-y-auto rounded-xl border border-[#e2c78a]/50 bg-[#070b14] p-3 shadow-2xl sm:inset-10 sm:mx-auto sm:max-w-xl"><div className="flex items-center justify-between gap-3"><div><p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#e2c78a]">Fire iCard {String(card.number).padStart(2, "0")}</p><h3 className="font-heading text-lg text-[#fff1c8]">{card.name}</h3><p className="text-xs italic text-[#d7c9a7]/75">{card.latin}</p></div><button type="button" onClick={onCloseCard} className="min-h-11 rounded border border-[#e2c78a]/35 px-3 text-xs">Close</button></div><img src={tectonIcardSrc(card.number)} alt={`${card.name} illustrated iCard`} className="mx-auto mt-3 max-h-[45dvh] w-auto max-w-full rounded border border-[#e2c78a]/25 object-contain" /><p className="mt-3 text-sm leading-relaxed text-[#f4e8c9]/90">{card.note}</p></div> : null}
+    </aside>
+  );
+}
+
 export default function ManusExhibition() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const walkSectionRef = useRef<HTMLElement>(null);
@@ -154,8 +255,18 @@ export default function ManusExhibition() {
   const [hearing, setHearing] = useState(false);
   const [walkReady, setWalkReady] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
+  const [floorMode, setFloorMode] = useState(() => new URLSearchParams(window.location.search).get("floor") === "1");
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [selectedFilmId, setSelectedFilmId] = useState("intro");
+  const [fireBranch, setFireBranch] = useState<FireBranchId | null>(null);
+  const [fireCard, setFireCard] = useState<number | null>(null);
+  const [fireShowAll, setFireShowAll] = useState(false);
+  const [fireVisited, setFireVisited] = useState<FireBranchId[]>(() => {
+    try { return JSON.parse(localStorage.getItem("eh2-fire-visited") ?? "[]") as FireBranchId[]; } catch { return []; }
+  });
+  const [fireDilemma, setFireDilemma] = useState<string | null>(() => {
+    try { return localStorage.getItem("eh2-fire-dilemma"); } catch { return null; }
+  });
 
   const currentHall = useMemo(() => hallById(zone.id), [zone.id]);
   const currentTitle = zoneTitle(zone.id);
@@ -174,6 +285,10 @@ export default function ManusExhibition() {
       if (cancelled || !canvasRef.current) return;
       const handle = mountHallWalk(canvasRef.current, (change) => {
         setZone({ id: change.zoneId, notice: change.notice });
+        if (change.discoveryId) {
+          setFireBranch(change.discoveryId);
+          setFireVisited((previous) => previous.includes(change.discoveryId!) ? previous : [...previous, change.discoveryId!]);
+        }
         setWalkReady(true);
       });
       handleRef.current = handle;
@@ -184,7 +299,17 @@ export default function ManusExhibition() {
       handleRef.current?.stop();
       handleRef.current = null;
     };
-  }, []);
+  }, [floorMode]);
+
+  useEffect(() => {
+    try { localStorage.setItem("eh2-fire-visited", JSON.stringify(fireVisited)); } catch { /* private browsing */ }
+  }, [fireVisited]);
+
+  useEffect(() => {
+    try {
+      if (fireDilemma) localStorage.setItem("eh2-fire-dilemma", fireDilemma);
+    } catch { /* private browsing */ }
+  }, [fireDilemma]);
 
   useEffect(() => {
     speakCurrent();
@@ -204,10 +329,30 @@ export default function ManusExhibition() {
     if (!next) window.speechSynthesis?.cancel();
   };
 
-  const enterFloor = () => walkSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const enterFloor = () => {
+    setFloorMode(true);
+    setShowRegister(false);
+  };
+
+  const exitFloor = () => {
+    setFloorMode(false);
+    setShowRegister(false);
+  };
+
+  useEffect(() => {
+    if (!floorMode) return;
+    const previousOverflow = document.body.style.overflow;
+    const previousTouchAction = document.body.style.touchAction;
+    document.body.style.overflow = "hidden";
+    document.body.style.touchAction = "none";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.touchAction = previousTouchAction;
+    };
+  }, [floorMode]);
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#030812] text-[#f4e8c9]" data-testid="manus-eh2">
+    <main className={`min-h-screen overflow-x-hidden bg-[#030812] text-[#f4e8c9] ${floorMode ? "h-[100dvh] overflow-hidden" : ""}`} data-testid="manus-eh2" data-floor-mode={floorMode ? "true" : "false"}>
       <section className="relative z-10 border-b border-[#e2c78a]/20 bg-[#030812] px-4 py-3 sm:px-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#e2c78a]/70">EH2-MANUS · DAVID HOSTED</p>
@@ -261,7 +406,66 @@ export default function ManusExhibition() {
         </div>
       </section>
 
-      <section ref={walkSectionRef} className="mx-auto max-w-6xl scroll-mt-4 px-3 py-4 sm:px-8" aria-label="Three-dimensional exhibition walkthrough">
+      {floorMode ? <section ref={walkSectionRef} className="fixed inset-0 z-[80] h-[100dvh] w-screen bg-[#030812]" aria-label="Full-screen three-dimensional exhibition walkthrough">
+        <div className="flex h-full min-h-0 flex-col">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#e2c78a]/20 bg-[#050d19]/95 px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur-md sm:px-5">
+            <div className="flex min-w-0 items-center gap-2">
+              <Compass className="h-4 w-4 shrink-0 text-[#e2c78a]" />
+              <div className="min-w-0">
+                <p className="truncate font-mono text-[10px] uppercase tracking-[0.2em] text-[#e2c78a]/75">La Menara · Exhibition floor</p>
+                <p className="truncate font-heading text-sm text-[#fff1c8]">{currentTitle}</p>
+              </div>
+            </div>
+            <button type="button" onClick={exitFloor} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border border-[#e2c78a]/35 bg-[#081426]/85 px-3 text-[10px] uppercase tracking-[0.15em] text-[#f4e8c9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]" aria-label="Exit exhibition floor">
+              <X className="h-4 w-4" /> Exit floor
+            </button>
+          </div>
+
+          <div
+            className="relative min-h-0 flex-1 bg-[#071422]"
+            onPointerDown={(event) => setDragStart({ x: event.clientX, y: event.clientY })}
+            onPointerUp={(event) => {
+              if (!dragStart) return;
+              handleRef.current?.look(event.clientX - dragStart.x, event.clientY - dragStart.y);
+              setDragStart(null);
+            }}
+          >
+            <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" data-testid="manus-eh2-canvas" aria-label="Interactive first-person exhibition walk" />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(3,8,18,0.38),transparent_24%,transparent_76%,rgba(3,8,18,0.38)),linear-gradient(0deg,rgba(3,8,18,0.62),transparent_32%,rgba(3,8,18,0.08))]" />
+            <div className="pointer-events-none absolute left-3 top-3 max-w-[78%] rounded-lg border border-[#e2c78a]/25 bg-[#030812]/65 px-3 py-2 backdrop-blur-sm sm:left-5 sm:top-5 sm:max-w-xl">
+              <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#e2c78a]/75">DAVID / orientation</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#f4e8c9]/90">{currentLine}</p>
+            </div>
+            <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
+              <div className="rounded-lg border border-[#e2c78a]/25 bg-[#030812]/70 px-3 py-2 backdrop-blur-sm">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#d7c9a7]/70">Route</p>
+                <p className="mt-1 text-xs text-[#fff1c8]">Look back → 10,000 BCE → Relays 1–12</p>
+              </div>
+              <div className="hidden rounded-lg border border-[#e2c78a]/25 bg-[#030812]/70 px-3 py-2 text-right backdrop-blur-sm sm:block">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#d7c9a7]/70">Input</p>
+                <p className="mt-1 text-xs text-[#fff1c8]">WASD / arrows / drag to look</p>
+              </div>
+            </div>
+            {zone.id === "fire" ? <FireZonePanel branchId={fireBranch} openedCard={fireCard} onOpenCard={setFireCard} onCloseCard={() => setFireCard(null)} showAll={fireShowAll} onToggleAll={() => setFireShowAll((value) => !value)} dilemmaChoice={fireDilemma} onDilemmaChoice={setFireDilemma} visited={fireVisited} /> : null}
+          </div>
+
+          <div className="max-h-[42dvh] shrink-0 overflow-y-auto border-t border-[#e2c78a]/20 bg-[#061120] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:max-h-none sm:overflow-visible sm:p-4">
+            <div className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-[1fr_1fr]">
+              <ControlPad handleRef={handleRef} />
+              <div className="flex flex-col gap-2">
+                <button type="button" onClick={hearDavid} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#e2c78a]/55 bg-[#b98c3d]/15 px-3 text-xs uppercase tracking-[0.14em] text-[#fff1c8] transition hover:bg-[#b98c3d]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]">
+                  {hearing ? <Pause className="h-4 w-4" /> : <Headphones className="h-4 w-4" />} {hearing ? "DAVID is speaking" : "Hear this station"}
+                </button>
+                <button type="button" onClick={() => setShowRegister((value) => !value)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#5ab6c8]/35 bg-[#0b2a3b]/35 px-3 text-xs uppercase tracking-[0.14em] text-[#bde9ed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ab6c8]">
+                  <Map className="h-4 w-4" /> {showRegister ? "Hide relay register" : "Show relay register"}
+                </button>
+              </div>
+            </div>
+            {showRegister ? <div className="mx-auto mt-3 max-w-6xl border-t border-[#e2c78a]/15 pt-3"><HallRegister activeId={zone.id} /></div> : null}
+            {zone.notice ? <p role="status" className="mx-auto mt-3 max-w-6xl border-t border-[#e2c78a]/15 pt-3 text-xs text-[#f4e8c9]/80">{zone.notice}</p> : null}
+          </div>
+        </div>
+      </section> : <section ref={walkSectionRef} className="mx-auto max-w-6xl px-3 py-4 sm:px-8" aria-label="Three-dimensional exhibition walkthrough">
         <div className="overflow-hidden rounded-2xl border border-[#e2c78a]/35 bg-[#050d19] shadow-[0_0_60px_rgba(5,18,35,0.8)]">
           <div className="flex items-center justify-between gap-3 border-b border-[#e2c78a]/20 bg-[#08182a] px-3 py-2 sm:px-4">
             <div className="flex min-w-0 items-center gap-2">
@@ -299,6 +503,7 @@ export default function ManusExhibition() {
                 <p className="mt-1 text-xs text-[#fff1c8]">WASD / arrows / drag to look</p>
               </div>
             </div>
+            {zone.id === "fire" ? <FireZonePanel branchId={fireBranch} openedCard={fireCard} onOpenCard={setFireCard} onCloseCard={() => setFireCard(null)} showAll={fireShowAll} onToggleAll={() => setFireShowAll((value) => !value)} dilemmaChoice={fireDilemma} onDilemmaChoice={setFireDilemma} visited={fireVisited} /> : null}
           </div>
 
           <div className="grid gap-3 border-t border-[#e2c78a]/20 bg-[#061120] p-3 sm:grid-cols-[1fr_1fr] sm:p-4">
@@ -316,28 +521,8 @@ export default function ManusExhibition() {
           {showRegister ? <div className="border-t border-[#e2c78a]/15 px-3 py-3 sm:px-4"><HallRegister activeId={zone.id} /></div> : null}
           {zone.notice ? <p role="status" className="border-t border-[#e2c78a]/15 px-3 py-3 text-xs text-[#f4e8c9]/80 sm:px-4">{zone.notice}</p> : null}
         </div>
-      </section>
+      </section>}
 
-      <section className="mx-auto grid max-w-6xl gap-4 px-3 pb-10 sm:grid-cols-[1.1fr_0.9fr] sm:px-8">
-        <article className="rounded-2xl border border-[#e2c78a]/25 bg-[#071426] p-4 sm:p-6">
-          <div className="flex items-center gap-2 text-[#e2c78a]"><Sparkles className="h-4 w-4" /><p className="font-mono text-[10px] uppercase tracking-[0.25em]">Why this is a place</p></div>
-          <h2 className="mt-3 font-heading text-xl text-[#fff1c8]">Calories to consciousness</h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#d9cfb9]/75">The exhibition begins at the La Menara arrival portal. The visitor looks back through planetary formation and the ages before settlement, then enters the story at 10,000 BCE, approximately 12,000 years ago. Fire is Relay One; the twelve relays then carry the journey forward.</p>
-          <div className="mt-5 grid gap-2 sm:grid-cols-3">
-            {["Look back", "Enter 10,000 BCE", "Advance relays 1–12"].map((step, index) => <div key={step} className="rounded-lg border border-[#e2c78a]/15 bg-[#030812]/45 p-3"><p className="font-mono text-[10px] text-[#e2c78a]">0{index + 1}</p><p className="mt-1 text-xs text-[#f4e8c9]/80">{step}</p></div>)}
-          </div>
-        </article>
-        <article className="overflow-hidden rounded-2xl border border-[#e2c78a]/25 bg-[#071426]">
-          <div className="flex items-center gap-2 border-b border-[#e2c78a]/15 px-4 py-3 text-[#e2c78a]"><Eye className="h-4 w-4" /><p className="font-mono text-[10px] uppercase tracking-[0.25em]">The issued floor plan</p></div>
-          <img src="/portal/exhibition-plan-composite.png" alt="Issued exhibition plan showing the entrance portal and twelve relay halls" className="h-auto w-full object-cover object-top" />
-          <p className="px-4 py-3 text-xs leading-relaxed text-[#d9cfb9]/65">The 3D route follows the hall sequence and spatial logic of the supplied exhibition plan. Planetary formation is the look-back; Fire at 10,000 BCE is Relay One, followed by Relays 2–12 and the Fractal Connector epilogue.</p>
-        </article>
-      </section>
-
-      <footer className="border-t border-[#e2c78a]/15 px-4 py-5 text-center text-[10px] uppercase tracking-[0.18em] text-[#d9cfb9]/45">
-        <Crown className="mx-auto mb-2 h-4 w-4 text-[#e2c78a]/70" />
-        DAVID hosts the route · Nigel’s exhibition vision remains the source of truth
-      </footer>
     </main>
   );
 }

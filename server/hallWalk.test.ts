@@ -67,7 +67,7 @@ describe("twelve-hall walk", () => {
       expect(HALL_STORY_FILE[relay.id]).toBe(row.file);
       expect(introAudio(relay.id)?.src).toBe(`/audio/hall-stories/${row.file}`);
     }
-    expect(introClip("fire")?.src).toBe("/portal/v6-exhibition/01_fire.mp4");
+    expect(introClip("fire")?.src).toBe("/manus-storage/public/01_fire_3e8f7d13.mp4");
     expect(introClip("horse")?.plaque).toBe("Stone and wheel (provisional)");
     expect(introClip("roads")?.plaque).toBe("RELAY 6: ROAD - 2000 BC");
     expect(introClip("closing-torus")?.plaque).toBe("Episode 1 Complete / N+T=D");

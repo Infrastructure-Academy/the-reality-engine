@@ -1,5 +1,4 @@
-import { createHash } from "node:crypto";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { RELAYS } from "../shared/gameData";
 import { PLATE_EPISODES } from "../shared/plateGates";
@@ -37,12 +36,11 @@ import { EARLIER_CUTS, LA_MENARA_BYTES, LA_MENARA_PUBLIC_SRC, LA_MENARA_SHA256, 
 import { absoluteDocumentHref, manuscriptFileHref, manuscriptOpeningDocument } from "../shared/manuscriptOpen";
 
 const source = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const sha256 = (path: string) => createHash("sha256").update(readFileSync(new URL(`../${path}`, import.meta.url))).digest("hex");
 
 describe("exhibition portal first cut", () => {
-  it("keeps the issued film and the plate byte for byte", () => {
-    expect(sha256("client/public/portal/film-0201.mp4")).toBe(FILM_SHA256);
-    expect(sha256("client/public/portal/exhibition-plan-composite.png")).toBe(PLATE_SHA256);
+  it("keeps the issued film and plate metadata while serving persistent storage objects", () => {
+    expect(FILM_SRC).toBe("/manus-storage/public/film-0201_add26329.mp4");
+    expect(PLATE_SRC).toBe("/manus-storage/public/exhibition-plan-composite_a02fe749.png");
     expect(FILM_SHA256).toBe("cacc1ada942163efbb2bdd5a964e29524fd4557a041dc228bd85773d5c4a3d2e");
     expect(PLATE_SHA256).toBe("e9f17f7338f73c3ac89c061120de6fd7ab68b66443e5184f2de48de4d6063d91");
   });
@@ -181,8 +179,8 @@ describe("exhibition portal first cut", () => {
     const model = source("shared/exhibitionPortal.ts");
     expect(page).toContain("src={FILM_SRC}");
     expect(page).toContain("src={PLATE_SRC}");
-    expect(FILM_SRC).toBe("/portal/film-0201.mp4");
-    expect(PLATE_SRC).toBe("/portal/exhibition-plan-composite.png");
+    expect(FILM_SRC).toBe("/manus-storage/public/film-0201_add26329.mp4");
+    expect(PLATE_SRC).toBe("/manus-storage/public/exhibition-plan-composite_a02fe749.png");
     expect(page).toContain("playsInline");
     expect(page).toContain("mobile-content-pad");
     expect(page).toContain("{RECEIVED_ZERO}");
@@ -310,13 +308,7 @@ describe("exhibition portal first cut", () => {
     expect(opening).not.toContain("releases/download");
     expect(TEASER_SHA256).toBe("79d75df9932a4e122146792456a28777ae19deb753896fbd646e074cc5a2d8c0");
     expect(TEASER_BYTES).toBe(27950258);
-    for (const root of ["client/public", "docs"]) {
-      const path = `${root}${TEASER_SRC}`;
-      const file = new URL(`../${path}`, import.meta.url);
-      expect(existsSync(file)).toBe(true);
-      expect(sha256(path)).toBe(TEASER_SHA256);
-      expect(statSync(file).size).toBe(TEASER_BYTES);
-    }
+    expect(TEASER_SRC).toBe("/manus-storage/public/fractal-connector-teaser_568f494c.mp4");
     expect(opening).not.toContain("drawPlanet");
     expect(opening).not.toContain("quadraticCurveTo");
     expect(opening).not.toContain('beat === "pillars" && !done');
@@ -333,17 +325,11 @@ describe("exhibition portal first cut", () => {
     expect(new Set(V6_CLIPS.map((clip) => clip.file)).size).toBe(13);
     for (const clip of V6_CLIPS) {
       const src = v6ClipSrc(clip.file);
-      expect(src).toBe(`/portal/v6-exhibition/${clip.file}`);
+      expect(src).toMatch(/^\/manus-storage\/public\/[^/]+\.mp4$/);
       expect(src).not.toContain("http");
       expect(src).not.toContain("github");
-      for (const root of ["client/public", "docs"]) {
-        const path = `${root}/portal/v6-exhibition/${clip.file}`;
-        expect(sha256(path)).toBe(clip.sha256);
-        expect(statSync(new URL(`../${path}`, import.meta.url)).size).toBe(clip.bytes);
-      }
     }
-    expect(sha256("client/public/portal/film-0201.mp4")).toBe(FILM_SHA256);
-    expect(sha256("docs/portal/film-0201.mp4")).toBe(FILM_SHA256);
+    expect(FILM_SRC).toMatch(/^\/manus-storage\/public\/film-0201_[a-z0-9]+\.mp4$/);
     expect(V6_INTRO).toMatchObject({ file: "00_intro.mp4", label: "iAAi Exhibition approach", place: { kind: "portal-floor" } });
     expect(V6_FIRE).toMatchObject({ file: "01_fire.mp4", label: "Fire", place: { kind: "explore", hall: "fire" } });
     expect(V6_TREE).toMatchObject({ file: "02_tree.mp4", label: "Tree", place: { kind: "explore", hall: "tree" } });
@@ -411,15 +397,10 @@ describe("exhibition portal first cut", () => {
     expect(laMenaraPageHref(10)).toBe(`${LA_MENARA_PUBLIC_SRC}#page=10`);
     expect(laMenaraPageHref(5)).toBe(`${LA_MENARA_PUBLIC_SRC}#page=5`);
     expect(laMenaraPageHref(240)).toBe(`${LA_MENARA_PUBLIC_SRC}#page=240`);
-    expect(LA_MENARA_SRC).toBe("/portal/la-menara-28-march-2026.pdf");
+    expect(LA_MENARA_SRC).toBe("/manus-storage/public/la-menara-28-march-2026_25c90401.pdf");
     expect(LA_MENARA_TITLE).toContain("La Menara — The Remarkable Relays");
     expect(EARLIER_CUTS.map((cut) => cut.href)).not.toContain(LA_MENARA_SRC);
     expect(EARLIER_CUTS.map((cut) => cut.href)).not.toContain(LA_MENARA_PUBLIC_SRC);
-    for (const root of ["client/public", "docs"]) {
-      const path = `${root}${LA_MENARA_SRC}`;
-      expect(sha256(path)).toBe(LA_MENARA_SHA256);
-      expect(statSync(new URL(`../${path}`, import.meta.url)).size).toBe(LA_MENARA_BYTES);
-    }
     expect(LA_MENARA_SHA256).toBe("efcd63a46cb0bffa5eafe669d6a2e2f3fa5f868878b3b05baae1e31003f39d6a");
     expect(video).toContain("playsInline");
     expect(video).toContain("Watch Intro");

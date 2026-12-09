@@ -23,6 +23,7 @@ import {
   Scene,
   SphereGeometry,
   SRGBColorSpace,
+  TorusGeometry,
   VideoTexture,
   WebGLRenderer,
   type Material,
@@ -45,6 +46,14 @@ import { FIRE_AMBIENCE_BED_ID, FIRE_STORY_BED_ID, pauseFireBed } from "@/lib/fir
 import { beginHallStoryFromGesture, hallStoryElement } from "@/lib/hallStory";
 import { declareStoryPlayback } from "@/lib/storyAudio";
 
+export type FireBranchId = "physical" | "biological" | "digital" | "social" | "consciousness";
+
+export type HallWalkChange = {
+  zoneId: string;
+  notice: string | null;
+  discoveryId?: FireBranchId;
+};
+
 export type HallWalkHandle = {
   stop: () => void;
   /** Starts the recorded voice. Resolves true only when that voice is actually audible. */
@@ -58,8 +67,6 @@ export type HallWalkOptions = {
   /** Film element already in the document. A tap may have started it. Do not play() again. */
   film?: HTMLVideoElement;
 };
-
-type Change = { zoneId: string; notice: string | null };
 
 function parseHex(hex: string): [number, number, number] {
   const h = hex.replace("#", "");
@@ -109,6 +116,43 @@ function galleryTexture(hex: string, ceiling = false): CanvasTexture {
   return texture;
 }
 
+function plaqueTexture(title: string, body: string, accent = "#e2c78a"): CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 768;
+  canvas.height = 384;
+  const context = canvas.getContext("2d");
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  if (!context) return texture;
+  context.fillStyle = "#071422";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.strokeStyle = accent;
+  context.lineWidth = 5;
+  context.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+  context.fillStyle = accent;
+  context.font = "600 26px sans-serif";
+  context.letterSpacing = "4px";
+  context.fillText("RELAY 01 · FIRE", 38, 58);
+  context.fillStyle = "#fff1c8";
+  context.font = "600 42px Georgia, serif";
+  context.fillText(title, 38, 118);
+  context.fillStyle = "#d7c9a7";
+  context.font = "26px sans-serif";
+  const words = body.split(" ");
+  let line = "";
+  let y = 174;
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (context.measureText(next).width > 680) {
+      context.fillText(line, 38, y);
+      line = word;
+      y += 38;
+    } else line = next;
+  }
+  if (line) context.fillText(line, 38, y);
+  return texture;
+}
+
 function bed(id: string): HTMLAudioElement | null {
   const node = document.getElementById(id);
   return node instanceof HTMLAudioElement ? node : null;
@@ -129,11 +173,14 @@ function makeVideo(src: string, testId: string): HTMLVideoElement {
 
 export function mountHallWalk(
   canvas: HTMLCanvasElement,
-  onChange: (change: Change) => void,
+  onChange: (change: HallWalkChange) => void,
   options?: HallWalkOptions,
 ): HallWalkHandle {
   const world = buildWorld();
   let body: WalkBody = spawnBody(world);
+  if (new URLSearchParams(window.location.search).get("relay") === "1") {
+    body = { x: 25, z: 23, yaw: 0, pitch: 0, notice: null, zoneId: "fire" };
+  }
   const scene = new Scene();
   scene.background = new Color(0x071422);
   scene.fog = new FogExp2(0x0c1c33, 0.0036);
@@ -265,6 +312,73 @@ export function mountHallWalk(
   const fireLight = new PointLight(0xff6a20, 2.4, 36, 2);
   fireLight.position.set(25, 3.2, 23);
   scene.add(fireLight);
+
+  // Relay 1 is an inhabited chamber, not an empty map cell. The floor plan
+  // remains collision logic; these authored objects are what the visitor sees.
+  const stoneMaterial = new MeshLambertMaterial({ color: "#80684e" });
+  for (let index = 0; index < 12; index += 1) {
+    const angle = (index / 12) * Math.PI * 2;
+    const stone = new Mesh(new SphereGeometry(1.2 + (index % 3) * 0.18, 8, 6), stoneMaterial);
+    stone.position.set(25 + Math.cos(angle) * 6.4, 0.9, 23 + Math.sin(angle) * 6.4);
+    stone.scale.y = 0.55;
+    scene.add(stone);
+  }
+  materials.push(stoneMaterial);
+
+  const fireBranches: { id: FireBranchId; title: string; x: number; z: number; color: number }[] = [
+    { id: "physical", title: "PHYSICAL WEB", x: 10, z: 23, color: 0xe2c78a },
+    { id: "biological", title: "BIOLOGICAL WEB", x: 25, z: 8, color: 0x75c878 },
+    { id: "digital", title: "DIGITAL WEB", x: 40, z: 23, color: 0x5ab6c8 },
+    { id: "social", title: "SOCIAL WEB", x: 25, z: 38, color: 0xd87b45 },
+    { id: "consciousness", title: "CONSCIOUSNESS WEB", x: 40, z: 8, color: 0xb58be6 },
+  ];
+  const branchMaterial = new MeshLambertMaterial({ color: 0xffffff, emissive: 0x111111 });
+  materials.push(branchMaterial);
+  for (const branch of fireBranches) {
+    const ring = new Mesh(new TorusGeometry(1.5, 0.12, 8, 24), new MeshBasicMaterial({ color: branch.color }));
+    ring.position.set(branch.x, 0.55, branch.z);
+    ring.rotation.x = Math.PI / 2;
+    const pillar = new Mesh(new CylinderGeometry(0.18, 0.28, 2.2, 8), new MeshBasicMaterial({ color: branch.color }));
+    pillar.position.set(branch.x, 1.25, branch.z);
+    const marker = new Mesh(new SphereGeometry(0.38, 10, 8), new MeshBasicMaterial({ color: branch.color }));
+    marker.position.set(branch.x, 2.55, branch.z);
+    const branchPlaque = new Mesh(
+      new PlaneGeometry(7.4, 2.15),
+      new MeshBasicMaterial({ map: plaqueTexture(branch.title, "Approach to open this web and trace Fire into later relays.", `#${branch.color.toString(16).padStart(6, "0")}`) }),
+    );
+    branchPlaque.position.set(branch.x, 4.0, branch.z + (branch.z < 20 ? -2.8 : 2.8));
+    branchPlaque.rotation.y = branch.z < 20 ? 0 : Math.PI;
+    scene.add(ring, pillar, marker, branchPlaque);
+    materials.push(ring.material, pillar.material, marker.material, branchPlaque.material);
+  }
+
+  const fireStations = [
+    { title: "ENERGY", body: "Controlled heat changes what a human body can do. Fire is stored work made visible.", x: 3.1, z: 11, side: "left" },
+    { title: "FOOD", body: "Cooking makes calories safer and easier to use. More usable energy changes settlement and time.", x: 46.9, z: 11, side: "right" },
+    { title: "PROTECTION", body: "Light and heat extend the safe day. The fire becomes a boundary against darkness and cold.", x: 3.1, z: 35, side: "left" },
+    { title: "CRAFT", body: "Heat transforms clay, stone, pigment, and metal. Fire becomes a workshop for new materials.", x: 46.9, z: 35, side: "right" },
+  ] as const;
+  for (const station of fireStations) {
+    const stationTexture = plaqueTexture(station.title, station.body, station.title === "FOOD" ? "#f2b35d" : "#e2c78a");
+    const stationMesh = new Mesh(new PlaneGeometry(8.5, 4.25), new MeshBasicMaterial({ map: stationTexture }));
+    stationMesh.position.set(station.x, 5.2, station.z);
+    stationMesh.rotation.y = station.side === "left" ? Math.PI / 2 : -Math.PI / 2;
+    scene.add(stationMesh);
+    materials.push(stationMesh.material);
+  }
+
+  const caveArt = new Mesh(new PlaneGeometry(15, 7.2), new MeshBasicMaterial({ map: plaqueTexture("RITUAL · SIGNAL · MEMORY", "The flame gathers people. Shared light becomes story, warning, ceremony, and collective memory.", "#d87b45") }));
+  caveArt.position.set(25, 5.1, 43.4);
+  caveArt.rotation.y = Math.PI;
+  scene.add(caveArt);
+  materials.push(caveArt.material);
+
+  const fireThreshold = new Mesh(new PlaneGeometry(11, 2.6), new MeshBasicMaterial({ map: plaqueTexture("THE FIRST INFRASTRUCTURE", "Enter the chamber. Observe what changes when energy can be carried, shared, and controlled.") }));
+  fireThreshold.position.set(56, 3.6, 23);
+  fireThreshold.rotation.y = -Math.PI / 2;
+  scene.add(fireThreshold);
+  materials.push(fireThreshold.material);
+
   const playerLight = new PointLight(0xffd7a0, 2.2, 70, 2);
   scene.add(playerLight);
   for (const torch of [
@@ -318,6 +432,8 @@ export function mountHallWalk(
   const keys = new Set<string>();
   let lastZone = "";
   let lastNotice: string | null = null;
+  let lastDiscovery: FireBranchId | undefined;
+  const discovered = new Set<FireBranchId>();
   let last = performance.now();
   let frame = 0;
   let stopped = false;
@@ -373,10 +489,16 @@ export function mountHallWalk(
   };
 
   const publish = () => {
-    if (body.zoneId === lastZone && body.notice === lastNotice) return;
+    const nearest = body.zoneId === "fire"
+      ? fireBranches.find((branch) => Math.hypot(body.x - branch.x, body.z - branch.z) < 5)?.id
+      : undefined;
+    const discoveryId = nearest && !discovered.has(nearest) ? nearest : undefined;
+    if (body.zoneId === lastZone && body.notice === lastNotice && discoveryId === lastDiscovery) return;
     lastZone = body.zoneId;
     lastNotice = body.notice;
-    onChange({ zoneId: body.zoneId, notice: body.notice });
+    if (discoveryId) discovered.add(discoveryId);
+    lastDiscovery = discoveryId;
+    onChange({ zoneId: body.zoneId, notice: body.notice, discoveryId });
     syncMedia(body.zoneId);
   };
 

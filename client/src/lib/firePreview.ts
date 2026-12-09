@@ -1,8 +1,8 @@
 /** Phone cut of the Fire review preview. Served as a static file, same way as the story mp3. */
-export const FIRE_PREVIEW_PORTRAIT_URL = "/video/fire-preview-9x16.mp4";
+export const FIRE_PREVIEW_PORTRAIT_URL = "/manus-storage/public/fire-preview-9x16_4236fca9.mp4";
 
 /** Widescreen cut of the same Fire review preview. */
-export const FIRE_PREVIEW_WIDE_URL = "/video/fire-preview-16x9.mp4";
+export const FIRE_PREVIEW_WIDE_URL = "/manus-storage/public/fire-preview-16x9_f48c565f.mp4";
 
 /** Still shown before play. It does not start the video. */
 export const FIRE_PREVIEW_PORTRAIT_POSTER = "/video/fire-preview-9x16.jpg";

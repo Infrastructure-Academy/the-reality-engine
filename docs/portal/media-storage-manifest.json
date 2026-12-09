@@ -1,0 +1,119 @@
+{
+  "purpose": "Non-destructive persistent archive of supplied exhibition media",
+  "assets": [
+    {
+      "original_path": "client/public/portal/exhibition-plan-composite.png",
+      "storage_path": "/manus-storage/public/exhibition-plan-composite_a02fe749.png",
+      "bytes": 3878697,
+      "sha256": "e9f17f7338f73c3ac89c061120de6fd7ab68b66443e5184f2de48de4d6063d91"
+    },
+    {
+      "original_path": "client/public/portal/film-0201.mp4",
+      "storage_path": "/manus-storage/public/film-0201_add26329.mp4",
+      "bytes": 9304364,
+      "sha256": "cacc1ada942163efbb2bdd5a964e29524fd4557a041dc228bd85773d5c4a3d2e"
+    },
+    {
+      "original_path": "client/public/portal/fractal-connector-teaser.mp4",
+      "storage_path": "/manus-storage/public/fractal-connector-teaser_568f494c.mp4",
+      "bytes": 27950258,
+      "sha256": "79d75df9932a4e122146792456a28777ae19deb753896fbd646e074cc5a2d8c0"
+    },
+    {
+      "original_path": "client/public/portal/la-menara-28-march-2026.pdf",
+      "storage_path": "/manus-storage/public/la-menara-28-march-2026_25c90401.pdf",
+      "bytes": 18337766,
+      "sha256": "efcd63a46cb0bffa5eafe669d6a2e2f3fa5f868878b3b05baae1e31003f39d6a"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/00_intro.mp4",
+      "storage_path": "/manus-storage/public/00_intro_13f7d848.mp4",
+      "bytes": 39996893,
+      "sha256": "893d5b891e30487b2657d8bc75389121aad21bb4bbbc8f611739024739ed6e25"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/01_fire.mp4",
+      "storage_path": "/manus-storage/public/01_fire_3e8f7d13.mp4",
+      "bytes": 24240464,
+      "sha256": "43af2c89732f33e33bf22548c0658541f3a5db0ff152d5eea08baa8fa9ef4ebd"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/02_tree.mp4",
+      "storage_path": "/manus-storage/public/02_tree_a22ce9f2.mp4",
+      "bytes": 34244413,
+      "sha256": "73c2c66570d7de7b3b9105546f2f389ec9b9ece29db481184446401b6b05092f"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/03_river.mp4",
+      "storage_path": "/manus-storage/public/03_river_611b79aa.mp4",
+      "bytes": 22464435,
+      "sha256": "7251975cff97f9dbc8f5997f4bc0a32e8bef7700036142cb36d9cf61cebfad99"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/04_stone_wheel.mp4",
+      "storage_path": "/manus-storage/public/04_stone_wheel_a00abc88.mp4",
+      "bytes": 24448696,
+      "sha256": "6352b61b473da04f36d46460cdc80a79590c5b9fa4698aa56d05363e046ed7db"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/05_forge.mp4",
+      "storage_path": "/manus-storage/public/05_forge_e4fe216a.mp4",
+      "bytes": 15359978,
+      "sha256": "2bc7a231db949e3ae29d557f25a501b8a0fdfc4924d982c45ab3a53253857c72"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/06_road.mp4",
+      "storage_path": "/manus-storage/public/06_road_32a8883c.mp4",
+      "bytes": 29803200,
+      "sha256": "202bdb0e37a82b1e3528d816ce744608c05b0b5542a77486ea2866e297e1249f"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/07_gunpowder.mp4",
+      "storage_path": "/manus-storage/public/07_gunpowder_3e8c4dde.mp4",
+      "bytes": 26999450,
+      "sha256": "7a1820121a99bb813209406bd0d0c33ede0a69435e9aaaeaa7c3d910ba4ef94d"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/08_rail_steam.mp4",
+      "storage_path": "/manus-storage/public/08_rail_steam_890b08c2.mp4",
+      "bytes": 28668197,
+      "sha256": "483b40d07da172a1ead0aa4a5cc3e9906affb98134712776a4cd730c77769a5c"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/09_steel.mp4",
+      "storage_path": "/manus-storage/public/09_steel_d5694c31.mp4",
+      "bytes": 12702351,
+      "sha256": "ea2d539d0902b2a58dea175de330770424fee39e6e1411cc9a4ee698af42fd73"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/10_11_modern_orbit.mp4",
+      "storage_path": "/manus-storage/public/10_11_modern_orbit_dd0e7915.mp4",
+      "bytes": 28243860,
+      "sha256": "b4f55c05ff9e36b95c7366439dbc5f7a9b00e757feaaa3197ee0a347e2bb90ec"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/12_human.mp4",
+      "storage_path": "/manus-storage/public/12_human_e8572913.mp4",
+      "bytes": 43471631,
+      "sha256": "d6b10eb6cbfaf062e9e7125305e4d3f5072479c95c7a9049de25cbb6affc9e1d"
+    },
+    {
+      "original_path": "client/public/portal/v6-exhibition/13_close.mp4",
+      "storage_path": "/manus-storage/public/13_close_82102326.mp4",
+      "bytes": 7384624,
+      "sha256": "8fe9ee4c7c9b34d7c7d2d6845ee550fa86e6f5fd2ff67502d16a455df08d28e7"
+    },
+    {
+      "original_path": "client/public/video/fire-preview-16x9.mp4",
+      "storage_path": "/manus-storage/public/fire-preview-16x9_f48c565f.mp4",
+      "bytes": 9436174,
+      "sha256": "d5e679a6a3584e0ba31aacd708d33b24094c5458b1dad91f6a3c49921da3a0a2"
+    },
+    {
+      "original_path": "client/public/video/fire-preview-9x16.mp4",
+      "storage_path": "/manus-storage/public/fire-preview-9x16_4236fca9.mp4",
+      "bytes": 10789100,
+      "sha256": "bae8a63757339584025b75880ef350a61a842fe2418e4a37c7667a1b1e73a87c"
+    }
+  ]
+}

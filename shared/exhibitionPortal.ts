@@ -20,8 +20,8 @@ export function relayHallPath(number: number): string {
   if (number === 2) return TREE_HALL_PATH;
   return `/explore/${number}`;
 }
-export const FILM_SRC = "/portal/film-0201.mp4";
-export const PLATE_SRC = "/portal/exhibition-plan-composite.png";
+export const FILM_SRC = "/manus-storage/public/film-0201_add26329.mp4";
+export const PLATE_SRC = "/manus-storage/public/exhibition-plan-composite_a02fe749.png";
 export const FILM_SHA256 = "cacc1ada942163efbb2bdd5a964e29524fd4557a041dc228bd85773d5c4a3d2e";
 export const PLATE_SHA256 = "e9f17f7338f73c3ac89c061120de6fd7ab68b66443e5184f2de48de4d6063d91";
 
@@ -32,7 +32,7 @@ export const PLATE_SHA256 = "e9f17f7338f73c3ac89c061120de6fd7ab68b66443e5184f2de
  * Register title and provisional classification stay as held.
  * Live door uses the 1280×720 original, not 13_close.mp4 and not the 832×464 transcodes.
  */
-export const TEASER_SRC = "/portal/fractal-connector-teaser.mp4";
+export const TEASER_SRC = "/manus-storage/public/fractal-connector-teaser_568f494c.mp4";
 export const TEASER_SHA256 = "79d75df9932a4e122146792456a28777ae19deb753896fbd646e074cc5a2d8c0";
 export const TEASER_BYTES = 27950258;
 
@@ -233,7 +233,23 @@ export function unfinishedRelayFloor(relayNum: number): string | null {
  * Hall clips from PRINCIPIA TECTONICA V6, played same-origin from the Pages tree.
  * The bytes stay as cut. Horse, Ships, Loom, and Engine have no clip here.
  */
-export const V6_EXHIBITION_DIR = "/portal/v6-exhibition";
+export const V6_EXHIBITION_DIR = "/manus-storage/public";
+
+export const V6_STORAGE_FILES: Readonly<Record<string, string>> = {
+  "00_intro.mp4": "00_intro_13f7d848.mp4",
+  "01_fire.mp4": "01_fire_3e8f7d13.mp4",
+  "02_tree.mp4": "02_tree_a22ce9f2.mp4",
+  "03_river.mp4": "03_river_611b79aa.mp4",
+  "04_stone_wheel.mp4": "04_stone_wheel_a00abc88.mp4",
+  "05_forge.mp4": "05_forge_e4fe216a.mp4",
+  "06_road.mp4": "06_road_32a8883c.mp4",
+  "07_gunpowder.mp4": "07_gunpowder_3e8c4dde.mp4",
+  "08_rail_steam.mp4": "08_rail_steam_890b08c2.mp4",
+  "09_steel.mp4": "09_steel_d5694c31.mp4",
+  "10_11_modern_orbit.mp4": "10_11_modern_orbit_dd0e7915.mp4",
+  "12_human.mp4": "12_human_e8572913.mp4",
+  "13_close.mp4": "13_close_82102326.mp4",
+};
 
 export type V6ClipPlace =
   | { kind: "portal-floor" }
@@ -374,7 +390,7 @@ export const V6_CLIPS: readonly V6Clip[] = [
 ];
 
 export function v6ClipSrc(file: string): string {
-  return `${V6_EXHIBITION_DIR}/${file}`;
+  return `${V6_EXHIBITION_DIR}/${V6_STORAGE_FILES[file] ?? file}`;
 }
 
 export function v6ClipById(id: string): V6Clip | null {
