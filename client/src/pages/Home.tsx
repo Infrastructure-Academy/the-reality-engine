@@ -16,6 +16,7 @@ import { BrandI } from "@/components/BrandI";
 import { useState, useEffect, useMemo, useRef, useCallback, Fragment } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
+import { ImmersiveOpening } from "@/components/ImmersiveOpening";
 
 
 
@@ -1335,6 +1336,9 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {/* DAVID's first five minutes: the player enters a world before seeing the dashboard. */}
+      <ImmersiveOpening />
 
       {/* Hero Section */}
       <section className="relative z-10 pt-6 pb-4 md:pt-10 md:pb-6">
