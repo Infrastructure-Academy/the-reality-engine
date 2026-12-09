@@ -15,7 +15,7 @@ const TABS = [
   { path: "/create", labelKey: "tab.scholar", icon: GraduationCap },
   { path: "/leaderboard", labelKey: "tab.board", icon: Trophy },
   { path: PORTAL_PATH, labelKey: "tab.exhibition", icon: Landmark },
-  { path: "/portal/eh2", labelKey: "tab.eh2", icon: Sparkles },
+  { path: "/portal/eh2-manus", labelKey: "tab.eh2", icon: Sparkles },
 ].filter((tab) => tab.labelKey !== "tab.board");
 
 export function BottomTabBar() {
@@ -69,9 +69,9 @@ export function BottomTabBar() {
         <div className="flex h-16 items-center justify-start overflow-x-auto px-1">
           {TABS.map((tab) => {
             const Icon = tab.icon;
-            const isActive = tab.path === "/portal/eh2"
+            const isActive = tab.path === "/portal/eh2-manus"
               ? location === tab.path
-              : tab.path === PORTAL_PATH && location === "/portal/eh2"
+              : tab.path === PORTAL_PATH && location === "/portal/eh2-manus"
                 ? false
               : tab.path === "/"
                 ? location === "/"

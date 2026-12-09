@@ -300,7 +300,7 @@ export function buildWorld(): World {
     open,
     zoneOf,
     zones,
-    spawn: { x: 56, z: -150, yaw: 0 },
+    spawn: { x: 56, z: -48, yaw: 0 },
     vaultReturn: { x: 64, z: -96, yaw: 0 },
     holodeck: { x: 200, z: 115, r: Math.sqrt(5000 / Math.PI) },
   };

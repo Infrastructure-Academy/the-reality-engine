@@ -52,6 +52,7 @@ export type HallWalkChange = {
   zoneId: string;
   notice: string | null;
   discoveryId?: FireBranchId;
+  relayId?: number;
 };
 
 export type HallWalkHandle = {
@@ -61,6 +62,7 @@ export type HallWalkHandle = {
   hold: (control: "forward" | "back" | "left" | "right" | "lookLeft" | "lookRight", down: boolean) => void;
   look: (dx: number, dy: number) => void;
   stick: (x: number, y: number) => void;
+  enterRelay: (relay: number) => void;
 };
 
 export type HallWalkOptions = {
@@ -150,6 +152,37 @@ function plaqueTexture(title: string, body: string, accent = "#e2c78a"): CanvasT
     } else line = next;
   }
   if (line) context.fillText(line, 38, y);
+  return texture;
+}
+
+function relayPillarTexture(relay: number, title: string, when: string, accent = "#e2c78a"): CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 768;
+  const context = canvas.getContext("2d");
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  if (!context) return texture;
+  context.fillStyle = "#071422";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.strokeStyle = accent;
+  context.lineWidth = 7;
+  context.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+  context.fillStyle = accent;
+  context.font = "600 24px sans-serif";
+  context.fillText(`RELAY ${String(relay).padStart(2, "0")}`, 42, 72);
+  context.fillStyle = "#fff1c8";
+  context.font = "600 42px Georgia, serif";
+  context.fillText(title, 42, 145);
+  context.fillStyle = "#d7c9a7";
+  context.font = "24px sans-serif";
+  context.fillText(when, 42, 190);
+  context.fillStyle = accent;
+  context.fillRect(42, 232, 428, 2);
+  context.fillStyle = "#d7c9a7";
+  context.font = "22px sans-serif";
+  context.fillText("APPROACH TO SELECT", 42, 290);
+  context.fillText("THEN ENTER THE ZONE", 42, 326);
   return texture;
 }
 
@@ -379,6 +412,36 @@ export function mountHallWalk(
   scene.add(fireThreshold);
   materials.push(fireThreshold.material);
 
+  const relayPillars = [
+    [1, "FIRE", "10,000 BCE", 0xff9f43],
+    [2, "TREE", "8,000 BCE", 0x75c878],
+    [3, "RIVER", "Continuity", 0x5ab6c8],
+    [4, "STONE WHEEL", "Mobility", 0xd1b46a],
+    [5, "FORGE", "Materials", 0xd87b45],
+    [6, "ROAD", "Networks", 0x9aa6b2],
+    [7, "GUNPOWDER", "Energy", 0xb58be6],
+    [8, "RAIL", "Time", 0x7da8c8],
+    [9, "STEEL", "Industry", 0xc47c5c],
+    [10, "ORBIT", "Planetary", 0x7488d8],
+    [11, "MODERN ORBIT", "Systems", 0x8c78c4],
+    [12, "HUMAN NODES", "The return", 0xe2c78a],
+  ] as const;
+  relayPillars.forEach(([relay, title, when, color], index) => {
+    const row = index < 6 ? 0 : 1;
+    const column = index % 6;
+    const x = 27 + column * 13;
+    const z = -38 + row * 23;
+    const pillar = new Mesh(new CylinderGeometry(1.25, 1.55, 8.5, 10), new MeshLambertMaterial({ color: "#253754", emissive: color, emissiveIntensity: relay === 1 ? 0.35 : 0.08 }));
+    pillar.position.set(x, 4.25, z);
+    const cap = new Mesh(new CylinderGeometry(1.65, 1.65, 0.35, 10), new MeshBasicMaterial({ color }));
+    cap.position.set(x, 8.6, z);
+    const label = new Mesh(new PlaneGeometry(5.6, 8.2), new MeshBasicMaterial({ map: relayPillarTexture(relay, title, when, `#${color.toString(16).padStart(6, "0")}`) }));
+    label.position.set(x, 4.3, z + (row === 0 ? -1.5 : 1.5));
+    label.rotation.y = row === 0 ? 0 : Math.PI;
+    scene.add(pillar, cap, label);
+    materials.push(pillar.material, cap.material, label.material);
+  });
+
   const playerLight = new PointLight(0xffd7a0, 2.2, 70, 2);
   scene.add(playerLight);
   for (const torch of [
@@ -433,6 +496,7 @@ export function mountHallWalk(
   let lastZone = "";
   let lastNotice: string | null = null;
   let lastDiscovery: FireBranchId | undefined;
+  let lastRelay: number | undefined;
   const discovered = new Set<FireBranchId>();
   let last = performance.now();
   let frame = 0;
@@ -493,12 +557,14 @@ export function mountHallWalk(
       ? fireBranches.find((branch) => Math.hypot(body.x - branch.x, body.z - branch.z) < 5)?.id
       : undefined;
     const discoveryId = nearest && !discovered.has(nearest) ? nearest : undefined;
-    if (body.zoneId === lastZone && body.notice === lastNotice && discoveryId === lastDiscovery) return;
+    const relayId = body.zoneId === "entrance" ? 1 : undefined;
+    if (body.zoneId === lastZone && body.notice === lastNotice && discoveryId === lastDiscovery && relayId === lastRelay) return;
     lastZone = body.zoneId;
     lastNotice = body.notice;
     if (discoveryId) discovered.add(discoveryId);
     lastDiscovery = discoveryId;
-    onChange({ zoneId: body.zoneId, notice: body.notice, discoveryId });
+    lastRelay = relayId;
+    onChange({ zoneId: body.zoneId, notice: body.notice, discoveryId, relayId });
     syncMedia(body.zoneId);
   };
 
@@ -625,6 +691,11 @@ export function mountHallWalk(
     stick: (x, y) => {
       stick.x = x;
       stick.y = y;
+    },
+    enterRelay: (relay) => {
+      if (relay !== 1) return;
+      body = { x: 25, z: 23, yaw: 0, pitch: 0, notice: "Relay 01 selected. Entering Fire Zone.", zoneId: "fire" };
+      publish();
     },
   };
 }

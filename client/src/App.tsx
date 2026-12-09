@@ -145,7 +145,7 @@ function QuestRoutes() {
         <Route path={"/portal/close"} component={ExhibitionClose} />
         <Route path={"/portal/walk"} component={ManusExhibition} />
         <Route path={"/portal/eh2-manus"} component={ManusExhibition} />
-        <Route path={"/portal/eh2"} component={ExhibitionPortal} />
+        <Route path={"/portal/eh2"} component={ManusExhibition} />
         <Route path={"/portal"} component={Eh1Walk} />
         <Route path={"/404"} component={NotFound} />
         <Route component={NotFound} />

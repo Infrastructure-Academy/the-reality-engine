@@ -57,7 +57,7 @@ describe("EH1 fire and tree walk", () => {
     const scene = source("client/src/walk/eh1Scene.ts");
     const tabs = source("client/src/components/BottomTabBar.tsx");
     expect(app).toContain('path={"/portal"} component={Eh1Walk}');
-    expect(app).toContain('path={"/portal/eh2"} component={ExhibitionPortal}');
+    expect(app).toContain('path={"/portal/eh2"} component={ManusExhibition}');
     expect(page).toContain("Download Explore Decide");
     expect(page).not.toContain("EPISODE_ONE");
     expect(page).not.toContain("Fractal Connector");

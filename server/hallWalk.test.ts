@@ -82,7 +82,7 @@ describe("twelve-hall walk", () => {
 
   it("opens every hall from the dungeon without a dead end, and wrong doors only return you", () => {
     const world = buildWorld();
-    expect(zoneAt(world, world.spawn.x, world.spawn.z)?.id).toBe("corridor");
+    expect(zoneAt(world, world.spawn.x, world.spawn.z)?.id).toBe("entrance");
     expect(zoneAt(world, world.vaultReturn.x, world.vaultReturn.z)?.kind).not.toBe("redirect");
     const reached = reachableZoneIds(world);
     for (const relay of LA_MENARA_RELAYS) expect(reached.has(relay.id)).toBe(true);

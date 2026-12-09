@@ -28,6 +28,10 @@ const FIRE_BRANCHES: FireBranch[] = [
 
 const FIRE_DEMO_CARDS = new Set(FIRE_BRANCHES.flatMap((branch) => branch.cards));
 
+const RELAY_PILLARS = [
+  "Fire", "Tree", "River", "Stone wheel", "Forge", "Road", "Gunpowder", "Rail", "Steel", "Orbit", "Modern orbit", "Human nodes",
+] as const;
+
 type MoveControl = "forward" | "back" | "left" | "right" | "lookLeft" | "lookRight";
 
 const CONTROLS: readonly { id: MoveControl; label: string; glyph: string }[] = [
@@ -254,8 +258,9 @@ export default function ManusExhibition() {
   const [voiceOn, setVoiceOn] = useState(() => getVoiceEnabled());
   const [hearing, setHearing] = useState(false);
   const [walkReady, setWalkReady] = useState(false);
+  const [selectedRelay, setSelectedRelay] = useState<number | null>(null);
   const [showRegister, setShowRegister] = useState(false);
-  const [floorMode, setFloorMode] = useState(() => new URLSearchParams(window.location.search).get("floor") === "1");
+  const [floorMode, setFloorMode] = useState(() => window.location.pathname === "/portal/eh2-manus" || window.location.pathname === "/portal/eh2" || new URLSearchParams(window.location.search).get("floor") === "1");
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [selectedFilmId, setSelectedFilmId] = useState("intro");
   const [fireBranch, setFireBranch] = useState<FireBranchId | null>(null);
@@ -285,6 +290,7 @@ export default function ManusExhibition() {
       if (cancelled || !canvasRef.current) return;
       const handle = mountHallWalk(canvasRef.current, (change) => {
         setZone({ id: change.zoneId, notice: change.notice });
+        if (change.relayId) setSelectedRelay(change.relayId);
         if (change.discoveryId) {
           setFireBranch(change.discoveryId);
           setFireVisited((previous) => previous.includes(change.discoveryId!) ? previous : [...previous, change.discoveryId!]);
@@ -446,6 +452,13 @@ export default function ManusExhibition() {
                 <p className="mt-1 text-xs text-[#fff1c8]">WASD / arrows / drag to look</p>
               </div>
             </div>
+            {zone.id === "entrance" ? <div className="absolute inset-x-3 bottom-16 z-10 rounded-xl border border-[#e2c78a]/45 bg-[#030812]/90 p-3 shadow-2xl backdrop-blur-md sm:bottom-5 sm:left-1/2 sm:right-auto sm:w-[min(92vw,720px)] sm:-translate-x-1/2">
+              <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#e2c78a]">La Menara · twelve relay pillars</p>
+              <p className="mt-1 text-xs text-[#f4e8c9]/80">Walk through the double arch. Choose the first pillar to enter the first relay.</p>
+              <div className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+                {RELAY_PILLARS.map((relay, index) => <button key={relay} type="button" disabled={index !== 0} onClick={() => { setSelectedRelay(1); handleRef.current?.enterRelay(1); }} className={`min-h-10 rounded border px-1 text-[9px] uppercase tracking-[0.08em] ${index === 0 ? "border-orange-300/70 bg-orange-500/15 text-[#fff1c8]" : "border-[#e2c78a]/15 bg-[#081426]/70 text-[#d7c9a7]/45"}`} aria-label={index === 0 ? "Select Relay 1 Fire" : `${relay} relay not yet available`}>{String(index + 1).padStart(2, "0")} · {relay}</button>)}
+              </div>
+            </div> : null}
             {zone.id === "fire" ? <FireZonePanel branchId={fireBranch} openedCard={fireCard} onOpenCard={setFireCard} onCloseCard={() => setFireCard(null)} showAll={fireShowAll} onToggleAll={() => setFireShowAll((value) => !value)} dilemmaChoice={fireDilemma} onDilemmaChoice={setFireDilemma} visited={fireVisited} /> : null}
           </div>
 
