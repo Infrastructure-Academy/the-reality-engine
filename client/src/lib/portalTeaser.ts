@@ -220,5 +220,5 @@ export function portalTeaserSrc(): string {
 export function isPortalDoorHref(href: string | null): boolean {
   if (!href) return false;
   const path = normaliseQuestPath(href);
-  return path === "/portal" || path.startsWith("/portal?") || path.startsWith("/portal#");
+  return path === "/portal" || path === "/portal/eh2" || path.startsWith("/portal?") || path.startsWith("/portal#");
 }
