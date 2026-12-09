@@ -16,7 +16,7 @@ const TABS = [
   { path: "/leaderboard", labelKey: "tab.board", icon: Trophy },
   { path: PORTAL_PATH, labelKey: "tab.exhibition", icon: Landmark },
   { path: "/portal/eh2", labelKey: "tab.eh2", icon: Sparkles },
-] as const;
+].filter((tab) => tab.labelKey !== "tab.board");
 
 export function BottomTabBar() {
   const t = useT();
