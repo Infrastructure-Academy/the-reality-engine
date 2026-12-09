@@ -13,6 +13,7 @@ import {
   CylinderGeometry,
   HemisphereLight,
   FogExp2,
+  Group,
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
@@ -29,6 +30,7 @@ import {
   type Material,
 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { FILM_SRC } from "@shared/exhibitionPortal";
 import {
   applyLook,
@@ -418,6 +420,33 @@ export function mountHallWalk(
   }
   const gateLight = new PointLight(0xffbd68, 2.8, 30, 2);
   gateLight.position.set(60, 4.5, portalZ - 3.5); scene.add(gateLight);
+  // The generated gate is the quality path. Keep the deterministic geometry
+  // behind it as a resilient fallback if storage is unavailable on a device.
+  const generatedGate = new Group();
+  generatedGate.visible = false;
+  scene.add(generatedGate);
+  new GLTFLoader().load(
+    "/manus-storage/public/la-menara-arrival-gate_4ac50ed2.glb",
+    (asset: { scene: Group }) => {
+      const model = asset.scene;
+      const extent = { minX: Infinity, minY: Infinity, minZ: Infinity, maxX: -Infinity, maxY: -Infinity, maxZ: -Infinity };
+      (model as any).traverse((node: any) => {
+        if (!node.isMesh || !node.geometry?.computeBoundingBox) return;
+        node.geometry.computeBoundingBox();
+        const box = node.geometry.boundingBox;
+        if (!box) return;
+        extent.minX = Math.min(extent.minX, box.min.x); extent.minY = Math.min(extent.minY, box.min.y); extent.minZ = Math.min(extent.minZ, box.min.z);
+        extent.maxX = Math.max(extent.maxX, box.max.x); extent.maxY = Math.max(extent.maxY, box.max.y); extent.maxZ = Math.max(extent.maxZ, box.max.z);
+      });
+      const maxSize = Math.max(extent.maxX - extent.minX, extent.maxY - extent.minY, extent.maxZ - extent.minZ);
+      if (Number.isFinite(maxSize) && maxSize > 0) model.scale.setScalar(16 / maxSize);
+      model.position.set(60, 0.02 - extent.minY * model.scale.y, portalZ - 0.65);
+      generatedGate.add(model);
+      generatedGate.visible = true;
+    },
+    undefined,
+    () => { generatedGate.visible = false; },
+  );
 
   for (const z of [-164, -142, -122]) {
     for (const x of [50.2, 61.8]) {

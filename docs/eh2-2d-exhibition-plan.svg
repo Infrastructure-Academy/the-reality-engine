@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050b18"/><stop offset="1" stop-color="#0e1f38"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9f7531"/><stop offset=".5" stop-color="#f1d895"/><stop offset="1" stop-color="#a87a32"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#e2c78a"/></marker>
+    <style>
+      .title{font:700 34px Georgia,serif;fill:#fff1c8;letter-spacing:3px}.sub{font:500 15px Arial,sans-serif;fill:#d7c9a7;letter-spacing:2px}.label{font:700 17px Arial,sans-serif;fill:#fff1c8;letter-spacing:1px}.small{font:13px Arial,sans-serif;fill:#d7c9a7}.tiny{font:11px Arial,sans-serif;fill:#b8a77f}.room{fill:#0a1830;stroke:#b8924c;stroke-width:2}.route{fill:none;stroke:#e2c78a;stroke-width:4;marker-end:url(#arrow)}.relay{fill:#132947;stroke:#e2c78a;stroke-width:2}.fire{fill:#3a2019;stroke:#f29a4b;stroke-width:3}.support{fill:#111d31;stroke:#55708e;stroke-width:2}.zone{fill:#06101f;stroke:#d87b45;stroke-width:3;stroke-dasharray:10 7}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect x="28" y="28" width="1544" height="944" rx="18" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <text x="80" y="86" class="title">AN INFRASTRUCTURE ODYSSEY · EH2</text>
+  <text x="80" y="116" class="sub">EARTHBOUND FOUNDATIONS · 2D EXHIBITION SOURCE PLAN · WALKABLE DIGITAL TWIN</text>
+  <text x="80" y="154" class="small">North ↑ · visitor moves from look-back corridor through La Menara gate into the relay court, then enters Fire Zone and the forward sequence.</text>
+
+  <!-- arrival -->
+  <rect x="70" y="225" width="250" height="190" rx="12" class="room"/>
+  <text x="95" y="260" class="label">DEEP LOOK-BACK</text><text x="95" y="287" class="small">Planetary formation</text><text x="95" y="310" class="small">Ages before settlement</text><text x="95" y="351" class="tiny">Cold arrival · camera faces south</text><text x="95" y="375" class="tiny">Spawn: before threshold</text>
+  <rect x="350" y="205" width="300" height="230" rx="12" class="room"/>
+  <text x="380" y="242" class="label">LA MENARA ARRIVAL GATE</text><text x="380" y="268" class="small">Twin illuminated arches</text><text x="380" y="291" class="small">Navy / gold art-deco frame</text>
+  <path d="M400 385 Q450 300 500 385 M520 385 Q570 300 620 385" fill="none" stroke="#e2c78a" stroke-width="18" filter="url(#glow)"/>
+  <text x="440" y="415" class="tiny">WALK THROUGH</text>
+  <path d="M320 320 L350 320" class="route"/>
+
+  <!-- court -->
+  <rect x="710" y="190" width="500" height="500" rx="250" class="room"/>
+  <text x="820" y="225" class="label">ENTRANCE COURT · RELAY REGISTER</text>
+  <circle cx="960" cy="440" r="72" fill="#0b2a3b" stroke="#e2c78a" stroke-width="3" filter="url(#glow)"/>
+  <circle cx="960" cy="440" r="38" fill="none" stroke="#8fe7ee" stroke-width="2"/><text x="915" y="435" class="label">PLANETARY</text><text x="925" y="457" class="label">ENGINE · 0</text>
+  <circle cx="960" cy="570" r="24" fill="#06101f" stroke="#5ab6c8" stroke-width="3"/><text x="938" y="575" class="tiny">DAVID / GUIDE</text>
+  <text x="860" y="625" class="tiny">Learner / guide handoff in front of host</text>
+  <!-- pillars -->
+  <g text-anchor="middle">
+    <g class="relay"><circle cx="960" cy="270" r="39"/><text x="960" y="266" class="label">01 FIRE</text><text x="960" y="284" class="tiny">10,000 BCE</text></g>
+    <g class="relay"><circle cx="1085" cy="305" r="39"/><text x="1085" y="301" class="label">02 TREE</text><text x="1085" y="319" class="tiny">R02</text></g>
+    <g class="relay"><circle cx="1145" cy="420" r="39"/><text x="1145" y="416" class="label">03 RIVER</text><text x="1145" y="434" class="tiny">R03</text></g>
+    <g class="relay"><circle cx="1090" cy="555" r="39"/><text x="1090" y="551" class="label">04 HORSE</text><text x="1090" y="569" class="tiny">R04</text></g>
+    <g class="relay"><circle cx="960" cy="635" r="39"/><text x="960" y="631" class="label">05 ROADS</text><text x="960" y="649" class="tiny">R05</text></g>
+    <g class="relay"><circle cx="830" cy="555" r="39"/><text x="830" y="551" class="label">06 SHIPS</text><text x="830" y="569" class="tiny">R06</text></g>
+    <g class="relay"><circle cx="775" cy="420" r="39"/><text x="775" y="416" class="label">07 LOOM</text><text x="775" y="434" class="tiny">R07</text></g>
+    <g class="relay"><circle cx="835" cy="305" r="39"/><text x="835" y="301" class="label">08 RAIL</text><text x="835" y="319" class="tiny">R08</text></g>
+  </g>
+  <path d="M650 320 L710 320" class="route"/><path d="M960 270 L960 365" class="route"/>
+
+  <!-- Fire zone -->
+  <rect x="1250" y="190" width="270" height="500" rx="16" class="zone"/>
+  <text x="1280" y="230" class="label">FIRE ZONE · RELAY 01</text><text x="1280" y="254" class="small">Explore, do not scroll</text>
+  <circle cx="1385" cy="355" r="45" fill="#3b1710" stroke="#f29a4b" stroke-width="4" filter="url(#glow)"/><text x="1360" y="362" class="label">FLAME</text>
+  <rect x="1275" y="300" width="92" height="52" rx="8" class="fire"/><text x="1290" y="330" class="tiny">ENERGY</text><rect x="1403" y="300" width="92" height="52" rx="8" class="fire"/><text x="1420" y="330" class="tiny">FOOD</text>
+  <rect x="1275" y="440" width="92" height="52" rx="8" class="fire"/><text x="1282" y="470" class="tiny">PROTECTION</text><rect x="1403" y="440" width="92" height="52" rx="8" class="fire"/><text x="1424" y="470" class="tiny">CRAFT</text>
+  <text x="1280" y="535" class="small">Five webs branch here:</text><text x="1280" y="558" class="tiny">Physical · Biological · Digital</text><text x="1280" y="578" class="tiny">Social · Consciousness</text>
+  <text x="1280" y="625" class="tiny">iCards / dilemma / forward links</text>
+  <path d="M1210 270 L1250 270" class="route"/>
+
+  <!-- forward spine -->
+  <rect x="710" y="735" width="810" height="165" rx="16" class="room"/>
+  <text x="745" y="772" class="label">FORWARD SPINE · EACH RELAY FEEDS THE NEXT SUBSTRATE</text>
+  <g text-anchor="middle">
+    <g class="relay"><rect x="750" y="805" width="95" height="55" rx="8"/><text x="797" y="837" class="tiny">09 ENGINE</text></g>
+    <g class="relay"><rect x="855" y="805" width="95" height="55" rx="8"/><text x="902" y="837" class="tiny">10 AAA TRIAD</text></g>
+    <g class="relay"><rect x="960" y="805" width="95" height="55" rx="8"/><text x="1007" y="837" class="tiny">11 ORBIT</text></g>
+    <g class="relay"><rect x="1065" y="805" width="105" height="55" rx="8"/><text x="1117" y="837" class="tiny">12 HUMAN NODES</text></g>
+    <g class="support"><rect x="1180" y="805" width="125" height="55" rx="8"/><text x="1242" y="837" class="tiny">FRACTAL EPILOGUE</text></g>
+  </g>
+  <path d="M960 690 L960 735" class="route"/>
+
+  <!-- support rooms -->
+  <rect x="70" y="510" width="250" height="155" rx="12" class="support"/><text x="95" y="548" class="label">ORIENTATION VAULT</text><text x="95" y="578" class="small">DAVID voice station</text><text x="95" y="602" class="small">Route / threshold / rules</text><text x="95" y="635" class="tiny">No persistent HUD in the world view</text>
+  <rect x="350" y="510" width="300" height="155" rx="12" class="support"/><text x="380" y="548" class="label">MEDIA + MANUSCRIPT STATIONS</text><text x="380" y="578" class="small">Issued films · source plates · archive</text><text x="380" y="602" class="small">Optional depth for curious visitors</text><text x="380" y="635" class="tiny">Accessible from the floor, not a landing page</text>
+
+  <text x="80" y="930" class="sub">CANONICAL ORDER: FIRE · TREE · RIVER · HORSE · ROADS · SHIPS · LOOM · RAIL · ENGINE · AAA TRIAD · ORBIT · HUMAN NODES</text>
+  <text x="80" y="952" class="tiny">Planetary Engine is zero / host. Fractal Connector is epilogue, not relay 13. Diagram is the 2D control document for the 3D walk.</text>
+</svg>
