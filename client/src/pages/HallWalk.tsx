@@ -152,6 +152,16 @@ export default function HallWalk() {
               {`Manuscript p.${face.page}`}
             </a>
           ) : null}
+          {zoneId === "fire" ? (
+            <div
+              data-testid="fire-sensory-status"
+              className="mt-2 max-w-3xl rounded-lg border border-orange-200/30 bg-orange-950/30 px-2 py-1 text-[11px] leading-snug text-orange-100"
+            >
+              <span className="font-semibold uppercase tracking-[0.12em]">Fire sensory relay</span>
+              <span className="block">Sight: animated flame and cave-art film. Sound: Fire briefing and crackle bed. DAVID cue: fire is the foundation of every later relay.</span>
+              <span className="block text-orange-200/80">Touch, woodsmoke, and the 28°C warm-zone target are described and hardware-ready only; this browser cannot provide physical heat, scent, or texture.</span>
+            </div>
+          ) : null}
         </div>
       </header>
       {failed ? (
