@@ -83,7 +83,7 @@ export function BottomTabBar() {
               <Link
                 key={tab.path}
                 href={tab.path}
-                className="flex min-w-[68px] flex-none justify-center"
+                className="flex min-w-0 flex-1 justify-center"
                 data-testid={isPortal ? "bottom-exhibition-portal" : undefined}
                 onPointerDown={
                   isPortal
