@@ -76,7 +76,7 @@ The physical plan therefore uses a continuous numbered route from outside arriva
 
 IKEA’s logic is not copied as a commercial maze. EH2 must preserve clear orientation, accessible alternatives, visible facilities and emergency egress. The route is a guided learning sequence with optional discovery, not a restriction on safe movement. The wayfinding system will be tested as a complete journey by an unfamiliar visitor: find the entrance, understand the first decision, pass all twelve relays, locate facilities and reach the exit/Fractal Connector. The same test will be applied to the 3D digital twin.
 
-The reference evidence is the BBC account of IKEA’s circular design and one-way system, MuseumNext guidance on decision points, consistency, accessibility and complete-journey testing, and architectural museum-planning guidance on linear, loop and hub-and-satellite circulation. Accessibility and statutory requirements for Hong Kong remain an architect and engineer coordination task.
+The reference evidence includes the BBC account of IKEA’s circular design and one-way system, IKEA’s own Woodbridge store map showing departments, shortcuts, entrance, exit and floor changes, and Google’s IKEA indoor-maps case study showing labelled floor plans, indoor directions, floor switching and live location. Together these sources show that a route needs both a deliberate sequence and practical visitor control. EH2 adopts the sequence, reveal, landmark, shortcut and recovery logic. It does not copy retail pressure or make visitors feel trapped. MuseumNext guidance covers decision points, consistency, accessibility and complete-journey testing. Architectural museum-planning guidance covers linear, loop and hub-and-satellite circulation. Accessibility and statutory requirements for Hong Kong remain an architect and engineer coordination task.
 
 The RDS harvest will be extensive. Each relay will have a parent relay-zone record, five Web-station records, five integration-depth records or linked content allocations, and linked collateral records for the supplied cards, films, plates, manuscripts, diagrams and other approved source material. Fire is the first content-complete worked example; the register still covers all twelve relays and must not imply that the remaining relay content has already been harvested or authored to the same depth.
 
@@ -90,6 +90,8 @@ The RDS harvest will be extensive. Each relay will have a parent relay-zone reco
 - JLL, “JLL raises 2026 Central Grade A office rent forecast to up to 15%”: https://www.jll.com/en-hk/newsroom/jll-raises-2026-central-grade-a-office-rent-forecast-to-up-to-15
 - Storefront Hong Kong/Kowloon event-space listings: https://www.thestorefront.com/search/hong-kong/kowloon/event
 - BBC, “How Ikea's shop layout influences what you buy”: https://www.bbc.com/worklife/article/20180201-how-ikea-has-changed-the-way-weshop
+- IKEA, “Woodbridge store map”: https://www.ikea.com/us/en/files/pdf/65/a3/65a35814/woodbridge_store_map.pdf
+- Google, “IKEA helps customers find their way with indoor Google Maps”: https://maps.google.com/help/maps/indoormaps/assets/casestudies/ikea-cs-20120622.pdf
 - MuseumNext, “Museum Wayfinding: Six Ways to Help Visitors Navigate”: https://www.museumnext.com/article/developing-wayfinding-systems-in-museums/
 - Architizer, “An Architect’s Guide To: Museum Planning”: https://www.architizer.com/blog/practice/details/architects-guide-museum-planning/
 - U.S. Access Board, “Chapter 7: Signs”: https://www.access-board.gov/ada/guides/chapter-7-signs/
