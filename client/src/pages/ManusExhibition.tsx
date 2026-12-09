@@ -20,8 +20,8 @@ const CONTROLS: readonly { id: MoveControl; label: string; glyph: string }[] = [
 ];
 
 const EXHIBITION_FILMS = [
-  { id: "intro", label: "Planetary zero", sublabel: "Arrival film", src: "/portal/v6-exhibition/00_intro.mp4" },
-  { id: "fire", label: "Fire", sublabel: "Relay 01", src: "/portal/v6-exhibition/01_fire.mp4" },
+  { id: "intro", label: "Planetary formation", sublabel: "Deep look-back", src: "/portal/v6-exhibition/00_intro.mp4" },
+  { id: "fire", label: "Fire", sublabel: "10,000 BCE · Relay 01", src: "/portal/v6-exhibition/01_fire.mp4" },
   { id: "tree", label: "Tree", sublabel: "Relay 02", src: "/portal/v6-exhibition/02_tree.mp4" },
   { id: "river", label: "River", sublabel: "Relay 03", src: "/portal/v6-exhibition/03_river.mp4" },
   { id: "stone-wheel", label: "Stone wheel", sublabel: "Relay 04", src: "/portal/v6-exhibition/04_stone_wheel.mp4" },
@@ -42,7 +42,7 @@ function filmById(id: string): ExhibitionFilm {
 }
 
 const DAVID_LINES: Record<string, string> = {
-  corridor: "You are at the threshold. Begin at the zero, then walk the relay sequence. The building will teach you its order.",
+  corridor: "Welcome to La Menara. Look back through planetary formation and the ages before settlement. The journey begins at 10,000 BCE with Fire, Relay One, and then moves forward through twelve relays.",
   vault: "The vault is the orientation chamber. Look for the gold ruling. It is the line between arriving and understanding.",
   entrance: "This is the entrance portal. The exhibition is a living map of infrastructure, not a gallery of disconnected objects.",
   fire: "Fire is the first relay. It is not only a tool. It is the first platform from which civilisation extends itself.",
@@ -209,10 +209,10 @@ export default function ManusExhibition() {
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,8,18,0.72),transparent_28%,transparent_55%,rgba(3,8,18,0.92)),linear-gradient(90deg,rgba(3,8,18,0.72),transparent_45%,rgba(3,8,18,0.28))]" />
             <div className="absolute inset-x-4 top-8 sm:left-10 sm:right-auto sm:top-12">
               {isArrivalFilm ? <>
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#e2c78a]">The planetary zero · Arrival</p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#e2c78a]">Arrival portal · Deep look-back</p>
                 <h1 className="mt-3 font-heading text-4xl leading-none text-[#fff1c8] drop-shadow-[0_3px_18px_rgba(0,0,0,0.8)] sm:text-7xl">La Menara</h1>
                 <p className="mt-2 font-heading text-lg italic text-[#e2c78a] sm:text-2xl">The Remarkable Relays</p>
-                <p className="mt-3 max-w-sm text-xs uppercase tracking-[0.18em] text-[#f4e8c9]/80">An Infrastructure Odyssey · Episode 1</p>
+                <p className="mt-3 max-w-sm text-xs uppercase tracking-[0.18em] text-[#f4e8c9]/80">An Infrastructure Odyssey · Episode 1 · 10,000 BCE</p>
               </> : <>
                 <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#e2c78a]">The relay sequence</p>
                 <h1 className="mt-3 font-heading text-4xl leading-none text-[#fff1c8] drop-shadow-[0_3px_18px_rgba(0,0,0,0.8)] sm:text-7xl">{selectedFilm.label}</h1>
@@ -221,11 +221,11 @@ export default function ManusExhibition() {
             </div>
             <div className="absolute inset-x-4 bottom-16 sm:bottom-20 sm:left-10 sm:right-10">
               <div className="max-w-2xl border-l-2 border-[#e2c78a] pl-4 sm:pl-5">
-                <p className="font-heading text-lg leading-snug text-[#fff1c8] sm:text-2xl">{isArrivalFilm ? "Earthbound foundations — from calories to consciousness." : `${selectedFilm.label} carries the story forward.`}</p>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#f4e8c9]/80">{isArrivalFilm ? "DAVID welcomes you into a story of civilisation carried by fire, tree, river, horse, roads, ships, loom, rail, engine, orbit, and human nodes." : "Stay with the environment before moving to the next relay. Each room is a chapter in the manuscript."}</p>
+                <p className="font-heading text-lg leading-snug text-[#fff1c8] sm:text-2xl">{isArrivalFilm ? "Look back. Then enter the story at Fire." : `${selectedFilm.label} carries the story forward.`}</p>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#f4e8c9]/80">{isArrivalFilm ? "Planetary formation and the ages before settlement are the deep prelude. At 10,000 BCE, Fire becomes Relay One and the forward journey begins." : "Stay with the environment before moving to the next relay. Each room is a chapter in the manuscript."}</p>
               </div>
               {isArrivalFilm ? <div className="mt-5 grid max-w-2xl grid-cols-3 gap-2 sm:gap-3">
-                {["12 civilisational relays", "5 webs", "One planetary engine"].map((stat) => <div key={stat} className="border border-[#e2c78a]/35 bg-[#030812]/70 px-2 py-2 text-center backdrop-blur-sm"><p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#e2c78a]">{stat}</p></div>)}
+                {["Deep look-back", "10,000 BCE start", "12 relays forward"].map((stat) => <div key={stat} className="border border-[#e2c78a]/35 bg-[#030812]/70 px-2 py-2 text-center backdrop-blur-sm"><p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#e2c78a]">{stat}</p></div>)}
               </div> : null}
             </div>
           </div>
@@ -277,7 +277,7 @@ export default function ManusExhibition() {
             <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
               <div className="rounded-lg border border-[#e2c78a]/25 bg-[#030812]/70 px-3 py-2 backdrop-blur-sm">
                 <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#d7c9a7]/70">Route</p>
-                <p className="mt-1 text-xs text-[#fff1c8]">Zero → relay halls → Fractal Connector</p>
+                <p className="mt-1 text-xs text-[#fff1c8]">Look back → 10,000 BCE → Relays 1–12</p>
               </div>
               <div className="hidden rounded-lg border border-[#e2c78a]/25 bg-[#030812]/70 px-3 py-2 text-right backdrop-blur-sm sm:block">
                 <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#d7c9a7]/70">Input</p>
@@ -310,15 +310,15 @@ export default function ManusExhibition() {
         <article className="rounded-2xl border border-[#e2c78a]/25 bg-[#071426] p-4 sm:p-6">
           <div className="flex items-center gap-2 text-[#e2c78a]"><Sparkles className="h-4 w-4" /><p className="font-mono text-[10px] uppercase tracking-[0.25em]">Why this is a place</p></div>
           <h2 className="mt-3 font-heading text-xl text-[#fff1c8]">Calories to consciousness</h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#d9cfb9]/75">The exhibition starts with the planetary condition and moves through the infrastructures that make civilisation possible. The visitor does not select a game mode first. The visitor enters a sequence and learns by moving through it.</p>
+          <p className="mt-3 text-sm leading-relaxed text-[#d9cfb9]/75">The exhibition begins at the La Menara arrival portal. The visitor looks back through planetary formation and the ages before settlement, then enters the story at 10,000 BCE, approximately 12,000 years ago. Fire is Relay One; the twelve relays then carry the journey forward.</p>
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
-            {["Start at zero", "Enter a relay hall", "Follow the thread"].map((step, index) => <div key={step} className="rounded-lg border border-[#e2c78a]/15 bg-[#030812]/45 p-3"><p className="font-mono text-[10px] text-[#e2c78a]">0{index + 1}</p><p className="mt-1 text-xs text-[#f4e8c9]/80">{step}</p></div>)}
+            {["Look back", "Enter 10,000 BCE", "Advance relays 1–12"].map((step, index) => <div key={step} className="rounded-lg border border-[#e2c78a]/15 bg-[#030812]/45 p-3"><p className="font-mono text-[10px] text-[#e2c78a]">0{index + 1}</p><p className="mt-1 text-xs text-[#f4e8c9]/80">{step}</p></div>)}
           </div>
         </article>
         <article className="overflow-hidden rounded-2xl border border-[#e2c78a]/25 bg-[#071426]">
           <div className="flex items-center gap-2 border-b border-[#e2c78a]/15 px-4 py-3 text-[#e2c78a]"><Eye className="h-4 w-4" /><p className="font-mono text-[10px] uppercase tracking-[0.25em]">The issued floor plan</p></div>
           <img src="/portal/exhibition-plan-composite.png" alt="Issued exhibition plan showing the entrance portal and twelve relay halls" className="h-auto w-full object-cover object-top" />
-          <p className="px-4 py-3 text-xs leading-relaxed text-[#d9cfb9]/65">The 3D route follows the hall sequence and spatial logic of the supplied exhibition plan. The zero remains the substrate, not a thirteenth relay.</p>
+          <p className="px-4 py-3 text-xs leading-relaxed text-[#d9cfb9]/65">The 3D route follows the hall sequence and spatial logic of the supplied exhibition plan. Planetary formation is the look-back; Fire at 10,000 BCE is Relay One, followed by Relays 2–12 and the Fractal Connector epilogue.</p>
         </article>
       </section>
 
