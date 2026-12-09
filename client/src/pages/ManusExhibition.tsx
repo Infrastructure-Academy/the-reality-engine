@@ -1,0 +1,265 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "wouter";
+import { Compass, Crown, Eye, Headphones, Map, Pause, Play, Sparkles, Volume2 } from "lucide-react";
+import { HALL_CARDS, type HallCard } from "@shared/exhibitionPortal";
+import { WALK_PATH } from "@shared/hallPlan";
+import { davidSpeak, getVoiceEnabled, setVoiceEnabled } from "@/hooks/useDavidVoice";
+import type { HallWalkHandle } from "@/walk/mountHallWalk";
+
+type ZoneState = { id: string; notice: string | null };
+
+type MoveControl = "forward" | "back" | "left" | "right" | "lookLeft" | "lookRight";
+
+const CONTROLS: readonly { id: MoveControl; label: string; glyph: string }[] = [
+  { id: "lookLeft", label: "Turn left", glyph: "↶" },
+  { id: "forward", label: "Forward", glyph: "↑" },
+  { id: "lookRight", label: "Turn right", glyph: "↷" },
+  { id: "left", label: "Strafe left", glyph: "←" },
+  { id: "back", label: "Back", glyph: "↓" },
+  { id: "right", label: "Strafe right", glyph: "→" },
+];
+
+const DAVID_LINES: Record<string, string> = {
+  corridor: "You are at the threshold. Begin at the zero, then walk the relay sequence. The building will teach you its order.",
+  vault: "The vault is the orientation chamber. Look for the gold ruling. It is the line between arriving and understanding.",
+  entrance: "This is the entrance portal. The exhibition is a living map of infrastructure, not a gallery of disconnected objects.",
+  fire: "Fire is the first relay. It is not only a tool. It is the first platform from which civilisation extends itself.",
+  tree: "Tree is the living structure. Follow the relay from shelter and material to the systems that keep life continuous.",
+  river: "River is the first highway. Water makes continuity visible: settlement, irrigation, exchange, and power.",
+  horse: "Horse is the mobile engine. Movement changes the scale at which a society can act.",
+  roads: "Roads turn movement into a network. Standards make distance governable.",
+  ships: "Ships make the ocean a relay. The world becomes connected by engineered movement.",
+  loom: "Loom is the pattern engine. Programmability begins before the computer is named.",
+  rail: "Rail standardises time. A network becomes a discipline shared by strangers.",
+  engine: "Engine multiplies muscle. Power becomes portable, repeatable, and industrial.",
+  "aaa-triad": "The AAA Triad is the modern network: automobile, aviation, and airwaves compress the world.",
+  orbit: "Orbit is the third dimension. Infrastructure leaves the ground and begins to organise the planet from above.",
+  "human-nodes": "Human Nodes are programmable humans. The relay now returns to the body and the mind.",
+  "closing-torus": "The Fractal Connector is the exhibition itself. It closes the circuit without becoming a thirteenth hall.",
+};
+
+const ZONE_NAMES: Record<string, string> = {
+  corridor: "Arrival corridor",
+  vault: "Orientation vault",
+  entrance: "Entrance portal",
+  "plate-relay": "Relay register",
+  "big-data": "Dearden Field wall",
+  "upload-north": "Upload room",
+  "upload-south": "Upload room",
+  "gift-shop": "Gift shop and café",
+  "closing-torus": "Fractal Connector",
+};
+
+function hallById(id: string): HallCard | undefined {
+  return HALL_CARDS.find((hall) => hall.id === id);
+}
+
+function zoneTitle(id: string): string {
+  return hallById(id)?.name ?? ZONE_NAMES[id] ?? "Exhibition floor";
+}
+
+function davidLine(id: string): string {
+  return DAVID_LINES[id] ?? "The floor is holding the next relay. Walk slowly. Let the infrastructure reveal what it made possible.";
+}
+
+function HallRegister({ activeId }: { activeId: string }) {
+  return (
+    <div className="flex gap-2 overflow-x-auto pb-2" aria-label="Twelve relay hall register">
+      {HALL_CARDS.filter((hall) => hall.number <= 12).map((hall) => {
+        const active = hall.id === activeId;
+        return (
+          <div
+            key={hall.id}
+            className={`min-w-[136px] shrink-0 rounded-xl border px-3 py-3 transition-colors ${
+              active ? "border-[#e2c78a] bg-[#b98c3d]/20 text-[#fff2c9] shadow-[0_0_20px_rgba(226,199,138,0.14)]" : "border-[#e2c78a]/20 bg-[#081426] text-[#d7c9a7]/70"
+            }`}
+            aria-current={active ? "location" : undefined}
+          >
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#e2c78a]/70">Relay {String(hall.number).padStart(2, "0")}</p>
+            <p className="mt-1 font-heading text-sm">{hall.name}</p>
+            <p className="mt-1 text-[11px] leading-snug text-[#e5d9bc]/65">{hall.plate}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function ControlPad({ handleRef }: { handleRef: React.MutableRefObject<HallWalkHandle | null> }) {
+  return (
+    <div className="grid grid-cols-3 gap-2" aria-label="3D movement controls">
+      {CONTROLS.map((control) => (
+        <button
+          key={control.id}
+          type="button"
+          className="min-h-12 rounded-lg border border-[#e2c78a]/35 bg-[#0a1a2d] px-2 text-[#f2e5c2] transition active:scale-95 active:bg-[#b98c3d]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]"
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            handleRef.current?.hold(control.id, true);
+          }}
+          onPointerUp={() => handleRef.current?.hold(control.id, false)}
+          onPointerCancel={() => handleRef.current?.hold(control.id, false)}
+        >
+          <span className="block text-xl leading-none" aria-hidden="true">{control.glyph}</span>
+          <span className="mt-1 block text-[10px] uppercase tracking-[0.14em] text-[#d7c9a7]/70">{control.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function ManusExhibition() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const handleRef = useRef<HallWalkHandle | null>(null);
+  const [zone, setZone] = useState<ZoneState>({ id: "corridor", notice: null });
+  const [voiceOn, setVoiceOn] = useState(() => getVoiceEnabled());
+  const [hearing, setHearing] = useState(false);
+  const [walkReady, setWalkReady] = useState(false);
+  const [showRegister, setShowRegister] = useState(false);
+  const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
+
+  const currentHall = useMemo(() => hallById(zone.id), [zone.id]);
+  const currentTitle = zoneTitle(zone.id);
+  const currentLine = davidLine(zone.id);
+
+  const speakCurrent = useCallback(() => {
+    if (!voiceOn) return;
+    davidSpeak(currentLine);
+  }, [currentLine, voiceOn]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void import("@/walk/mountHallWalk").then(({ mountHallWalk }) => {
+      if (cancelled || !canvasRef.current) return;
+      const handle = mountHallWalk(canvasRef.current, (change) => {
+        setZone({ id: change.zoneId, notice: change.notice });
+        setWalkReady(true);
+      });
+      handleRef.current = handle;
+      setWalkReady(true);
+    }).catch(() => setWalkReady(false));
+    return () => {
+      cancelled = true;
+      handleRef.current?.stop();
+      handleRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    speakCurrent();
+  }, [zone.id, speakCurrent]);
+
+  const hearDavid = async () => {
+    setHearing(true);
+    const ok = await handleRef.current?.hear();
+    if (!ok) davidSpeak(currentLine);
+    window.setTimeout(() => setHearing(false), 1400);
+  };
+
+  const toggleVoice = () => {
+    const next = !voiceOn;
+    setVoiceOn(next);
+    setVoiceEnabled(next);
+    if (!next) window.speechSynthesis?.cancel();
+  };
+
+  return (
+    <main className="min-h-screen overflow-x-hidden bg-[#030812] text-[#f4e8c9]" data-testid="manus-eh2">
+      <section className="relative border-b border-[#e2c78a]/20 bg-[radial-gradient(circle_at_50%_0%,rgba(226,199,138,0.16),transparent_38%),linear-gradient(180deg,#071a2d_0%,#030812_80%)] px-4 pb-5 pt-5 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#e2c78a]/70">EH2-MANUS · DAVID HOSTED</p>
+              <h1 className="mt-2 max-w-2xl font-heading text-2xl leading-tight text-[#fff1c8] sm:text-4xl">An Infrastructure Odyssey</h1>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#d9cfb9]/75">A guided learning platform experienced as a place. Walk the relay sequence from the planetary zero into the twelve halls.</p>
+            </div>
+            <button type="button" onClick={toggleVoice} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#e2c78a]/40 bg-[#081426]/80 px-3 text-[10px] uppercase tracking-[0.14em] text-[#f4e8c9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]" aria-pressed={voiceOn}>
+              <Volume2 className="h-4 w-4" /> {voiceOn ? "DAVID voice" : "Text only"}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-3 py-4 sm:px-8" aria-label="Three-dimensional exhibition walkthrough">
+        <div className="overflow-hidden rounded-2xl border border-[#e2c78a]/35 bg-[#050d19] shadow-[0_0_60px_rgba(5,18,35,0.8)]">
+          <div className="flex items-center justify-between gap-3 border-b border-[#e2c78a]/20 bg-[#08182a] px-3 py-2 sm:px-4">
+            <div className="flex min-w-0 items-center gap-2">
+              <Compass className="h-4 w-4 shrink-0 text-[#e2c78a]" />
+              <div className="min-w-0">
+                <p className="truncate font-mono text-[10px] uppercase tracking-[0.2em] text-[#e2c78a]/75">Current station</p>
+                <p className="truncate font-heading text-sm text-[#fff1c8]">{currentTitle}</p>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-full border border-[#5ab6c8]/40 bg-[#0b2a3b] px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#9bdde4]">{walkReady ? "3D live" : "Loading"}</span>
+          </div>
+
+          <div
+            className="relative h-[52vh] min-h-[340px] max-h-[640px] bg-[#071422]"
+            onPointerDown={(event) => setDragStart({ x: event.clientX, y: event.clientY })}
+            onPointerUp={(event) => {
+              if (!dragStart) return;
+              handleRef.current?.look(event.clientX - dragStart.x, event.clientY - dragStart.y);
+              setDragStart(null);
+            }}
+          >
+            <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" data-testid="manus-eh2-canvas" aria-label="Interactive first-person exhibition walk" />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(3,8,18,0.38),transparent_24%,transparent_76%,rgba(3,8,18,0.38)),linear-gradient(0deg,rgba(3,8,18,0.62),transparent_32%,rgba(3,8,18,0.08))]" />
+            <div className="pointer-events-none absolute left-3 top-3 max-w-[75%] rounded-lg border border-[#e2c78a]/25 bg-[#030812]/65 px-3 py-2 backdrop-blur-sm sm:left-5 sm:top-5">
+              <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#e2c78a]/75">DAVID / orientation</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#f4e8c9]/90">{currentLine}</p>
+            </div>
+            <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
+              <div className="rounded-lg border border-[#e2c78a]/25 bg-[#030812]/70 px-3 py-2 backdrop-blur-sm">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#d7c9a7]/70">Route</p>
+                <p className="mt-1 text-xs text-[#fff1c8]">Zero → relay halls → Fractal Connector</p>
+              </div>
+              <div className="hidden rounded-lg border border-[#e2c78a]/25 bg-[#030812]/70 px-3 py-2 text-right backdrop-blur-sm sm:block">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#d7c9a7]/70">Input</p>
+                <p className="mt-1 text-xs text-[#fff1c8]">WASD / arrows / drag to look</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-3 border-t border-[#e2c78a]/20 bg-[#061120] p-3 sm:grid-cols-[1fr_1fr] sm:p-4">
+            <ControlPad handleRef={handleRef} />
+            <div className="flex flex-col gap-2">
+              <button type="button" onClick={hearDavid} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#e2c78a]/55 bg-[#b98c3d]/15 px-3 text-xs uppercase tracking-[0.14em] text-[#fff1c8] transition hover:bg-[#b98c3d]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]">
+                {hearing ? <Pause className="h-4 w-4" /> : <Headphones className="h-4 w-4" />} {hearing ? "DAVID is speaking" : "Hear this station"}
+              </button>
+              <button type="button" onClick={() => setShowRegister((value) => !value)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#5ab6c8]/35 bg-[#0b2a3b]/35 px-3 text-xs uppercase tracking-[0.14em] text-[#bde9ed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ab6c8]">
+                <Map className="h-4 w-4" /> {showRegister ? "Hide relay register" : "Show relay register"}
+              </button>
+              <Link href={WALK_PATH} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#e2c78a]/25 px-3 text-xs uppercase tracking-[0.14em] text-[#d7c9a7]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]">
+                <Play className="h-4 w-4" /> Open dedicated walk
+              </Link>
+            </div>
+          </div>
+
+          {showRegister ? <div className="border-t border-[#e2c78a]/15 px-3 py-3 sm:px-4"><HallRegister activeId={zone.id} /></div> : null}
+          {zone.notice ? <p role="status" className="border-t border-[#e2c78a]/15 px-3 py-3 text-xs text-[#f4e8c9]/80 sm:px-4">{zone.notice}</p> : null}
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-4 px-3 pb-10 sm:grid-cols-[1.1fr_0.9fr] sm:px-8">
+        <article className="rounded-2xl border border-[#e2c78a]/25 bg-[#071426] p-4 sm:p-6">
+          <div className="flex items-center gap-2 text-[#e2c78a]"><Sparkles className="h-4 w-4" /><p className="font-mono text-[10px] uppercase tracking-[0.25em]">Why this is a place</p></div>
+          <h2 className="mt-3 font-heading text-xl text-[#fff1c8]">Calories to consciousness</h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#d9cfb9]/75">The exhibition starts with the planetary condition and moves through the infrastructures that make civilisation possible. The visitor does not select a game mode first. The visitor enters a sequence and learns by moving through it.</p>
+          <div className="mt-5 grid gap-2 sm:grid-cols-3">
+            {["Start at zero", "Enter a relay hall", "Follow the thread"].map((step, index) => <div key={step} className="rounded-lg border border-[#e2c78a]/15 bg-[#030812]/45 p-3"><p className="font-mono text-[10px] text-[#e2c78a]">0{index + 1}</p><p className="mt-1 text-xs text-[#f4e8c9]/80">{step}</p></div>)}
+          </div>
+        </article>
+        <article className="overflow-hidden rounded-2xl border border-[#e2c78a]/25 bg-[#071426]">
+          <div className="flex items-center gap-2 border-b border-[#e2c78a]/15 px-4 py-3 text-[#e2c78a]"><Eye className="h-4 w-4" /><p className="font-mono text-[10px] uppercase tracking-[0.25em]">The issued floor plan</p></div>
+          <img src="/portal/exhibition-plan-composite.png" alt="Issued exhibition plan showing the entrance portal and twelve relay halls" className="h-auto w-full object-cover object-top" />
+          <p className="px-4 py-3 text-xs leading-relaxed text-[#d9cfb9]/65">The 3D route follows the hall sequence and spatial logic of the supplied exhibition plan. The zero remains the substrate, not a thirteenth relay.</p>
+        </article>
+      </section>
+
+      <footer className="border-t border-[#e2c78a]/15 px-4 py-5 text-center text-[10px] uppercase tracking-[0.18em] text-[#d9cfb9]/45">
+        <Crown className="mx-auto mb-2 h-4 w-4 text-[#e2c78a]/70" />
+        DAVID hosts the route · Nigel’s exhibition vision remains the source of truth
+      </footer>
+    </main>
+  );
+}
