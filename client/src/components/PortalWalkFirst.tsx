@@ -31,7 +31,7 @@ function loadWalk() {
  * A tap on “Hear the recorded voice” does.
  * Holding a move control walks. It does not start the recorded voice.
  */
-export function PortalWalkFirst() {
+export function PortalWalkFirst({ focusedExhibition = false }: { focusedExhibition?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const filmRef = useRef<HTMLVideoElement | null>(null);
   const handleRef = useRef<HallWalkHandle | null>(null);
@@ -157,15 +157,19 @@ export function PortalWalkFirst() {
       aria-label={wayIn}
       className="portal-walk-first flex flex-col bg-[#071422] text-amber-50"
     >
-      <div className="flex shrink-0 items-center px-1">
-        <Link
-          href="/"
-          className="inline-flex touch-manipulation items-center py-0 font-heading text-sm leading-tight text-[#f6e7c1] underline decoration-[#e2c78a]/50 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-        >
-          Back to the landing
-        </Link>
-      </div>
-      <QuestDoorLinks testId="portal-door-links" />
+      {!focusedExhibition ? (
+        <>
+          <div className="flex shrink-0 items-center px-1">
+            <Link
+              href="/"
+              className="inline-flex touch-manipulation items-center py-0 font-heading text-sm leading-tight text-[#f6e7c1] underline decoration-[#e2c78a]/50 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+            >
+              Back to the landing
+            </Link>
+          </div>
+          <QuestDoorLinks testId="portal-door-links" />
+        </>
+      ) : null}
       {failed ? (
         <p className="min-h-0 flex-1 px-3 py-6 text-amber-50" style={EXHIBITION_PLATE_TYPE} data-testid="portal-walk-fallback">
           This browser did not start the 3D walk. The halls are still on this page once WebGL is available.

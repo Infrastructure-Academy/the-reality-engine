@@ -15,7 +15,7 @@ import {
  * Start of the exhibition visit. The 72-second landing film plays here.
  * The molten well is not this room.
  */
-export function ArrivalHall({ lead }: { lead?: ReactNode }) {
+export function ArrivalHall({ lead, focusedExhibition = false }: { lead?: ReactNode; focusedExhibition?: boolean }) {
   const slotRef = useRef<HTMLDivElement>(null);
   const [face, setFace] = useState<TeaserFace>("pending");
   const [silenced, setSilenced] = useState(false);
@@ -36,9 +36,13 @@ export function ArrivalHall({ lead }: { lead?: ReactNode }) {
 
   return (
     <header id="arrival" data-testid="portal-arrival" aria-label={ARRIVAL_HALL_TITLE} className="px-1 pt-1">
-      <PlayPathwayChooser />
-      <WatchBeforeYouPlay />
-      <ICardsGalleryEnter />
+      {!focusedExhibition ? (
+        <>
+          <PlayPathwayChooser />
+          <WatchBeforeYouPlay />
+          <ICardsGalleryEnter />
+        </>
+      ) : null}
       <h1 className="mt-4 text-amber-50" style={EXHIBITION_OPENING_TYPE}>{ARRIVAL_HALL_TITLE}</h1>
       {lead}
       {face === "audible" ? (

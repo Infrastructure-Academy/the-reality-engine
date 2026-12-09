@@ -234,9 +234,10 @@ export default function ExhibitionPortal() {
               <p className="text-amber-50" style={EXHIBITION_OPENING_TYPE}>{EPISODE_ONE.line}</p>
             </>
           }
+          focusedExhibition={eh2}
         />
 
-        <PortalWalkFirst />
+        <PortalWalkFirst focusedExhibition={eh2} />
 
         <p className="px-1 text-amber-50" style={EXHIBITION_OPENING_TYPE} data-testid="portal-cut-line">
           The twelve halls open. The Fractal Connector is the epilogue. The planet remains the zero.
