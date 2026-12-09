@@ -19,7 +19,7 @@ type FireBranch = {
 };
 
 const FIRE_BRANCHES: FireBranch[] = [
-  { id: "physical", label: "Physical web", description: "Heat becomes shelter, tools, food, and material transformation.", cards: [1, 22, 27], enables: "Tree · River · Forge", color: "#e2c78a" },
+  { id: "physical", label: "Physical web", description: "Heat becomes shelter, tools, food, and material transformation.", cards: [1, 22, 27], enables: "Tree · River · Horse", color: "#e2c78a" },
   { id: "biological", label: "Biological web", description: "Cooking, ecology, and controlled burn alter bodies, habitats, and settlement.", cards: [23, 35, 37], enables: "Tree · River · Human Nodes", color: "#75c878" },
   { id: "digital", label: "Digital web", description: "Signal, glass, and propulsion carry Fire into information and orbit.", cards: [4, 26, 31], enables: "Loom · Rail · Orbit", color: "#5ab6c8" },
   { id: "social", label: "Social web", description: "Shared flame becomes ritual, memory, warning, and collective organisation.", cards: [2, 5, 14], enables: "Tree · Roads · Human Nodes", color: "#d87b45" },
@@ -29,7 +29,7 @@ const FIRE_BRANCHES: FireBranch[] = [
 const FIRE_DEMO_CARDS = new Set(FIRE_BRANCHES.flatMap((branch) => branch.cards));
 
 const RELAY_PILLARS = [
-  "Fire", "Tree", "River", "Stone wheel", "Forge", "Road", "Gunpowder", "Rail", "Steel", "Orbit", "Modern orbit", "Human nodes",
+  "Fire", "Tree", "River", "Horse", "Roads", "Ships", "Loom", "Rail", "Engine", "AAA Triad", "Orbit", "Human Nodes",
 ] as const;
 
 type MoveControl = "forward" | "back" | "left" | "right" | "lookLeft" | "lookRight";
@@ -48,14 +48,15 @@ const EXHIBITION_FILMS = [
   { id: "fire", label: "Fire", sublabel: "10,000 BCE · Relay 01", src: v6ClipSrc("01_fire.mp4") },
   { id: "tree", label: "Tree", sublabel: "Relay 02", src: v6ClipSrc("02_tree.mp4") },
   { id: "river", label: "River", sublabel: "Relay 03", src: v6ClipSrc("03_river.mp4") },
-  { id: "stone-wheel", label: "Stone wheel", sublabel: "Relay 04", src: v6ClipSrc("04_stone_wheel.mp4") },
-  { id: "forge", label: "Forge", sublabel: "Relay 05", src: v6ClipSrc("05_forge.mp4") },
-  { id: "road", label: "Road", sublabel: "Relay 06", src: v6ClipSrc("06_road.mp4") },
-  { id: "gunpowder", label: "Gunpowder", sublabel: "Relay 07", src: v6ClipSrc("07_gunpowder.mp4") },
-  { id: "rail", label: "Rail and steam", sublabel: "Relay 08", src: v6ClipSrc("08_rail_steam.mp4") },
-  { id: "steel", label: "Steel", sublabel: "Relay 09", src: v6ClipSrc("09_steel.mp4") },
-  { id: "modern-orbit", label: "Modern orbit", sublabel: "Relays 10–11", src: v6ClipSrc("10_11_modern_orbit.mp4") },
-  { id: "human", label: "Human nodes", sublabel: "Relay 12", src: v6ClipSrc("12_human.mp4") },
+  { id: "horse", label: "Horse", sublabel: "Relay 04", src: v6ClipSrc("04_stone_wheel.mp4") },
+  { id: "roads", label: "Roads", sublabel: "Relay 05", src: v6ClipSrc("06_road.mp4") },
+  { id: "ships", label: "Ships", sublabel: "Relay 06", src: v6ClipSrc("05_forge.mp4") },
+  { id: "loom", label: "Loom", sublabel: "Relay 07", src: v6ClipSrc("07_gunpowder.mp4") },
+  { id: "rail", label: "Rail", sublabel: "Relay 08", src: v6ClipSrc("08_rail_steam.mp4") },
+  { id: "engine", label: "Engine", sublabel: "Relay 09", src: v6ClipSrc("09_steel.mp4") },
+  { id: "aaa-triad", label: "AAA Triad", sublabel: "Relay 10", src: v6ClipSrc("10_11_modern_orbit.mp4") },
+  { id: "orbit", label: "Orbit", sublabel: "Relay 11", src: v6ClipSrc("10_11_modern_orbit.mp4") },
+  { id: "human-nodes", label: "Human Nodes", sublabel: "Relay 12", src: v6ClipSrc("12_human.mp4") },
   { id: "close", label: "Fractal Connector", sublabel: "Epilogue", src: v6ClipSrc("13_close.mp4") },
 ] as const;
 

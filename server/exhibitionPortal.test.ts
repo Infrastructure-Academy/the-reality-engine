@@ -141,8 +141,8 @@ describe("exhibition portal first cut", () => {
     expect(HALL_CARDS.map((hall) => hall.id)).not.toContain("planet");
     expect(HALL_CARDS.slice(0, 12).map((hall) => hall.name)).toEqual(RELAYS.map((relay) => relay.name));
     expect(HALL_CARDS.slice(4, 8).map((hall) => `${hall.number} ${hall.name} ${hall.plate} ${hall.when}`)).toEqual([
-      "5 Roads The Roman Network 300 BCE",
-      "6 Ships The Ocean Relay 1500 CE",
+      "5 Roads The Connectivity Network 500 BCE",
+      "6 Ships The Ocean Relay 500 CE",
       "7 Loom The Pattern Engine 1780 CE",
       "8 Rail The Iron Horse 1830 CE",
     ]);
@@ -339,17 +339,17 @@ describe("exhibition portal first cut", () => {
     expect(v6HallClip("loom")).toBeNull();
     expect(v6HallClip("engine")).toBeNull();
     expect(v6HeldClips().map((clip) => `${clip.file}|${clip.label}`)).toEqual([
-      "04_stone_wheel.mp4|Stone and wheel (provisional)",
-      "05_forge.mp4|Forge (provisional)",
-      "07_gunpowder.mp4|RELAY 7: GUNPOWDER - 1605",
-      "09_steel.mp4|RELAY 9: 9: STEEL \u2013 1869",
+      "04_stone_wheel.mp4|Horse",
+      "05_forge.mp4|Ships",
+      "07_gunpowder.mp4|Loom",
+      "09_steel.mp4|Engine",
     ]);
-    expect(v6HallClip("roads")).toMatchObject({ file: "06_road.mp4", label: "RELAY 6: ROAD - 2000 BC" });
+    expect(v6HallClip("roads")).toMatchObject({ file: "06_road.mp4", label: "Roads" });
     expect(v6HallClip("rail")?.file).toBe("08_rail_steam.mp4");
-    expect(v6HallClip("human-nodes")).toMatchObject({ label: "RELAY 12 PROGRAMMABLE HUMANS - NOW" });
+    expect(v6HallClip("human-nodes")).toMatchObject({ label: "Human Nodes" });
     expect(v6HallClip("aaa-triad")).toBe(v6HallClip("orbit"));
     expect(v6HallClip("aaa-triad")?.file).toBe("10_11_modern_orbit.mp4");
-    expect(v6HallClip("aaa-triad")?.label).toBe("RELAY 10-11");
+    expect(v6HallClip("aaa-triad")?.label).toBe("AAA Triad / Orbit");
     expect(v6HallClip("fractal-connector")).toMatchObject({ file: "13_close.mp4", label: "Episode 1 Complete / N+T=D" });
     expect(v6HallClip("fire")).toBeNull();
     expect(v6HallClip("tree")).toBeNull();

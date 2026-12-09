@@ -115,18 +115,18 @@ export type HallCard = {
 
 /** Exhibition twin, numbered with the locked relay line. Fractal Connector stays the thirteenth card. */
 export const HALL_CARDS: readonly HallCard[] = [
-  { id: "fire", number: 1, name: "Fire", plate: "The First Infrastructure", when: "pre-10,000 BCE", href: FIRE_HALL_PATH },
-  { id: "tree", number: 2, name: "Tree", plate: "The Living Structure", when: "pre-10,000 BCE", href: TREE_HALL_PATH },
-  { id: "river", number: 3, name: "River", plate: "Hydraulic Civilisation", when: "8,000 BCE", href: relayHallPath(3) },
+  { id: "fire", number: 1, name: "Fire", plate: "The First Infrastructure", when: "10,000 BCE", href: FIRE_HALL_PATH },
+  { id: "tree", number: 2, name: "Tree", plate: "The Living Structure", when: "8,000 BCE", href: TREE_HALL_PATH },
+  { id: "river", number: 3, name: "River", plate: "Hydraulic Civilisation", when: "6,000–3,000 BCE", href: relayHallPath(3) },
   { id: "horse", number: 4, name: "Horse", plate: "The Mobile Engine", when: "4,000 BCE", href: relayHallPath(4) },
-  { id: "roads", number: 5, name: "Roads", plate: "The Roman Network", when: "300 BCE", href: relayHallPath(5) },
-  { id: "ships", number: 6, name: "Ships", plate: "The Ocean Relay", when: "1500 CE", href: relayHallPath(6) },
+  { id: "roads", number: 5, name: "Roads", plate: "The Connectivity Network", when: "500 BCE", href: relayHallPath(5) },
+  { id: "ships", number: 6, name: "Ships", plate: "The Ocean Relay", when: "500 CE", href: relayHallPath(6) },
   { id: "loom", number: 7, name: "Loom", plate: "The Pattern Engine", when: "1780 CE", href: relayHallPath(7) },
   { id: "rail", number: 8, name: "Rail", plate: "The Iron Horse", when: "1830 CE", href: relayHallPath(8) },
-  { id: "engine", number: 9, name: "Engine", plate: "The Power Multiplier", when: "1880 CE", href: relayHallPath(9) },
-  { id: "aaa-triad", number: 10, name: "AAA Triad", plate: "The Modern Network", when: "1980 CE", href: relayHallPath(10) },
+  { id: "engine", number: 9, name: "Engine", plate: "The Power Multiplier", when: "1850 CE", href: relayHallPath(9) },
+  { id: "aaa-triad", number: 10, name: "AAA Triad", plate: "The Modern Network", when: "1900 CE", href: relayHallPath(10) },
   { id: "orbit", number: 11, name: "Orbit", plate: "The Third Dimension", when: "1960 CE", href: relayHallPath(11) },
-  { id: "human-nodes", number: 12, name: "Human Nodes", plate: "Programmable Humans", when: "2020 CE", href: relayHallPath(12) },
+  { id: "human-nodes", number: 12, name: "Human Nodes", plate: "Programmable Humans", when: "2000 CE", href: relayHallPath(12) },
   { id: "fractal-connector", number: 13, name: "Fractal Connector", plate: "The Exhibition Itself", when: "The hall card", href: CLOSE_PATH },
 ];
 
@@ -311,8 +311,8 @@ export const V6_CLIPS: readonly V6Clip[] = [
     file: "04_stone_wheel.mp4",
     sha256: "6352b61b473da04f36d46460cdc80a79590c5b9fa4698aa56d05363e046ed7db",
     bytes: 24448696,
-    label: "Stone and wheel (provisional)",
-    note: "Pyramid and millstone. The plaque is held as written.",
+    label: "Horse",
+    note: "Supplied source clip retained under its original archive filename; current relay label is Horse.",
     place: { kind: "held" },
   },
   {
@@ -320,8 +320,8 @@ export const V6_CLIPS: readonly V6Clip[] = [
     file: "05_forge.mp4",
     sha256: "2bc7a231db949e3ae29d557f25a501b8a0fdfc4924d982c45ab3a53253857c72",
     bytes: 15359978,
-    label: "Forge (provisional)",
-    note: "Furnace, anvil, and molten metal. The plaque is held as written.",
+    label: "Ships",
+    note: "Supplied source clip retained under its original archive filename; current relay label is Ships.",
     place: { kind: "held" },
   },
   {
@@ -329,8 +329,8 @@ export const V6_CLIPS: readonly V6Clip[] = [
     file: "06_road.mp4",
     sha256: "202bdb0e37a82b1e3528d816ce744608c05b0b5542a77486ea2866e297e1249f",
     bytes: 29803200,
-    label: "RELAY 6: ROAD - 2000 BC",
-    note: "Roads remains official hall 5. This plaque keeps 6.",
+    label: "Roads",
+    note: "Current canon label; supplied source clip retained under its original archive filename.",
     place: { kind: "halls", hallIds: ["roads"] },
   },
   {
@@ -338,8 +338,8 @@ export const V6_CLIPS: readonly V6Clip[] = [
     file: "07_gunpowder.mp4",
     sha256: "7a1820121a99bb813209406bd0d0c33ede0a69435e9aaaeaa7c3d910ba4ef94d",
     bytes: 26999450,
-    label: "RELAY 7: GUNPOWDER - 1605",
-    note: "The film plaque, as written.",
+    label: "Loom",
+    note: "Current canon label; supplied source clip retained under its original archive filename.",
     place: { kind: "held" },
   },
   {
@@ -356,8 +356,8 @@ export const V6_CLIPS: readonly V6Clip[] = [
     file: "09_steel.mp4",
     sha256: "ea2d539d0902b2a58dea175de330770424fee39e6e1411cc9a4ee698af42fd73",
     bytes: 12702351,
-    label: "RELAY 9: 9: STEEL \u2013 1869",
-    note: "Pedestal lettering, as shown. Steel is the plaque. It is not recut.",
+    label: "Engine",
+    note: "Current canon label; supplied source clip retained under its original archive filename.",
     place: { kind: "held" },
   },
   {
@@ -365,8 +365,8 @@ export const V6_CLIPS: readonly V6Clip[] = [
     file: "10_11_modern_orbit.mp4",
     sha256: "b4f55c05ff9e36b95c7366439dbc5f7a9b00e757feaaa3197ee0a347e2bb90ec",
     bytes: 28243860,
-    label: "RELAY 10-11",
-    note: "1969 and orbit. AAA Triad and Orbit share this one clip.",
+    label: "AAA Triad / Orbit",
+    note: "One supplied source clip serves both current relay tiles: AAA Triad and Orbit.",
     place: { kind: "halls", hallIds: ["aaa-triad", "orbit"] },
   },
   {
@@ -374,8 +374,8 @@ export const V6_CLIPS: readonly V6Clip[] = [
     file: "12_human.mp4",
     sha256: "d6b10eb6cbfaf062e9e7125305e4d3f5072479c95c7a9049de25cbb6affc9e1d",
     bytes: 43471631,
-    label: "RELAY 12 PROGRAMMABLE HUMANS - NOW",
-    note: "Human Nodes. The film plaque is held as shown.",
+    label: "Human Nodes",
+    note: "Current canon label; supplied source clip retained under its original archive filename.",
     place: { kind: "halls", hallIds: ["human-nodes"] },
   },
   {
