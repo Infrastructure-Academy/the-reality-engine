@@ -25,7 +25,9 @@ Work only on branch `EH2-manus` in `/home/ubuntu/the-reality-engine`. Do not alt
 - `docs/eh2-complete-rds-register-v02.json` and `.xlsx` — validated physical/content register.
 - `docs/eh2-bim-spatial-model-v01.ifc` — IFC4 exchange model.
 - `docs/eh2-circulation-wayfinding-schedule-v01.json`, `.csv`, `.xlsx` — controlled route and mapping schedule.
-- `docs/eh2-master-wayfinding-plan-v07.svg`, `.png`, `.pdf` — current measured plan.
+- `docs/eh2-master-wayfinding-plan-v07.svg`, `.png`, `.pdf` — measured v0.7 plan and spatial proof.
+- `docs/eh2-master-wayfinding-plan-v08.svg`, `.png`, `.pdf` — authored diagrammatic operating layer generated from the v0.7 spatial model.
+- `scripts/render_eh2_v08.py` — reproducible v0.8 plan renderer.
 - `docs/eh2-small-hk-exhibition-design-brief.md` — compact Hong Kong design basis.
 - `docs/eh2-wayfinding-source-notes-v01.md` — verified IKEA, Google, BBC and museum-wayfinding evidence.
 
@@ -43,6 +45,8 @@ The v0.6 drawing was an incomplete architect-facing annotation overlay: it prese
 
 The v0.7 plan is generated from the same model as the IFC4 file, JSON, CSV, XLSX and generated TypeScript contract. The live walk publishes the controlled room, waypoint and threshold IDs in the HUD and canvas data attributes. This is the required digital-twin synchronization rule; the app must not maintain a separate invented layout.
 
+The v0.8 plan adds an authored operating-system layer without changing the measured geometry or stable BIM identifiers. Its right-hand panels make the operating logic explicit: `ALERT → ORIENT → COUPLE → ACT`; fast OODA and slow IUMC loops; ICUT as the human accountability and transfer sequence; `pillar-door → Dearden Field → forward substrate`; and `trusted capability → governed capability → enduring capability`. The left-hand plan remains the spatial record. The right-hand panels explain how that spatial record is used by a visitor, DAVID and the next relay.
+
 EH2 adopts IKEA’s behavioural logic as evidence, not as a copied retail maze: a clear start, deliberate forward sequence, labelled destinations, landmarks, visible decision cues, shortcuts, recovery and a completion horizon. The garden references are implemented as central orientation, visible hierarchy, framed reveals, primary and secondary paths, human-scale pauses and choice without confusion. These are functional spatial objects, not decorative symbols.
 
 ## Validated and construction status
@@ -53,7 +57,7 @@ The IFC and plan are a BIM-ready provisional spatial and wayfinding exchange bas
 
 ## Verification record
 
-The v0.7 package was checked for IFC/source consistency: 20 IfcSpace room objects, 16 IfcDoor threshold objects, 17 route waypoint annotations and 60 Web-station proxy objects. TypeScript checking, production build and `git diff --check` passed. Direct browser verification showed the arrival state with `BIM ARR-02 · WP-01 · TH-ARR-01` and the Fire state with `BIM R01-HALL · WP-R01 · TH-P01`, alongside the live first-person arrival and Fire chamber.
+The v0.7 package was checked for IFC/source consistency: 20 IfcSpace room objects, 16 IfcDoor threshold objects, 17 route waypoint annotations and 60 Web-station proxy objects. TypeScript checking, production build and `git diff --check` passed. Direct browser verification showed the arrival state with `BIM ARR-02 · WP-01 · TH-ARR-01` and the Fire state with `BIM R01-HALL · WP-R01 · TH-P01`, alongside the live first-person arrival and Fire chamber. The v0.8 SVG, PNG and PDF were rendered from the same schedule and visually checked for the operating sequence, loop, accountability and capability panels. v0.7 remains unchanged.
 
 Future sessions must rerun these checks after any spatial or route change. Never claim completion from code inspection alone; open the rendered first-person route and verify the actual experience.
 
@@ -71,3 +75,14 @@ The IFC4 BIM model, route schedules, v0.7 plan, design basis, wayfinding notes, 
 - Design basis: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/WgCnIJPtZqEMRtNW.md
 - Wayfinding notes: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/tYGEfXzNmLbumCxK.md
 - Runtime TypeScript contract: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/qQgqJvgeArFEoXTt.ts
+
+## Persistent v0.8 authored-plan package
+
+The v0.8 editable source, rendered proofs and updated hand-forward record are preserved separately from v0.7. The local package checksum is stored in the detached file `docs/EH2-v08-authored-wayfinding-package.zip.sha256`.
+
+- v0.8 package ZIP: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/MQaSoQxFlXFqiJOV.zip
+- v0.8 package SHA-256: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/ZyEgRlPgSVRmkiUC.sha256
+- v0.8 editable SVG: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/QOUDUPnAPPIiWYif.svg
+- v0.8 PNG proof: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/sclbenPAmDgpsPZX.png
+- v0.8 PDF proof: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/OXtIXxssvpBzXyUy.pdf
+- v0.8 hand-forward README: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/COXBsFmvRUlpVKvX.md
