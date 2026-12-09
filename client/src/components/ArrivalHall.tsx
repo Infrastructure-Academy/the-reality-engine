@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ARRIVAL_HALL_TITLE } from "@shared/arrivalHall";
-import { ICardsGalleryEnter, PlayPathwayChooser, WatchBeforeYouPlay } from "@/components/PlayEnter";
 import { EXHIBITION_OPENING_TYPE } from "@/components/ExplorerVideo";
 import {
   beginPortalTeaserFromGesture,
@@ -36,9 +35,6 @@ export function ArrivalHall({ lead }: { lead?: ReactNode }) {
 
   return (
     <header id="arrival" data-testid="portal-arrival" aria-label={ARRIVAL_HALL_TITLE} className="px-1 pt-1">
-      <PlayPathwayChooser />
-      <WatchBeforeYouPlay />
-      <ICardsGalleryEnter />
       <h1 className="mt-4 text-amber-50" style={EXHIBITION_OPENING_TYPE}>{ARRIVAL_HALL_TITLE}</h1>
       {lead}
       {face === "audible" ? (
