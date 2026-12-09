@@ -29,6 +29,7 @@ import RelaySpinner from "./pages/RelaySpinner";
 // The exhibition portal is opened from the landing. Keep it on the
 // first load so iPhone Safari does not wait on a lazy chunk.
 import ExhibitionPortal from "./pages/ExhibitionPortal";
+import Eh1Walk from "./pages/Eh1Walk";
 import ExhibitionClose from "./pages/ExhibitionClose";
 import ManusExhibition from "./pages/ManusExhibition";
 // iGO is opened from the bottom bar. A lazy chunk can stay pending on
@@ -144,7 +145,8 @@ function QuestRoutes() {
         <Route path={"/portal/close"} component={ExhibitionClose} />
         <Route path={"/portal/walk"} component={HallWalk} />
         <Route path={"/portal/eh2-manus"} component={ManusExhibition} />
-        <Route path={"/portal"} component={ExhibitionPortal} />
+        <Route path={"/portal/eh2"} component={ExhibitionPortal} />
+        <Route path={"/portal"} component={Eh1Walk} />
         <Route path={"/404"} component={NotFound} />
         <Route component={NotFound} />
       </Switch>

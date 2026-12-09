@@ -133,7 +133,7 @@ describe("quest door lifts", () => {
       expect(dictionary).toContain('"tab.home"');
       expect(dictionary).toContain('"tab.igo"');
       expect(dictionary).toContain('"tab.explore"');
-      expect(dictionary).toContain('"tab.exhibition": "Exhibition"');
+      expect(dictionary).toContain('"tab.exhibition": "EH1"');
     }
   });
 });
