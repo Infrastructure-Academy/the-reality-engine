@@ -127,13 +127,14 @@ describe("quest door lifts", () => {
     expect(tabs).toContain('path: "/explore"');
     expect(tabs).toContain('path: "/flight-deck"');
     expect(tabs).toContain('path: "/create"');
-    expect(tabs).toContain('path: "/leaderboard"');
+    expect(tabs).not.toContain('path: "/leaderboard"');
+    expect(tabs).toContain('path: "/portal/eh2"');
     for (const lang of ["en", "zh", "ko", "ja", "hi", "ar", "es", "vi"]) {
       const dictionary = source(`client/src/i18n/${lang}.ts`);
       expect(dictionary).toContain('"tab.home"');
       expect(dictionary).toContain('"tab.igo"');
       expect(dictionary).toContain('"tab.explore"');
-      expect(dictionary).toContain('"tab.exhibition": "Exhibition"');
+      expect(dictionary).toContain('"tab.exhibition": "EH1"');
     }
   });
 });

@@ -1,5 +1,5 @@
 import { useLocation, Link } from "wouter";
-import { Home, Flame, Rocket, GraduationCap, Trophy, Gamepad2, Library, MessageSquarePlus, Layers, Landmark, Sparkles } from "lucide-react";
+import { Home, Flame, Rocket, GraduationCap, Gamepad2, Library, MessageSquarePlus, Layers, Landmark, Sparkles } from "lucide-react";
 import { useIsMobile } from "@/hooks/useMobile";  // .tsx file
 import { useGamepad, type GamepadButtonName } from "@/hooks/useGamepad";
 import { useCallback, useState, useEffect } from "react";
@@ -13,7 +13,6 @@ const TABS = [
   { path: "/explore", labelKey: "tab.explore", icon: Flame },
   { path: "/flight-deck", labelKey: "tab.flight", icon: Rocket },
   { path: "/create", labelKey: "tab.scholar", icon: GraduationCap },
-  { path: "/leaderboard", labelKey: "tab.board", icon: Trophy },
   { path: PORTAL_PATH, labelKey: "tab.exhibition", icon: Landmark },
   { path: "/portal/eh2", labelKey: "tab.eh2", icon: Sparkles },
 ] as const;

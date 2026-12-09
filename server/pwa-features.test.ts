@@ -44,7 +44,7 @@ describe("PWA & Mobile Features", () => {
       expect(fs.existsSync(tabBarPath)).toBe(true);
     });
 
-    it("BottomTabBar keeps the six doors and opens Exhibition", () => {
+    it("BottomTabBar keeps EH2 and opens EH1, with Board hidden", () => {
       const content = fs.readFileSync(path.join(clientDir, "src/components/BottomTabBar.tsx"), "utf-8");
       const tabMatches = content.match(/\{ path:/g);
       expect(tabMatches).toBeDefined();
@@ -54,7 +54,8 @@ describe("PWA & Mobile Features", () => {
       expect(content).toContain('path: "/explore"');
       expect(content).toContain('path: "/flight-deck"');
       expect(content).toContain('path: "/create"');
-      expect(content).toContain('path: "/leaderboard"');
+      expect(content).not.toContain('path: "/leaderboard"');
+      expect(content).toContain('path: "/portal/eh2"');
       expect(content).toContain("PORTAL_PATH");
       expect(content).toContain('labelKey: "tab.exhibition"');
     });
