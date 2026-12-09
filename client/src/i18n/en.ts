@@ -23,7 +23,7 @@ export const EN: Record<string, string> = {
   "tab.flight": "Flight",
   "tab.scholar": "Scholar",
   "tab.board": "Board",
-  "tab.exhibition": "Exhibition",
+  "tab.exhibition": "EH1",
   "tab.eh2": "EH2",
 
   // ─── Common ───

@@ -44,11 +44,11 @@ describe("PWA & Mobile Features", () => {
       expect(fs.existsSync(tabBarPath)).toBe(true);
     });
 
-    it("BottomTabBar keeps the six doors and opens Exhibition", () => {
+    it("BottomTabBar keeps the doors, names Exhibition EH1, and hides Board", () => {
       const content = fs.readFileSync(path.join(clientDir, "src/components/BottomTabBar.tsx"), "utf-8");
       const tabMatches = content.match(/\{ path:/g);
       expect(tabMatches).toBeDefined();
-      expect(tabMatches!.length).toBe(7);
+      expect(tabMatches!.length).toBe(8);
       expect(content).toContain('path: "/"');
       expect(content).toContain('path: "/play/igo"');
       expect(content).toContain('path: "/explore"');
@@ -57,6 +57,8 @@ describe("PWA & Mobile Features", () => {
       expect(content).toContain('path: "/leaderboard"');
       expect(content).toContain("PORTAL_PATH");
       expect(content).toContain('labelKey: "tab.exhibition"');
+      expect(content).toContain('labelKey: "tab.eh2"');
+      expect(content).toContain('tab.labelKey !== "tab.board"');
     });
   });
 
