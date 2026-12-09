@@ -47,6 +47,7 @@ import { FIRE_AMBIENCE_UNDER_STORY } from "@/lib/fireDoorAudio";
 import { FIRE_AMBIENCE_BED_ID, FIRE_STORY_BED_ID, pauseFireBed } from "@/lib/firePlayback";
 import { beginHallStoryFromGesture, hallStoryElement } from "@/lib/hallStory";
 import { declareStoryPlayback } from "@/lib/storyAudio";
+import { EH2_SPATIAL_MODEL } from "@shared/eh2SpatialModel";
 
 export type FireBranchId = "physical" | "biological" | "digital" | "social" | "consciousness";
 
@@ -55,6 +56,10 @@ export type HallWalkChange = {
   notice: string | null;
   discoveryId?: FireBranchId;
   relayId?: number;
+  controlledRoomId?: string;
+  waypointId?: string;
+  thresholdId?: string;
+  routeClass?: "primary" | "shortcut" | "recovery" | "accessible";
 };
 
 export type HallWalkHandle = {
@@ -71,6 +76,8 @@ export type HallWalkOptions = {
   /** Film element already in the document. A tap may have started it. Do not play() again. */
   film?: HTMLVideoElement;
 };
+
+const EH2_RELAY_ZONE_IDS = ["fire", "tree", "river", "horse", "roads", "ships", "loom", "rail", "engine", "aaa-triad", "orbit", "human-nodes"] as const;
 
 function parseHex(hex: string): [number, number, number] {
   const h = hex.replace("#", "");
@@ -224,6 +231,27 @@ function suppliedRelayCardTexture(relay: number, fallback: CanvasTexture): Canva
   };
   image.src = `https://www.infrastructure-academy.com/manus-storage/${file}`;
   return texture;
+}
+
+function controlledContext(zoneId: string): { controlledRoomId: string; waypointId: string; thresholdId?: string; routeClass: HallWalkChange["routeClass"] } {
+  const relayIndex = EH2_RELAY_ZONE_IDS.indexOf(zoneId as (typeof EH2_RELAY_ZONE_IDS)[number]);
+  const relayMatch = relayIndex >= 0 ? EH2_SPATIAL_MODEL.relayMappings[relayIndex] : undefined;
+  if (relayMatch) {
+    const relayNumber = relayMatch.relay_id.slice(1);
+    return { controlledRoomId: relayMatch.room_id, waypointId: `WP-R${relayNumber}`, thresholdId: relayMatch.threshold_id, routeClass: "primary" };
+  }
+  const known: Record<string, { controlledRoomId: string; waypointId: string; thresholdId?: string; routeClass: HallWalkChange["routeClass"] }> = {
+    corridor: { controlledRoomId: "ARR-01", waypointId: "WP-00", routeClass: "primary" },
+    vault: { controlledRoomId: "ARR-02", waypointId: "WP-01", thresholdId: "TH-ARR-01", routeClass: "primary" },
+    entrance: { controlledRoomId: "HST-00", waypointId: "WP-03", thresholdId: "TH-HST-00", routeClass: "primary" },
+    "plate-relay": { controlledRoomId: "HST-00", waypointId: "WP-03", thresholdId: "TH-HST-00", routeClass: "primary" },
+    "big-data": { controlledRoomId: "MED-01", waypointId: "WP-EXIT", routeClass: "shortcut" },
+    "upload-north": { controlledRoomId: "MED-01", waypointId: "WP-EXIT", routeClass: "shortcut" },
+    "upload-south": { controlledRoomId: "MED-01", waypointId: "WP-EXIT", routeClass: "shortcut" },
+    "gift-shop": { controlledRoomId: "BOS-01", waypointId: "WP-EXIT", routeClass: "shortcut" },
+    "closing-torus": { controlledRoomId: "CIR-01", waypointId: "WP-EXIT", thresholdId: "TH-EXIT-01", routeClass: "primary" },
+  };
+  return known[zoneId] ?? { controlledRoomId: "CIR-01", waypointId: "WP-EXIT", routeClass: "primary" };
 }
 
 function bed(id: string): HTMLAudioElement | null {
@@ -749,7 +777,11 @@ export function mountHallWalk(
     if (discoveryId) discovered.add(discoveryId);
     lastDiscovery = discoveryId;
     lastRelay = relayId;
-    onChange({ zoneId: body.zoneId, notice: body.notice, discoveryId, relayId });
+    const controlled = controlledContext(body.zoneId);
+    canvas.dataset.eh2RoomId = controlled.controlledRoomId;
+    canvas.dataset.eh2WaypointId = controlled.waypointId;
+    if (controlled.thresholdId) canvas.dataset.eh2ThresholdId = controlled.thresholdId;
+    onChange({ zoneId: body.zoneId, notice: body.notice, discoveryId, relayId, ...controlled });
     syncMedia(body.zoneId);
   };
 

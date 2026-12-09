@@ -7,7 +7,7 @@ import { RELAY_DILEMMAS } from "@shared/relayDilemmas";
 import { davidSpeak, getVoiceEnabled, setVoiceEnabled } from "@/hooks/useDavidVoice";
 import type { FireBranchId, HallWalkHandle } from "@/walk/mountHallWalk";
 
-type ZoneState = { id: string; notice: string | null };
+type ZoneState = { id: string; notice: string | null; controlledRoomId?: string; waypointId?: string; thresholdId?: string; routeClass?: string };
 
 type FireBranch = {
   id: FireBranchId;
@@ -290,7 +290,7 @@ export default function ManusExhibition() {
     void import("@/walk/mountHallWalk").then(({ mountHallWalk }) => {
       if (cancelled || !canvasRef.current) return;
       const handle = mountHallWalk(canvasRef.current, (change) => {
-        setZone({ id: change.zoneId, notice: change.notice });
+        setZone({ id: change.zoneId, notice: change.notice, controlledRoomId: change.controlledRoomId, waypointId: change.waypointId, thresholdId: change.thresholdId, routeClass: change.routeClass });
         if (change.relayId) setSelectedRelay(change.relayId);
         if (change.discoveryId) {
           setFireBranch(change.discoveryId);
@@ -442,6 +442,7 @@ export default function ManusExhibition() {
             <div className="pointer-events-none absolute left-3 top-3 max-w-[78%] rounded-lg border border-[#e2c78a]/25 bg-[#030812]/65 px-3 py-2 backdrop-blur-sm sm:left-5 sm:top-5 sm:max-w-xl">
               <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#e2c78a]/75">DAVID / orientation</p>
               <p className="mt-1 text-xs leading-relaxed text-[#f4e8c9]/90">{currentLine}</p>
+              {zone.controlledRoomId ? <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#9bdde4]/80">BIM {zone.controlledRoomId} · {zone.waypointId} {zone.thresholdId ? `· ${zone.thresholdId}` : ""}</p> : null}
             </div>
             <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
               <div className="rounded-lg border border-[#e2c78a]/25 bg-[#030812]/70 px-3 py-2 backdrop-blur-sm">
@@ -500,6 +501,7 @@ export default function ManusExhibition() {
             <div className="pointer-events-none absolute left-3 top-3 max-w-[75%] rounded-lg border border-[#e2c78a]/25 bg-[#030812]/65 px-3 py-2 backdrop-blur-sm sm:left-5 sm:top-5">
               <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#e2c78a]/75">DAVID / orientation</p>
               <p className="mt-1 text-xs leading-relaxed text-[#f4e8c9]/90">{currentLine}</p>
+              {zone.controlledRoomId ? <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#9bdde4]/80">BIM {zone.controlledRoomId} · {zone.waypointId} {zone.thresholdId ? `· ${zone.thresholdId}` : ""}</p> : null}
             </div>
             <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
               <div className="rounded-lg border border-[#e2c78a]/25 bg-[#030812]/70 px-3 py-2 backdrop-blur-sm">

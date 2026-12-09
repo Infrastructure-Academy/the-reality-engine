@@ -15,6 +15,7 @@ RDS_PATH = DOCS / "eh2-complete-rds-register-v02.json"
 IFC_PATH = DOCS / "eh2-bim-spatial-model-v01.ifc"
 JSON_PATH = DOCS / "eh2-circulation-wayfinding-schedule-v01.json"
 CSV_PATH = DOCS / "eh2-circulation-wayfinding-schedule-v01.csv"
+TS_PATH = ROOT / "shared" / "eh2SpatialModel.ts"
 
 
 def guid() -> str:
@@ -220,6 +221,31 @@ def write_outputs(rds, schedule):
         writer = csv.DictWriter(f, fieldnames=keys)
         writer.writeheader()
         writer.writerows(rows)
+    runtime_model = {
+        "coordinateSystem": rds["coordinate_system"],
+        "envelope": rds["envelope_m"],
+        "rooms": rds["rooms"],
+        "waypoints": schedule["waypoints"],
+        "thresholds": schedule["thresholds"],
+        "primaryRoute": schedule["primary_route"],
+        "shortcutsAndRecovery": schedule["shortcuts_and_recovery"],
+        "decisionPoints": schedule["decision_points"],
+        "relayMappings": schedule["relay_pillar_room_web_level_mappings"],
+    }
+    TS_PATH.write_text(
+        "/**\n * GENERATED from docs/eh2-complete-rds-register-v02.json and\n"
+        " * docs/eh2-circulation-wayfinding-schedule-v01.json.\n"
+        " * Do not edit by hand; rebuild with scripts/build_eh2_bim.py.\n"
+        " */\n\n"
+        "export const EH2_SPATIAL_MODEL = "
+        + json.dumps(runtime_model, indent=2, ensure_ascii=False)
+        + " as const;\n\n"
+        "export type EH2RoomId = (typeof EH2_SPATIAL_MODEL.rooms)[number][\"id\"];\n"
+        "export type EH2WaypointId = (typeof EH2_SPATIAL_MODEL.waypoints)[number][\"id\"];\n\n"
+        "export const EH2_RELAY_NAMES = EH2_SPATIAL_MODEL.relayMappings.map((relay) => relay.room_name);\n"
+        "export const EH2_PRIMARY_ROUTE = EH2_SPATIAL_MODEL.primaryRoute;\n"
+        "export const EH2_WAYPOINT_BY_ID = Object.fromEntries(EH2_SPATIAL_MODEL.waypoints.map((waypoint) => [waypoint.id, waypoint]));\n"
+    )
 
 
 if __name__ == "__main__":
