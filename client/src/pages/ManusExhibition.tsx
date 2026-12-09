@@ -146,6 +146,7 @@ export default function ManusExhibition() {
   const currentTitle = zoneTitle(zone.id);
   const currentLine = davidLine(zone.id);
   const selectedFilm = filmById(selectedFilmId);
+  const isArrivalFilm = selectedFilm.id === "intro";
 
   const speakCurrent = useCallback(() => {
     if (!voiceOn) return;
@@ -192,39 +193,44 @@ export default function ManusExhibition() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#030812] text-[#f4e8c9]" data-testid="manus-eh2">
-      <section className="relative border-b border-[#e2c78a]/20 bg-[radial-gradient(circle_at_50%_0%,rgba(226,199,138,0.16),transparent_38%),linear-gradient(180deg,#071a2d_0%,#030812_80%)] px-4 pb-5 pt-5 sm:px-8">
-        <div className="mx-auto max-w-6xl">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#e2c78a]/70">EH2-MANUS · DAVID HOSTED</p>
-              <h1 className="mt-2 max-w-2xl font-heading text-2xl leading-tight text-[#fff1c8] sm:text-4xl">An Infrastructure Odyssey</h1>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#d9cfb9]/75">A guided learning platform experienced as a place. Walk the relay sequence from the planetary zero into the twelve halls.</p>
-            </div>
-            <button type="button" onClick={toggleVoice} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#e2c78a]/40 bg-[#081426]/80 px-3 text-[10px] uppercase tracking-[0.14em] text-[#f4e8c9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]" aria-pressed={voiceOn}>
-              <Volume2 className="h-4 w-4" /> {voiceOn ? "DAVID voice" : "Text only"}
-            </button>
-          </div>
+      <section className="relative z-10 border-b border-[#e2c78a]/20 bg-[#030812] px-4 py-3 sm:px-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#e2c78a]/70">EH2-MANUS · DAVID HOSTED</p>
+          <button type="button" onClick={toggleVoice} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#e2c78a]/40 bg-[#081426]/80 px-3 text-[10px] uppercase tracking-[0.14em] text-[#f4e8c9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c78a]" aria-pressed={voiceOn}>
+            <Volume2 className="h-4 w-4" /> {voiceOn ? "DAVID voice" : "Text only"}
+          </button>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-3 pt-4 sm:px-8 sm:pt-7" aria-label="Arrival film and exhibition sequence">
-        <div className="overflow-hidden rounded-2xl border border-[#e2c78a]/40 bg-[#050d19] shadow-[0_0_70px_rgba(5,18,35,0.85)]">
-          <div className="flex items-center justify-between gap-3 border-b border-[#e2c78a]/20 bg-[#08182a] px-4 py-3">
-            <div className="flex min-w-0 items-center gap-2">
-              <Film className="h-4 w-4 shrink-0 text-[#e2c78a]" />
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#e2c78a]/75">The exhibition film</p>
-                <p className="truncate font-heading text-sm text-[#fff1c8]">{selectedFilm.label} · {selectedFilm.sublabel}</p>
+        <div className="overflow-hidden rounded-2xl border border-[#e2c78a]/45 bg-[#050d19] shadow-[0_0_90px_rgba(5,18,35,0.9)]">
+          <div className="relative min-h-[600px] bg-black sm:min-h-[700px]">
+            <video key={selectedFilm.src} className="absolute inset-0 h-full w-full object-cover" src={selectedFilm.src} autoPlay muted loop playsInline controls preload="metadata" aria-label={`${selectedFilm.label} exhibition film`} />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,8,18,0.72),transparent_28%,transparent_55%,rgba(3,8,18,0.92)),linear-gradient(90deg,rgba(3,8,18,0.72),transparent_45%,rgba(3,8,18,0.28))]" />
+            <div className="absolute inset-x-4 top-8 sm:left-10 sm:right-auto sm:top-12">
+              {isArrivalFilm ? <>
+                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#e2c78a]">The planetary zero · Arrival</p>
+                <h1 className="mt-3 font-heading text-4xl leading-none text-[#fff1c8] drop-shadow-[0_3px_18px_rgba(0,0,0,0.8)] sm:text-7xl">La Menara</h1>
+                <p className="mt-2 font-heading text-lg italic text-[#e2c78a] sm:text-2xl">The Remarkable Relays</p>
+                <p className="mt-3 max-w-sm text-xs uppercase tracking-[0.18em] text-[#f4e8c9]/80">An Infrastructure Odyssey · Episode 1</p>
+              </> : <>
+                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#e2c78a]">The relay sequence</p>
+                <h1 className="mt-3 font-heading text-4xl leading-none text-[#fff1c8] drop-shadow-[0_3px_18px_rgba(0,0,0,0.8)] sm:text-7xl">{selectedFilm.label}</h1>
+                <p className="mt-3 max-w-sm text-xs uppercase tracking-[0.18em] text-[#f4e8c9]/80">{selectedFilm.sublabel} · An Infrastructure Odyssey</p>
+              </>}
+            </div>
+            <div className="absolute inset-x-4 bottom-16 sm:bottom-20 sm:left-10 sm:right-10">
+              <div className="max-w-2xl border-l-2 border-[#e2c78a] pl-4 sm:pl-5">
+                <p className="font-heading text-lg leading-snug text-[#fff1c8] sm:text-2xl">{isArrivalFilm ? "Earthbound foundations — from calories to consciousness." : `${selectedFilm.label} carries the story forward.`}</p>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#f4e8c9]/80">{isArrivalFilm ? "DAVID welcomes you into a story of civilisation carried by fire, tree, river, horse, roads, ships, loom, rail, engine, orbit, and human nodes." : "Stay with the environment before moving to the next relay. Each room is a chapter in the manuscript."}</p>
               </div>
+              {isArrivalFilm ? <div className="mt-5 grid max-w-2xl grid-cols-3 gap-2 sm:gap-3">
+                {["12 civilisational relays", "5 webs", "One planetary engine"].map((stat) => <div key={stat} className="border border-[#e2c78a]/35 bg-[#030812]/70 px-2 py-2 text-center backdrop-blur-sm"><p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#e2c78a]">{stat}</p></div>)}
+              </div> : null}
             </div>
-            <span className="shrink-0 rounded-full border border-[#e2c78a]/30 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#d7c9a7]/75">Source film</span>
           </div>
-          <div className="relative bg-black">
-            <video key={selectedFilm.src} className="aspect-video w-full object-cover" src={selectedFilm.src} autoPlay muted loop playsInline controls preload="metadata" aria-label={`${selectedFilm.label} exhibition film`} />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-4 pt-12 sm:px-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#e2c78a]">An Infrastructure Odyssey</p>
-              <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#f4e8c9]/85">Enter the designed exhibition first. The planetary zero opens into a sequence of distinct relay environments.</p>
-            </div>
+          <div className="border-t border-[#e2c78a]/20 bg-[#061120] px-4 py-3 sm:px-6">
+            <div className="flex items-center gap-2"><Film className="h-4 w-4 shrink-0 text-[#e2c78a]" /><p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#e2c78a]/75">The authored film sequence</p><span className="ml-auto rounded-full border border-[#e2c78a]/30 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#d7c9a7]/75">{selectedFilm.label}</span></div>
           </div>
           <div className="border-t border-[#e2c78a]/20 bg-[#061120] p-3 sm:p-4">
             <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Exhibition film sequence">
