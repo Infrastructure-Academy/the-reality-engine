@@ -60,6 +60,14 @@ The measured 2D block plan will be generated from that register. The Excel estim
 
 The method is BIM-informed and BIM-ready rather than a claim that a full BIM authoring model already exists. The next exchange target is an openBIM/IFC-compatible spatial and asset model, with stable IDs preserved between the RDS register, plan, estimator and 3D application. Revit or another BIM authoring tool may be used later for coordinated architectural, structural and building-services development when a real site, survey and engineering brief exist. The current Three.js model is the investor-facing real-time digital twin and is not a substitute for statutory or construction documentation.
 
+## Human-centred garden and UIX test
+
+The architects’ garden test is now part of the design basis. Every visitor should feel invited before being instructed. The arrival sequence therefore moves from a deep look-back grove, through the La Menara welcome threshold, into a DAVID welcome clearing and then into the Planetary Engine garden court. The court gives the visitor a visible choice of twelve relay doors without turning the exhibition into a confusing maze.
+
+The plan marks five human conditions alongside the measured rooms: welcome, clearing, choice, pause/recovery and horizon. Green garden cues identify pause and orientation moments. Gold marks focus and relay thresholds. Red marks the recoverable guided sequence. These marks are experience criteria, not extra programmed area and do not change the 800 m² envelope.
+
+The same test must work in the first-person 3D Guided Learning Platform. A visitor must be able to see where they are, understand the next invitation, explore a Web, return to the route, pause without blocking another visitor, and recognise the forward horizon. Children, adults, wheelchair users and visitors who want a quiet route must be able to understand the same spatial language. The plan is accepted only when an unfamiliar visitor can enter, choose, recover, pass all twelve relays and reach the Fractal Connector without needing a written explanation from staff.
+
 ## Wayfinding standard adopted for EH2
 
 EH2 adopts IKEA’s behavioural wayfinding logic as a reference for the visitor route, while adapting it to a learning exhibition rather than a retail store. The reference pattern is a legible start point, a deliberate forward sequence, room-scale reveals, visible prompts at decision points, controlled opportunities to pause or branch, and a clear route to completion. The route must make it easy to pass every relay in order, while allowing a visitor to stop, explore the five Webs and return to the main sequence without becoming lost.

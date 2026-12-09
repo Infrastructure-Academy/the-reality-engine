@@ -32,9 +32,9 @@ The current public deployment is the Manus project route. No claim is made here 
 - `docs/eh2-complete-rds-register-v02.xlsx` — validated physical/content register.
 - `docs/eh2-complete-rds-register-v02.json` — machine-readable register.
 - `docs/eh2-small-hk-exhibition-design-brief.md` — compact Hong Kong design basis, BIM handoff and wayfinding standard.
-- `docs/eh2-master-wayfinding-plan-v05.svg` — editable 2D plan source.
-- `docs/eh2-master-wayfinding-plan-v05.pdf` — architect-review plan.
-- `docs/eh2-master-wayfinding-plan-v05.png` — visual plan proof.
+- `docs/eh2-master-wayfinding-plan-v06.svg` — current editable 2D plan source with human-centred garden/UIX criteria.
+- `docs/eh2-master-wayfinding-plan-v06.pdf` — current architect-review plan.
+- `docs/eh2-master-wayfinding-plan-v06.png` — current visual plan proof.
 - `docs/eh2-pillar-to-web-branch-plan-v01.svg` — pillar-door to relay room to five Web branches proof.
 - `docs/eh2-pillar-to-web-branch-plan-v01.png` — visual operational proof.
 - `docs/eh2-maplewood-proposal-inspection-v01.md` — inspection record for the supplied Maplewood proposal.
@@ -58,6 +58,8 @@ The current visitor route is:
 
 EH2 adopts IKEA’s behavioural wayfinding logic as a reference, not as a copied retail maze. The reference pattern is a legible start point, deliberate forward sequence, room-scale reveals, visible prompts at decisions, opportunities to pause or branch, and a recoverable route to completion.
 
+The architects’ garden test is part of the current plan. The arrival should feel inviting before it becomes instructional. The plan therefore makes welcome, clearing, choice, pause/recovery and a visible completion horizon explicit. Green cues mark pause/orientation moments, gold marks focus/relay thresholds and red marks the recoverable guided sequence. These are experience markers, not additional programmed area.
+
 EH2 adds museum and accessibility requirements: consistent room naming, information at decision points, visible facilities, accessible alternatives, emergency-route coordination, a single understandable route through all relays and complete start-to-finish testing by an unfamiliar visitor. The plan and Three.js route must use the same waypoint, threshold, room and pillar-door IDs.
 
 Sources:
@@ -75,7 +77,7 @@ Fire is the first content-complete worked example. The register must not be desc
 
 ## Design and construction status
 
-The plan is a measured concept-level property-development/block-plan basis. It is not a construction-ready survey, statutory submission, final IFC/Revit model, lease plan, cadastral survey, fire strategy, MEP design or final cost plan.
+The plan is a measured concept-level property-development/block-plan basis. The current visual revision is v0.6 and includes the human-centred garden/UIX test. It is not a construction-ready survey, statutory submission, final IFC/Revit model, lease plan, cadastral survey, fire strategy, MEP design or final cost plan.
 
 Before architect pricing or physical construction decisions, coordinate the plan and RDS against an actual site survey, landlord constraints, Hong Kong statutory requirements, door widths, accessible clearances, tactile/visual signs, emergency egress, fire engineering, structural loading, acoustic treatment, lighting, power/data, ventilation and equipment loads.
 
@@ -95,10 +97,10 @@ ManusAI will preserve the owner’s authored source record, maintain explicit pr
 
 ## Persistent CDN copies
 
-The hand-forward README and the current architect plan are also stored outside the working tree:
+The hand-forward README, current design basis and v0.6 architect plan are also stored outside the working tree:
 
-- README: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/koShfNIAULpaouMu.md
-- Design basis: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/vrVoZhpYnlyVraPP.md
-- Plan PDF: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/VZmnWqKqruZltSmS.pdf
-- Plan PNG: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/lYhPerppMgiJNSzS.png
-- Plan SVG: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/cWnctNGZmExUXpdJ.svg
+- README: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/JyHjxLIZomCBpWNM.md
+- Design basis: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/fQmOVXDvXiEfLHLb.md
+- Plan PDF: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/ItkxWUSNtNNJrMQC.pdf
+- Plan PNG: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/nBNptEIwYzgjifiA.png
+- Plan SVG: https://files.manuscdn.com/user_upload_by_module/session_file/310419663030220481/fkIUIMhLxRfYVobt.svg
