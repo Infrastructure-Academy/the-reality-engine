@@ -137,7 +137,10 @@ export function davidSpeak(text: string, options?: {
   const voices = window.speechSynthesis.getVoices();
   const voice = getVoice();
   const englishReady = voices.length === 0 || voices.some((item) => item.lang.toLowerCase().startsWith("en"));
-  if (!englishReady || !isEnglishVoice(voice)) return;
+  // iOS can return an empty list before its system voices finish loading.
+  // In that state, let Safari use the requested English locale. Once voices
+  // are available, reject the call unless the selected voice is English.
+  if (!englishReady || (voices.length > 0 && !isEnglishVoice(voice))) return;
 
   const utterance = new SpeechSynthesisUtterance(safeText);
   if (voice && isEnglishVoice(voice)) utterance.voice = voice;
