@@ -105,10 +105,10 @@ export function ImmersiveOpening() {
               onClick={toggleVoice}
               disabled={!isSpeechAvailable()}
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-amber-300/25 px-3 py-2 tracking-[0.12em] text-amber-200 transition hover:border-amber-200/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 disabled:opacity-40"
-              aria-label={voiceOn ? "Turn DAVID voice off" : "Turn DAVID voice on"}
+              aria-label={voiceOn ? "Turn DAVID voice off" : "Hear DAVID"}
             >
               {voiceOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-              DAVID {voiceOn ? "VOICE ON" : "VOICE"}
+              {voiceOn ? "DAVID VOICE ON" : "HEAR DAVID"}
             </button>
           </div>
 
