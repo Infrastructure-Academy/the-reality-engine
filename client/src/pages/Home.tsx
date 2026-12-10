@@ -73,26 +73,31 @@ function RelayCollectionTracker() {
           </span>
         </div>
 
-        {/* 6x2 Relay Grid */}
-        <div className="grid grid-cols-6 gap-2">
+        {/* Mobile-first relay grid: 3x4 on phones, 4x3 on small tablets, 6x2 on desktop. */}
+        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-2 md:grid-cols-6">
           {RELAYS.map((relay, idx) => {
             const collected = collection.has(idx);
             const relayName = t(`relay.${relay.name.toLowerCase().replace(/ /g, '')}`) || relay.name;
             return (
-              <Link key={idx} href={`/explore/${relay.number}`} className="block min-w-0">
+              <Link
+                key={idx}
+                href={`/explore/${relay.number}`}
+                className="block min-w-0 touch-manipulation"
+                aria-label={`Open Relay ${relay.number}: ${relayName}`}
+              >
                 <div
-                  className={`aspect-square rounded-lg border flex flex-col items-center justify-center transition-all hover:-translate-y-0.5 hover:border-amber-400/70 hover:bg-amber-500/10 focus-within:ring-2 focus-within:ring-amber-300/70 ${
+                  className={`aspect-square min-h-20 rounded-lg border flex flex-col items-center justify-center transition-all active:scale-[0.97] hover:-translate-y-0.5 hover:border-amber-400/70 hover:bg-amber-500/10 focus-visible:ring-2 focus-visible:ring-amber-300/70 sm:min-h-0 ${
                     collected
                       ? "border-amber-500/40 bg-amber-500/10"
                       : "border-border/35 bg-card/10"
                   }`}
                   title={`${relay.emoji} ${relayName} — ${collected ? t("collection.collected") : t("collection.notYet")}. Tap to enter Relay ${relay.number}.`}
                 >
-                  <span className={`text-base md:text-lg ${collected ? "" : "grayscale opacity-75"}`}>
+                  <span className={`text-lg md:text-lg ${collected ? "" : "grayscale opacity-75"}`}>
                     {relay.emoji}
                   </span>
                   <span
-                    className={`text-[7px] md:text-[8px] font-mono leading-none mt-0.5 ${
+                    className={`mt-1 text-[9px] font-mono leading-none md:text-[8px] ${
                       collected ? "text-amber-300/90" : "text-muted-foreground/80"
                     }`}
                   >
