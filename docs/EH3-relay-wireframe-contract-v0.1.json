@@ -1,0 +1,86 @@
+{
+  "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+  "room_dimensions_m": {
+    "width": 15.0,
+    "depth": 15.0
+  },
+  "gate": {
+    "portal_id": "Pxx",
+    "threshold_id": "TH-Pxx",
+    "card_relation": "calling card mounted above gate"
+  },
+  "room_id": "Rxx-HALL",
+  "branches": [
+    {
+      "id": "W1",
+      "label": "Physical",
+      "levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    },
+    {
+      "id": "W2",
+      "label": "Biological",
+      "levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    },
+    {
+      "id": "W3",
+      "label": "Digital",
+      "levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    },
+    {
+      "id": "W4",
+      "label": "Social",
+      "levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    },
+    {
+      "id": "W5",
+      "label": "Consciousness",
+      "levels": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    }
+  ],
+  "route": [
+    "arrival",
+    "calling-card-look",
+    "cross-threshold",
+    "explore-W1-W5",
+    "return-or-forward"
+  ],
+  "render_components": [
+    "room-shell",
+    "gate-card-assembly",
+    "branch-bands",
+    "station-nodes",
+    "interpretation-host",
+    "visitor-camera-zone"
+  ],
+  "coordinate_status": "conceptual module coordinates; convert to project coordinates after plan acceptance"
+}

@@ -1,0 +1,7 @@
+room_id,category,area_m2,count,basis
+Rxx-HALL,Relay rooms,576,12,12 rooms × 48 m²
+CIR-01,Selection court,256,1,16 m × 16 m
+ARR-01,Arrival threshold,36,1,6 m × 6 m
+EXT-01,External entry vestibule,24,1,4 m × 6 m
+RES-01,Residual envelope / wall / service allowance,388,1,"1,280 m² gross less programmed rooms and court"
+TOTAL,Gross envelope,1280,1,32 m × 40 m

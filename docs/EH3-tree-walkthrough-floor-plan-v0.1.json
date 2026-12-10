@@ -1,0 +1,68 @@
+{
+  "project": "An Infrastructure Odyssey",
+  "platform": "reality engine TRE Guided Learning Platform",
+  "status": "EH3 spatial implementation contract v0.1",
+  "units": "m",
+  "coordinateSystem": {
+    "x": "east-positive",
+    "y": "north-positive",
+    "z": "vertical-positive",
+    "groundZ": 0,
+    "cameraEyeHeight": 1.65,
+    "envelope": { "width": 86, "depth": 54 },
+    "arrivalClockPosition": "6 o'clock",
+    "host": [0, 0, 2.4],
+    "relayRingRadius": 18
+  },
+  "zones": [
+    { "id": "EXT-01", "type": "arrival", "center": [0, -25, 0], "size": [10, 7] },
+    { "id": "GATE-01", "type": "twin-arch-gate", "center": [0, -20, 0], "size": [12, 5] },
+    { "id": "TH-ARR-01", "type": "threshold", "center": [0, -17.5, 1.65], "size": [8, 2, 3] },
+    { "id": "CIR-01", "type": "planetary-engine-zero-court", "center": [0, 0, 0], "radius": 12 },
+    { "id": "HOST-01", "type": "planetary-host", "center": [0, 0, 2.4], "radius": 2.5 },
+    { "id": "TH-R02", "type": "tree-threshold", "center": [15.59, 9, 1.65], "size": [4, 2, 3] },
+    { "id": "R02-HALL", "type": "tree-hall", "center": [20.5, 13.5, 0], "size": [14, 16] },
+    { "id": "TREE-HUB", "type": "tree-web-hub", "center": [20.5, 13.5, 1.65], "radius": 2 }
+  ],
+  "relayDoors": [
+    { "relay": "01", "name": "Fire", "clock": "1 o'clock", "position": [9, 15.59, 0] },
+    { "relay": "02", "name": "Tree", "clock": "2 o'clock", "position": [15.59, 9, 0] },
+    { "relay": "03", "name": "River", "clock": "3 o'clock", "position": [18, 0, 0] },
+    { "relay": "04", "name": "Horse", "clock": "4 o'clock", "position": [15.59, -9, 0] },
+    { "relay": "05", "name": "Roads", "clock": "5 o'clock", "position": [9, -15.59, 0] },
+    { "relay": "06", "name": "Ships", "clock": "6 o'clock", "position": [0, -18, 0] },
+    { "relay": "07", "name": "Loom", "clock": "7 o'clock", "position": [-9, -15.59, 0] },
+    { "relay": "08", "name": "Rail", "clock": "8 o'clock", "position": [-15.59, -9, 0] },
+    { "relay": "09", "name": "Engine", "clock": "9 o'clock", "position": [-18, 0, 0] },
+    { "relay": "10", "name": "AAA Triad", "clock": "10 o'clock", "position": [-15.59, 9, 0] },
+    { "relay": "11", "name": "Orbit", "clock": "11 o'clock", "position": [-9, 15.59, 0] },
+    { "relay": "12", "name": "Human Nodes", "clock": "12 o'clock", "position": [0, 18, 0] }
+  ],
+  "treeWebs": [
+    { "id": "W1", "name": "Physical", "entry": [20.5, 10, 1.65], "stations": [[19, 10, 1.65], [20.5, 10, 1.65], [22, 10, 1.65]] },
+    { "id": "W2", "name": "Biological", "entry": [24, 12, 1.65], "stations": [[24, 11, 1.65], [24, 12, 1.65], [24, 13, 1.65]] },
+    { "id": "W3", "name": "Digital", "entry": [24, 16, 1.65], "stations": [[23, 15, 1.65], [24, 16, 1.65], [23, 17, 1.65]] },
+    { "id": "W4", "name": "Social", "entry": [20.5, 17, 1.65], "stations": [[19, 17, 1.65], [20.5, 17, 1.65], [22, 17, 1.65]] },
+    { "id": "W5", "name": "Consciousness", "entry": [17, 14, 1.65], "stations": [[17, 13, 1.65], [17, 14, 1.65], [17, 15, 1.65]] }
+  ],
+  "cameraPath": [
+    { "id": "P00", "state": "ARRIVAL_EXT01", "position": [0, -28, 1.65], "lookAt": [0, -18, 2.4] },
+    { "id": "P01", "state": "ARRIVAL_EXT01", "position": [0, -23, 1.65], "lookAt": [0, -18, 2.4] },
+    { "id": "P02", "state": "ARRIVAL_EXT01", "position": [0, -17.5, 1.65], "lookAt": [0, -8, 2.4], "trigger": "TH-ARR-01" },
+    { "id": "P03", "state": "ZERO_COURT", "position": [0, -11, 1.65], "lookAt": [0, 0, 2.4] },
+    { "id": "P04", "state": "ZERO_COURT", "position": [0, -5, 1.65], "lookAt": [0, 0, 2.4] },
+    { "id": "P05", "state": "ZERO_COURT", "position": [5.5, 2.5, 1.65], "lookAt": [15.59, 9, 2.2] },
+    { "id": "P06", "state": "TREE_THRESHOLD", "position": [11.5, 6.5, 1.65], "lookAt": [15.59, 9, 2.5] },
+    { "id": "P07", "state": "TREE_THRESHOLD", "position": [14, 7.8, 1.65], "lookAt": [15.59, 9, 3.8], "interaction": "inspect-tree-card" },
+    { "id": "P08", "state": "TREE_THRESHOLD", "position": [15.59, 10.8, 1.65], "lookAt": [20.5, 13.5, 2.2], "trigger": "TH-R02" },
+    { "id": "P09", "state": "TREE_HALL", "position": [18, 12, 1.65], "lookAt": [20.5, 13.5, 2.2] },
+    { "id": "P10", "state": "TREE_HALL", "position": [20.5, 13.5, 1.65], "lookAt": [20.5, 13.5, 2.2], "interaction": "select-tree-web" },
+    { "id": "P11", "state": "TREE_WEB", "web": "Physical", "position": [20.5, 10.8, 1.65], "lookAt": [20.5, 10, 1.65] },
+    { "id": "P12", "state": "TREE_WEB", "web": "Biological", "position": [23, 12, 1.65], "lookAt": [24, 12, 1.65] },
+    { "id": "P13", "state": "TREE_WEB", "web": "Digital", "position": [23, 15.2, 1.65], "lookAt": [24, 16, 1.65] },
+    { "id": "P14", "state": "TREE_WEB", "web": "Social", "position": [20.5, 16, 1.65], "lookAt": [20.5, 17, 1.65] },
+    { "id": "P15", "state": "TREE_WEB", "web": "Consciousness", "position": [18, 14, 1.65], "lookAt": [17, 14, 1.65] }
+  ],
+  "learningLevels": ["Notice", "Explain", "Compare", "Integrate", "Decide"],
+  "persistenceFields": ["sceneState", "cameraPosition", "cameraRotation", "selectedRelay", "selectedWeb", "learningLevel", "completedRelays", "lastVisitedAt"]
+}

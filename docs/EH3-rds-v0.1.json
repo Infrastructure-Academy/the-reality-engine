@@ -1,0 +1,365 @@
+{
+  "model_id": "EH3-SPATIAL-v0.1",
+  "units": "m / m2",
+  "envelope_m": {
+    "width": 32,
+    "depth": 40,
+    "area": 1280
+  },
+  "rooms": [
+    {
+      "room_id": "R01-HALL",
+      "portal_id": "P01",
+      "threshold_id": "TH-P01",
+      "x_m": 0,
+      "y_m": 34,
+      "width_m": 8,
+      "depth_m": 6,
+      "area_m2": 48,
+      "side": "north",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R02-HALL",
+      "portal_id": "P02",
+      "threshold_id": "TH-P02",
+      "x_m": 8,
+      "y_m": 34,
+      "width_m": 8,
+      "depth_m": 6,
+      "area_m2": 48,
+      "side": "north",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R03-HALL",
+      "portal_id": "P03",
+      "threshold_id": "TH-P03",
+      "x_m": 16,
+      "y_m": 34,
+      "width_m": 8,
+      "depth_m": 6,
+      "area_m2": 48,
+      "side": "north",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R04-HALL",
+      "portal_id": "P04",
+      "threshold_id": "TH-P04",
+      "x_m": 24,
+      "y_m": 34,
+      "width_m": 8,
+      "depth_m": 6,
+      "area_m2": 48,
+      "side": "north",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R05-HALL",
+      "portal_id": "P05",
+      "threshold_id": "TH-P05",
+      "x_m": 0,
+      "y_m": 0,
+      "width_m": 8,
+      "depth_m": 6,
+      "area_m2": 48,
+      "side": "south",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R06-HALL",
+      "portal_id": "P06",
+      "threshold_id": "TH-P06",
+      "x_m": 8,
+      "y_m": 0,
+      "width_m": 8,
+      "depth_m": 6,
+      "area_m2": 48,
+      "side": "south",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R07-HALL",
+      "portal_id": "P07",
+      "threshold_id": "TH-P07",
+      "x_m": 16,
+      "y_m": 0,
+      "width_m": 8,
+      "depth_m": 6,
+      "area_m2": 48,
+      "side": "south",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R08-HALL",
+      "portal_id": "P08",
+      "threshold_id": "TH-P08",
+      "x_m": 24,
+      "y_m": 0,
+      "width_m": 8,
+      "depth_m": 6,
+      "area_m2": 48,
+      "side": "south",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R09-HALL",
+      "portal_id": "P09",
+      "threshold_id": "TH-P09",
+      "x_m": 26,
+      "y_m": 12,
+      "width_m": 6,
+      "depth_m": 8,
+      "area_m2": 48,
+      "side": "east",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R10-HALL",
+      "portal_id": "P10",
+      "threshold_id": "TH-P10",
+      "x_m": 26,
+      "y_m": 20,
+      "width_m": 6,
+      "depth_m": 8,
+      "area_m2": 48,
+      "side": "east",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R11-HALL",
+      "portal_id": "P11",
+      "threshold_id": "TH-P11",
+      "x_m": 0,
+      "y_m": 12,
+      "width_m": 6,
+      "depth_m": 8,
+      "area_m2": 48,
+      "side": "west",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R12-HALL",
+      "portal_id": "P12",
+      "threshold_id": "TH-P12",
+      "x_m": 0,
+      "y_m": 20,
+      "width_m": 6,
+      "depth_m": 8,
+      "area_m2": 48,
+      "side": "west",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "EXT-01",
+      "portal_id": null,
+      "threshold_id": "TH-EXT-01",
+      "x_m": 14,
+      "y_m": 0,
+      "width_m": 4,
+      "depth_m": 6,
+      "area_m2": 24,
+      "side": "south",
+      "web_branch_ids": [],
+      "learning_level_ids": [],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "ARR-01",
+      "portal_id": null,
+      "threshold_id": "TH-ARR-01",
+      "x_m": 13,
+      "y_m": 6,
+      "width_m": 6,
+      "depth_m": 6,
+      "area_m2": 36,
+      "side": "south",
+      "web_branch_ids": [],
+      "learning_level_ids": [],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "CIR-01",
+      "portal_id": "ZERO",
+      "threshold_id": "TH-CIR-01",
+      "x_m": 8,
+      "y_m": 12,
+      "width_m": 16,
+      "depth_m": 16,
+      "area_m2": 256,
+      "side": "central",
+      "web_branch_ids": [],
+      "learning_level_ids": [],
+      "status": "concept-coordinated"
+    }
+  ]
+}

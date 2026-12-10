@@ -1,0 +1,379 @@
+{
+  "model_id": "EH3-SPATIAL-v0.2",
+  "units": "m / m2",
+  "envelope_m": {
+    "width": 40,
+    "depth": 50,
+    "area": 2000
+  },
+  "rooms": [
+    {
+      "room_id": "R01-HALL",
+      "portal_id": "P01",
+      "threshold_id": "TH-P01",
+      "label": "FIRE",
+      "x_m": 1,
+      "y_m": 44,
+      "width_m": 5,
+      "depth_m": 5,
+      "area_m2": 25,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R02-HALL",
+      "portal_id": "P02",
+      "threshold_id": "TH-P02",
+      "label": "TREE",
+      "x_m": 7,
+      "y_m": 44,
+      "width_m": 5,
+      "depth_m": 5,
+      "area_m2": 25,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R03-HALL",
+      "portal_id": "P03",
+      "threshold_id": "TH-P03",
+      "label": "RIVER",
+      "x_m": 13,
+      "y_m": 44,
+      "width_m": 5,
+      "depth_m": 5,
+      "area_m2": 25,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R04-HALL",
+      "portal_id": "P04",
+      "threshold_id": "TH-P04",
+      "label": "HORSE",
+      "x_m": 19,
+      "y_m": 44,
+      "width_m": 5,
+      "depth_m": 5,
+      "area_m2": 25,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R05-HALL",
+      "portal_id": "P05",
+      "threshold_id": "TH-P05",
+      "label": "ROADS",
+      "x_m": 25,
+      "y_m": 44,
+      "width_m": 5,
+      "depth_m": 5,
+      "area_m2": 25,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R06-HALL",
+      "portal_id": "P06",
+      "threshold_id": "TH-P06",
+      "label": "SHIPS",
+      "x_m": 31,
+      "y_m": 44,
+      "width_m": 5,
+      "depth_m": 5,
+      "area_m2": 25,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R07-HALL",
+      "portal_id": "P07",
+      "threshold_id": "TH-P07",
+      "label": "LOOM",
+      "x_m": 1,
+      "y_m": 15,
+      "width_m": 5,
+      "depth_m": 6,
+      "area_m2": 30,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R08-HALL",
+      "portal_id": "P08",
+      "threshold_id": "TH-P08",
+      "label": "RAIL",
+      "x_m": 1,
+      "y_m": 22,
+      "width_m": 5,
+      "depth_m": 6,
+      "area_m2": 30,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R09-HALL",
+      "portal_id": "P09",
+      "threshold_id": "TH-P09",
+      "label": "ENGINE",
+      "x_m": 1,
+      "y_m": 29,
+      "width_m": 5,
+      "depth_m": 6,
+      "area_m2": 30,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R10-HALL",
+      "portal_id": "P10",
+      "threshold_id": "TH-P10",
+      "label": "AAA TRIAD",
+      "x_m": 34,
+      "y_m": 15,
+      "width_m": 5,
+      "depth_m": 6,
+      "area_m2": 30,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R11-HALL",
+      "portal_id": "P11",
+      "threshold_id": "TH-P11",
+      "label": "ORBIT",
+      "x_m": 34,
+      "y_m": 22,
+      "width_m": 5,
+      "depth_m": 6,
+      "area_m2": 30,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "R12-HALL",
+      "portal_id": "P12",
+      "threshold_id": "TH-P12",
+      "label": "HUMAN NODES",
+      "x_m": 34,
+      "y_m": 29,
+      "width_m": 5,
+      "depth_m": 6,
+      "area_m2": 30,
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "learning_level_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "EXT-01",
+      "threshold_id": "TH-EXT-01",
+      "label": "External arrival",
+      "x_m": 16,
+      "y_m": 0,
+      "width_m": 8,
+      "depth_m": 5,
+      "area_m2": 40,
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "ARR-01",
+      "threshold_id": "TH-ARR-01",
+      "label": "Arrival threshold",
+      "x_m": 16,
+      "y_m": 5,
+      "width_m": 8,
+      "depth_m": 5,
+      "area_m2": 40,
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "CIR-01",
+      "portal_id": "ZERO",
+      "threshold_id": "TH-CIR-01",
+      "label": "Selection court / Planetary Engine Zero",
+      "x_m": 11,
+      "y_m": 16,
+      "width_m": 18,
+      "depth_m": 18,
+      "area_m2": 324,
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "FIELD-01",
+      "threshold_id": "TH-FIELD-01",
+      "label": "Shared 12\u00d75 matrix field",
+      "x_m": 11,
+      "y_m": 34,
+      "width_m": 18,
+      "depth_m": 6,
+      "area_m2": 108,
+      "status": "concept-coordinated"
+    },
+    {
+      "room_id": "CONV-01",
+      "threshold_id": "TH-CONV-01",
+      "label": "Return and completion",
+      "x_m": 11,
+      "y_m": 5,
+      "width_m": 18,
+      "depth_m": 6,
+      "area_m2": 108,
+      "status": "concept-coordinated"
+    }
+  ]
+}

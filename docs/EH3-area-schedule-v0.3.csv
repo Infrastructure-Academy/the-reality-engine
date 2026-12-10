@@ -1,0 +1,8 @@
+room_id,category,area_sqft,area_m2,count,basis
+EXT-01,Entrance portal,5000,464.52,1,"Maple Wood programme baseline, HK concept allowance"
+Rxx-HALL,Relay halls,30000,2787.1,12,"12 × 2,500 sqft"
+CIR-01,Planetary Engine / Zero selection court,5000,464.52,1,central host / selection chamber
+FIELD-01,Big Data Wall / shared matrix,3000,278.71,1,12 × 5 Web interpretation
+UPLOAD-01,Upload room / convergence,2000,185.81,1,haptic / digital convergence
+CAFE-01,Gift shop and café / completion,5000,464.52,1,public completion / reflection
+TOTAL,Gross programme,50000,4645.15,1,programme baseline adapted for EH3 HK review

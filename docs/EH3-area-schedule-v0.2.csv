@@ -1,0 +1,9 @@
+room_id,category,area_m2,count,basis
+Rxx-HALL,Relay halls,360,12,6 north × 30 m² + 6 side × 30 m²
+CIR-01,Selection court,324,1,18 m × 18 m
+FIELD-01,Shared matrix field,108,1,18 m × 6 m
+CONV-01,Return / completion,108,1,18 m × 6 m
+ARR-01,Arrival threshold,40,1,8 m × 5 m
+EXT-01,External arrival,40,1,8 m × 5 m
+RES-01,Residual circulation / service allowance,1020,1,"2,000 m² gross less programmed rooms and zones"
+TOTAL,Gross envelope,2000,1,40 m × 50 m

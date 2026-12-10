@@ -1,0 +1,125 @@
+{
+  "register_id": "EH3-REALM-INSTANTIATIONS-v0.1",
+  "instances": [
+    {
+      "portal_id": "P01",
+      "threshold_id": "TH-P01",
+      "room_id": "R01-HALL",
+      "realm": "FIRE",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P02",
+      "threshold_id": "TH-P02",
+      "room_id": "R02-HALL",
+      "realm": "TREE",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P03",
+      "threshold_id": "TH-P03",
+      "room_id": "R03-HALL",
+      "realm": "RIVER",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P04",
+      "threshold_id": "TH-P04",
+      "room_id": "R04-HALL",
+      "realm": "HORSE",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P05",
+      "threshold_id": "TH-P05",
+      "room_id": "R05-HALL",
+      "realm": "ROADS",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P06",
+      "threshold_id": "TH-P06",
+      "room_id": "R06-HALL",
+      "realm": "SHIPS",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P07",
+      "threshold_id": "TH-P07",
+      "room_id": "R07-HALL",
+      "realm": "LOOM",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P08",
+      "threshold_id": "TH-P08",
+      "room_id": "R08-HALL",
+      "realm": "RAIL",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P09",
+      "threshold_id": "TH-P09",
+      "room_id": "R09-HALL",
+      "realm": "ENGINE",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P10",
+      "threshold_id": "TH-P10",
+      "room_id": "R10-HALL",
+      "realm": "AAA TRIAD",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P11",
+      "threshold_id": "TH-P11",
+      "room_id": "R11-HALL",
+      "realm": "HUMAN NODES",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    },
+    {
+      "portal_id": "P12",
+      "threshold_id": "TH-P12",
+      "room_id": "R12-HALL",
+      "realm": "ORBIT",
+      "module_id": "EH3-RELAY-REALM-WIREFRAME-v0.1",
+      "card_above_gate": true,
+      "web_branches": "W1-W5",
+      "levels": "L1-L5"
+    }
+  ]
+}

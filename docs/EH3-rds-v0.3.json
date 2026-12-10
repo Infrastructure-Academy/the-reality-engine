@@ -1,0 +1,240 @@
+{
+  "model_id": "EH3-HK-PROGRAMME-v0.3",
+  "units": "sqft / m2",
+  "gross_programme_sqft": 50000,
+  "gross_programme_m2": 4645.15,
+  "rooms": [
+    {
+      "room_id": "R01-HALL",
+      "portal_id": "P01",
+      "threshold_id": "TH-P01",
+      "label": "FIRE",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-upper",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R02-HALL",
+      "portal_id": "P02",
+      "threshold_id": "TH-P02",
+      "label": "TREE",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-upper",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R03-HALL",
+      "portal_id": "P03",
+      "threshold_id": "TH-P03",
+      "label": "RIVER",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-upper",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R04-HALL",
+      "portal_id": "P04",
+      "threshold_id": "TH-P04",
+      "label": "HORSE",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-upper",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R05-HALL",
+      "portal_id": "P05",
+      "threshold_id": "TH-P05",
+      "label": "ROADS",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-upper",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R06-HALL",
+      "portal_id": "P06",
+      "threshold_id": "TH-P06",
+      "label": "SHIPS",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-upper",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R07-HALL",
+      "portal_id": "P07",
+      "threshold_id": "TH-P07",
+      "label": "LOOM",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-lower",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R08-HALL",
+      "portal_id": "P08",
+      "threshold_id": "TH-P08",
+      "label": "RAIL",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-lower",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R09-HALL",
+      "portal_id": "P09",
+      "threshold_id": "TH-P09",
+      "label": "ENGINE",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-lower",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R10-HALL",
+      "portal_id": "P10",
+      "threshold_id": "TH-P10",
+      "label": "AAA TRIAD",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-lower",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R11-HALL",
+      "portal_id": "P11",
+      "threshold_id": "TH-P11",
+      "label": "HUMAN NODES",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-lower",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "R12-HALL",
+      "portal_id": "P12",
+      "threshold_id": "TH-P12",
+      "label": "ORBIT",
+      "area_sqft": 2500,
+      "area_m2": 232.26,
+      "zone": "relay-bank-lower",
+      "web_branch_ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "room_id": "EXT-01",
+      "label": "Entrance portal",
+      "area_sqft": 5000,
+      "area_m2": 464.52,
+      "zone": "support-programme",
+      "web_branch_ids": []
+    },
+    {
+      "room_id": "CIR-01",
+      "label": "Planetary Engine / Zero selection court",
+      "area_sqft": 5000,
+      "area_m2": 464.52,
+      "zone": "support-programme",
+      "web_branch_ids": []
+    },
+    {
+      "room_id": "FIELD-01",
+      "label": "Big Data Wall / shared matrix",
+      "area_sqft": 3000,
+      "area_m2": 278.71,
+      "zone": "support-programme",
+      "web_branch_ids": []
+    },
+    {
+      "room_id": "UPLOAD-01",
+      "label": "Upload room / convergence",
+      "area_sqft": 2000,
+      "area_m2": 185.81,
+      "zone": "support-programme",
+      "web_branch_ids": []
+    },
+    {
+      "room_id": "CAFE-01",
+      "label": "Gift shop and caf\u00e9 / completion",
+      "area_sqft": 5000,
+      "area_m2": 464.52,
+      "zone": "support-programme",
+      "web_branch_ids": []
+    }
+  ]
+}
