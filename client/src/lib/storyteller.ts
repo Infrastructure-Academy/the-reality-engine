@@ -11,6 +11,7 @@ import {
   type StoryPassage,
   type VoiceLike,
 } from "@/lib/storyLocale";
+import { isEnglishVoice, safeSpeechText } from "@/lib/speechSafety";
 
 export type StoryPhase = "idle" | "speaking" | "paused";
 
@@ -107,13 +108,18 @@ export class StorytellerEngine {
       return;
     }
     const passage = passages[index];
+    const safeText = safeSpeechText(passage.text);
+    if (!safeText) {
+      this.speakIndex(index + 1);
+      return;
+    }
     this.index = index;
     const generation = ++this.generation;
     const prosody = storytellerProsody(passage.locale);
     const voice = pickStorytellerVoice(this.synth.getVoices(), passage.locale);
     const utterance: StoryUtterance = {
-      text: passage.text,
-      lang: passage.lang,
+      text: safeText,
+      lang: passage.locale === "en" ? "en-GB" : passage.lang,
       rate: prosody.rate,
       pitch: prosody.pitch,
       voice,
@@ -187,7 +193,7 @@ export function browserStorySynth(): StorySynth | null {
       if (lang.toLowerCase().startsWith("en") && voices.length > 0) {
         const english = voices.find((voice) => voice.lang.toLowerCase().startsWith("en"));
         if (!english) return;
-        if (spoken.voice && !spoken.voice.lang.toLowerCase().startsWith("en")) return;
+        if (spoken.voice && !isEnglishVoice(spoken.voice)) return;
         if (!spoken.voice) {
           const british = voices.some((voice) => voice.lang.toLowerCase().startsWith("en-gb"));
           lang = british ? "en-GB" : english.lang;

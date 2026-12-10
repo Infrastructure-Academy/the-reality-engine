@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef } from "react";
 import type { StoryPlayHandle } from "@/components/StoryPlayBar";
 import { hallStoryGeneration, pauseHallStoryIfStale } from "@/lib/hallStory";
 import { declareStoryPlayback, relayCardVoiceUrl } from "@/lib/storyAudio";
+import { speakPlate, stopPlateSpeech } from "@/lib/plateSpeech";
+import { INVENTIONS } from "@shared/inventions";
 
 /**
  * Sonia story for halls 2–12.
@@ -59,6 +61,17 @@ export function useHallStory(active: boolean, audioUrl: string | null) {
   const playCard = useCallback((relayNumber: number, name: string) => {
     const card = cardRef.current;
     const url = relayCardVoiceUrl(relayNumber, name);
+    const invention = INVENTIONS[relayNumber]?.find((item) => item.name === name);
+    // The legacy card files contain spoken SSML metadata before the narration.
+    // Prefer authored prose through the central English speech gate.
+    if (invention) {
+      stopPlateSpeech();
+      storyRef.current?.pauseForCard();
+      speakPlate(`${invention.name}. ${invention.description} Date: ${invention.date}.`, {
+        onEnd: () => storyRef.current?.resumeIfHeld(),
+      });
+      return;
+    }
     if (!card || !url) return;
     declareStoryPlayback();
     storyRef.current?.pauseForCard();

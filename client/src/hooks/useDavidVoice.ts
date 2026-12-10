@@ -7,6 +7,7 @@
  */
 
 import { storytellerOwnsSpeech } from "@/lib/storyteller";
+import { isEnglishVoice, safeSpeechText } from "@/lib/speechSafety";
 
 // ─── Global Voice State ───
 const VOICE_KEY = "tre_voice_enabled";
@@ -124,6 +125,8 @@ export function davidSpeak(text: string, options?: {
   volume?: number;
   onEnd?: () => void;
 }) {
+  const safeText = safeSpeechText(text);
+  if (!safeText) return;
   if (!isVoiceEnabled()) return;
   if (storytellerOwnsSpeech()) return;
   if (typeof window === "undefined" || !window.speechSynthesis) return;
@@ -134,10 +137,10 @@ export function davidSpeak(text: string, options?: {
   const voices = window.speechSynthesis.getVoices();
   const voice = getVoice();
   const englishReady = voices.length === 0 || voices.some((item) => item.lang.toLowerCase().startsWith("en"));
-  if (!englishReady || (voice && !voice.lang.toLowerCase().startsWith("en"))) return;
+  if (!englishReady || !isEnglishVoice(voice)) return;
 
-  const utterance = new SpeechSynthesisUtterance(text);
-  if (voice && voice.lang.toLowerCase().startsWith("en")) utterance.voice = voice;
+  const utterance = new SpeechSynthesisUtterance(safeText);
+  if (voice && isEnglishVoice(voice)) utterance.voice = voice;
 
   // DAVID voice profile: measured, warm and human. Keep pitch away from the
   // low synthetic range that makes iPhone speech resemble a robotic assistant.

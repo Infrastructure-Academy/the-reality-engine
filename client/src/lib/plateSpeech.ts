@@ -8,6 +8,8 @@
  * separate DAVID voice switch.
  */
 
+import { isEnglishVoice, safeSpeechText } from "@/lib/speechSafety";
+
 let keepAlive: ReturnType<typeof setInterval> | null = null;
 
 function clearKeepAlive() {
@@ -31,8 +33,9 @@ export function plateSpeechAvailable(): boolean {
 }
 
 /** Speak a plate line. Pass queue when a sentence is already in the session. */
-export function speakPlate(text: string, options?: { queue?: boolean }): boolean {
-  if (!plateSpeechAvailable() || !text.trim()) return false;
+export function speakPlate(text: string, options?: { queue?: boolean; onEnd?: () => void }): boolean {
+  const safeText = safeSpeechText(text);
+  if (!plateSpeechAvailable() || !safeText) return false;
   const synth = window.speechSynthesis;
   const idle = !synth.speaking && !synth.pending;
   if (!options?.queue && !idle) synth.cancel();
@@ -40,14 +43,17 @@ export function speakPlate(text: string, options?: { queue?: boolean }): boolean
   if (voices.length > 0 && !voices.some((voice) => voice.lang.toLowerCase().startsWith("en"))) return false;
   const utterance = new SpeechSynthesisUtterance(text);
   const chosen = pickVoice(synth);
-  if (chosen.voice && !chosen.voice.lang.toLowerCase().startsWith("en")) return false;
+  if (chosen.voice && !isEnglishVoice(chosen.voice)) return false;
+  if (!chosen.voice && voices.length > 0 && !voices.some(isEnglishVoice)) return false;
   if (chosen.voice) utterance.voice = chosen.voice;
+  utterance.text = safeText;
   utterance.lang = "en-GB";
   utterance.rate = 0.92;
   utterance.pitch = 1;
   utterance.volume = 1;
   const release = () => {
     if (!synth.speaking && !synth.pending) clearKeepAlive();
+    options?.onEnd?.();
   };
   utterance.onend = release;
   utterance.onerror = release;
