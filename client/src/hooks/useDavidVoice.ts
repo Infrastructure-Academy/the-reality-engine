@@ -52,7 +52,8 @@ let _voicesLoaded = false;
 
 /**
  * Find the best DAVID-like voice:
- * Prefer a deep British English male voice.
+ * Prefer a warm, natural British English narrator voice. Avoid the very low
+ * pitch/system fallback combination that can sound synthetic on iOS.
  * Falls back to any English voice, then default.
  */
 function findBestVoice(): SpeechSynthesisVoice | null {
@@ -63,6 +64,10 @@ function findBestVoice(): SpeechSynthesisVoice | null {
 
   // Priority list of voice name patterns (deep, authoritative, male)
   const preferred = [
+    // Apple/iOS and macOS voices
+    /daniel/i,
+    /oliver/i,
+    /alex/i,
     // Google voices (Chrome)
     /google uk english male/i,
     /google us english/i,
@@ -71,10 +76,6 @@ function findBestVoice(): SpeechSynthesisVoice | null {
     /microsoft guy/i,
     /microsoft mark/i,
     /microsoft david/i,
-    // Apple voices (Safari)
-    /daniel/i,
-    /alex/i,
-    /oliver/i,
     // Generic English male
     /english.*male/i,
     /male.*english/i,
@@ -138,9 +139,10 @@ export function davidSpeak(text: string, options?: {
   const utterance = new SpeechSynthesisUtterance(text);
   if (voice && voice.lang.toLowerCase().startsWith("en")) utterance.voice = voice;
 
-  // DAVID voice profile: measured, authoritative, slightly deep. English only.
-  utterance.rate = options?.rate ?? 0.9;
-  utterance.pitch = options?.pitch ?? 0.85;
+  // DAVID voice profile: measured, warm and human. Keep pitch away from the
+  // low synthetic range that makes iPhone speech resemble a robotic assistant.
+  utterance.rate = Math.max(options?.rate ?? 0.94, 0.88);
+  utterance.pitch = Math.max(options?.pitch ?? 0.98, 0.95);
   utterance.volume = options?.volume ?? 0.9;
   utterance.lang = "en-GB";
 

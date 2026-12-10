@@ -77,31 +77,29 @@ function RelayCollectionTracker() {
         <div className="grid grid-cols-6 gap-2">
           {RELAYS.map((relay, idx) => {
             const collected = collection.has(idx);
+            const relayName = t(`relay.${relay.name.toLowerCase().replace(/ /g, '')}`) || relay.name;
             return (
-              <div
-                key={idx}
-                className={`aspect-square rounded-lg border flex flex-col items-center justify-center transition-all ${
-                  collected
-                    ? "border-amber-500/40 bg-amber-500/10"
-                    : "border-border/20 bg-card/10 opacity-35"
-                }`}
-                title={
-                  collected
-                    ? `${relay.emoji} ${t(`relay.${relay.name.toLowerCase().replace(/ /g, '')}`) || relay.name} — ${t("collection.collected")}`
-                    : `${relay.emoji} ${t(`relay.${relay.name.toLowerCase().replace(/ /g, '')}`) || relay.name} — ${t("collection.notYet")}`
-                }
-              >
-                <span className={`text-base md:text-lg ${collected ? "" : "grayscale"}`}>
-                  {relay.emoji}
-                </span>
-                <span
-                  className={`text-[7px] md:text-[8px] font-mono leading-none mt-0.5 ${
-                    collected ? "text-amber-300/90" : "text-muted-foreground/60"
+              <Link key={idx} href={`/explore/${relay.number}`} className="block min-w-0">
+                <div
+                  className={`aspect-square rounded-lg border flex flex-col items-center justify-center transition-all hover:-translate-y-0.5 hover:border-amber-400/70 hover:bg-amber-500/10 focus-within:ring-2 focus-within:ring-amber-300/70 ${
+                    collected
+                      ? "border-amber-500/40 bg-amber-500/10"
+                      : "border-border/35 bg-card/10"
                   }`}
+                  title={`${relay.emoji} ${relayName} — ${collected ? t("collection.collected") : t("collection.notYet")}. Tap to enter Relay ${relay.number}.`}
                 >
-                  {t(`relay.${relay.name.toLowerCase().replace(/ /g, '')}`) || relay.name}
-                </span>
-              </div>
+                  <span className={`text-base md:text-lg ${collected ? "" : "grayscale opacity-75"}`}>
+                    {relay.emoji}
+                  </span>
+                  <span
+                    className={`text-[7px] md:text-[8px] font-mono leading-none mt-0.5 ${
+                      collected ? "text-amber-300/90" : "text-muted-foreground/80"
+                    }`}
+                  >
+                    {relayName}
+                  </span>
+                </div>
+              </Link>
             );
           })}
         </div>
@@ -868,7 +866,7 @@ function GenerationsTimelineStrip() {
             const name = t(`relay.${relay.name.toLowerCase().replace(/ /g, "")}`) || relay.name;
             const subtitle = t(`relay.subtitle.${relay.number}`) || relay.subtitle;
             return (
-              <Link key={relay.number} href={`/explore?relay=${relay.number}`} className="block h-full">
+                <Link key={relay.number} href={`/explore/${relay.number}`} className="block h-full">
                 <div className={`flex min-h-11 items-center gap-2 rounded-lg border px-2 py-2 ${
                   collected ? "border-amber-400/50 bg-amber-500/10" : "border-border/40 bg-card/20"
                 }`}>
@@ -917,7 +915,7 @@ function GenerationsTimelineStrip() {
               const collected = collection.has(relay.number - 1);
               const persp = perspectiveOf(relay.number);
               return (
-                <Link key={relay.number} href={`/explore?relay=${relay.number}`}>
+                <Link key={relay.number} href={`/explore/${relay.number}`}>
                   <div className="flex flex-col items-center gap-1.5 group cursor-pointer py-2">
                     {/* Relay node */}
                     <div
