@@ -3,7 +3,7 @@ import { useParams, Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
 import { RELAYS } from "@shared/gameData";
-import { HALL_CARDS, relayNavigatorHref, stepFromRelay, unfinishedRelayFloor, v6HallClip, V6_FIRE, V6_TREE } from "@shared/exhibitionPortal";
+import { HALL_CARDS, relayNavigatorHref, stepFromRelay, unfinishedRelayFloor, V6_FIRE, V6_TREE } from "@shared/exhibitionPortal";
 import { INVENTIONS, type Invention } from "@shared/inventions";
 import { classicXpPerDiscovery, presentPlayerCopy } from "@shared/playerProgress";
 import { mergeServerDiscoveries, noteDiscovery } from "@/lib/sharedProgress";
@@ -32,6 +32,7 @@ import { beginFireBedFromGesture, pauseFireBed } from "@/lib/firePlayback";
 import { TectonFireLearnMore } from "@/components/TectonFireLearnMore";
 import { TectonTreesLearnMore } from "@/components/TectonTreesLearnMore";
 import { TreeCanopy } from "@/components/TreeCanopy";
+import { RelayICardLanding } from "@/components/RelayICardLanding";
 import { DISCOVERY_TECTON_NUMBER } from "@shared/tectonFireDeck";
 import { beginHallStoryForPath } from "@/lib/hallStory";
 import { storyAudioUrl } from "@/lib/storyAudio";
@@ -93,22 +94,6 @@ function RelayHeader({
         <ChevronRight className="w-5 h-5" />
       </Button>
     </div>
-  );
-}
-
-function IssuedHallPlate({ relayNum }: { relayNum: number }) {
-  const hall = HALL_CARDS.find((card) => card.number === relayNum);
-  if (!hall) return null;
-  const clip = v6HallClip(hall.id);
-  return (
-    <section
-      data-testid={`issued-hall-${hall.id}`}
-      className="mb-6 rounded-xl border border-amber-300/50 bg-[#120e08] px-4 py-4 shadow-[0_0_28px_rgba(252,211,77,0.12)]"
-    >
-      <h2 className="font-heading text-amber-50" style={EXHIBITION_PLATE_TYPE}>{`${hall.number} · ${hall.name}`}</h2>
-      <p className="mt-1 text-amber-50" style={EXHIBITION_PLATE_TYPE}>{`${hall.plate} · ${hall.when}`}</p>
-      {clip ? <ExhibitionClip clip={clip} testId={`explore-v6-${hall.id}`} /> : null}
-    </section>
   );
 }
 
@@ -905,6 +890,9 @@ export default function ExplorerRelay() {
           <>
             {fireDoor ? (
               <div data-testid="fire-stage" className="-mx-4 sm:-mx-6">
+                <div className="px-4 sm:px-6">
+                  <RelayICardLanding relayNum={relayNum} />
+                </div>
                 <FirePit caption={fireCaptionAt(storySeconds)} />
                 <div className="px-4 pt-3" data-testid="fire-room">
                   <EnterObjective
@@ -973,6 +961,7 @@ export default function ExplorerRelay() {
               </div>
             ) : treeDoor ? (
               <div data-testid="tree-stage" className="space-y-6">
+                <RelayICardLanding relayNum={relayNum} />
                 <div className="-mx-4 sm:-mx-6">
                   <TreeCanopy />
                 </div>
@@ -994,7 +983,7 @@ export default function ExplorerRelay() {
               </div>
             ) : (
               <div data-testid="issued-hall-stage">
-                <IssuedHallPlate relayNum={relayNum} />
+                <RelayICardLanding relayNum={relayNum} />
                 {layoutVariant === 1 && <LayoutClassic {...layoutProps} />}
                 {layoutVariant === 2 && <LayoutSplitHorizon {...layoutProps} />}
                 {layoutVariant === 3 && <LayoutMissionBriefing {...layoutProps} />}
