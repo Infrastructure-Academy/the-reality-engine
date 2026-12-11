@@ -19,6 +19,8 @@ export const KO: Record<string, string> = {
   "tab.scholar": "학자",
   "tab.board": "순위",
   "tab.exhibition": "EH1",
+  "tab.eh2": "EH2",
+  "tab.eh3": "EH3",
   "common.loading": "로딩 중...",
   "common.back": "뒤로",
   "common.cancel": "취소",

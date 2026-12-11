@@ -7,6 +7,8 @@ import { useT } from "@/contexts/LanguageContext";
 import { beginPortalTeaserFromGesture } from "@/lib/portalTeaser";
 import { PORTAL_PATH } from "@shared/exhibitionPortal";
 
+const EH3_URL = "https://realityeng-epdhlkrn.manus.space/explore/prologue";
+
 const TABS = [
   { path: "/", labelKey: "tab.home", icon: Home },
   { path: "/play/igo", labelKey: "tab.igo", icon: Layers },
@@ -16,6 +18,7 @@ const TABS = [
   { path: "/leaderboard", labelKey: "tab.board", icon: Trophy },
   { path: PORTAL_PATH, labelKey: "tab.exhibition", icon: Landmark },
   { path: "/portal/eh2-manus", labelKey: "tab.eh2", icon: Sparkles },
+  { path: EH3_URL, labelKey: "tab.eh3", icon: Library, external: true },
 ].filter((tab) => tab.labelKey !== "tab.board");
 
 export function BottomTabBar() {
@@ -79,6 +82,27 @@ export function BottomTabBar() {
 
             const isPortal = tab.path === PORTAL_PATH;
 
+            const button = (
+              <button
+                className={`flex min-w-0 w-full flex-col items-center justify-center gap-0.5 h-14 rounded-lg transition-all ${
+                  isActive
+                    ? "text-gold bg-gold/10"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Icon className={`w-5 h-5 ${isActive ? "drop-shadow-[0_0_6px_rgba(212,168,67,0.5)]" : ""}`} />
+                <span className="whitespace-nowrap text-[10px] font-medium tracking-wide">{t(tab.labelKey)}</span>
+              </button>
+            );
+
+            if (tab.external) {
+              return (
+                <a key={tab.path} href={tab.path} className="flex min-w-0 flex-1 justify-center" target="_self">
+                  {button}
+                </a>
+              );
+            }
+
             return (
               <Link
                 key={tab.path}
@@ -93,16 +117,7 @@ export function BottomTabBar() {
                     : undefined
                 }
               >
-                <button
-                  className={`flex min-w-0 w-full flex-col items-center justify-center gap-0.5 h-14 rounded-lg transition-all ${
-                    isActive
-                      ? "text-gold bg-gold/10"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <Icon className={`w-5 h-5 ${isActive ? "drop-shadow-[0_0_6px_rgba(212,168,67,0.5)]" : ""}`} />
-                  <span className="whitespace-nowrap text-[10px] font-medium tracking-wide">{t(tab.labelKey)}</span>
-                </button>
+                {button}
               </Link>
             );
           })}

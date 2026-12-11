@@ -19,6 +19,8 @@ export const ES: Record<string, string> = {
   "tab.scholar": "Erudito",
   "tab.board": "Ranking",
   "tab.exhibition": "EH1",
+  "tab.eh2": "EH2",
+  "tab.eh3": "EH3",
   "common.loading": "Cargando...",
   "common.back": "Volver",
   "common.cancel": "Cancelar",

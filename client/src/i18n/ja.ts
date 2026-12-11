@@ -19,6 +19,8 @@ export const JA: Record<string, string> = {
   "tab.scholar": "学者",
   "tab.board": "ランキング",
   "tab.exhibition": "EH1",
+  "tab.eh2": "EH2",
+  "tab.eh3": "EH3",
   "common.loading": "読み込み中...",
   "common.back": "戻る",
   "common.cancel": "キャンセル",

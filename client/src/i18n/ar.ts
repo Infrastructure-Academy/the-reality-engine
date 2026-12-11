@@ -19,6 +19,8 @@ export const AR: Record<string, string> = {
   "tab.scholar": "الباحث",
   "tab.board": "الترتيب",
   "tab.exhibition": "EH1",
+  "tab.eh2": "EH2",
+  "tab.eh3": "EH3",
   "common.loading": "جارٍ التحميل...",
   "common.back": "رجوع",
   "common.cancel": "إلغاء",

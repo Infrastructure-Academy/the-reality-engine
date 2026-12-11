@@ -19,6 +19,8 @@ export const VI: Record<string, string> = {
   "tab.scholar": "Học giả",
   "tab.board": "Bảng xếp hạng",
   "tab.exhibition": "EH1",
+  "tab.eh2": "EH2",
+  "tab.eh3": "EH3",
   "common.loading": "Đang tải...",
   "common.back": "Quay lại",
   "common.cancel": "Hủy",

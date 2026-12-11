@@ -24,6 +24,8 @@ export const ZH: Record<string, string> = {
   "tab.scholar": "学者",
   "tab.board": "排行",
   "tab.exhibition": "EH1",
+  "tab.eh2": "EH2",
+  "tab.eh3": "EH3",
 
   // ─── Common ───
   "common.loading": "加载中...",

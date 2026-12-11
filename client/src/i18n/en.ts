@@ -25,6 +25,7 @@ export const EN: Record<string, string> = {
   "tab.board": "Board",
   "tab.exhibition": "EH1",
   "tab.eh2": "EH2",
+  "tab.eh3": "EH3",
 
   // ─── Common ───
   "common.loading": "Loading...",

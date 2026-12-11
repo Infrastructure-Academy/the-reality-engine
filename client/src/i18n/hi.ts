@@ -19,6 +19,8 @@ export const HI: Record<string, string> = {
   "tab.scholar": "विद्वान",
   "tab.board": "रैंकिंग",
   "tab.exhibition": "EH1",
+  "tab.eh2": "EH2",
+  "tab.eh3": "EH3",
   "common.loading": "लोड हो रहा है...",
   "common.back": "वापस",
   "common.cancel": "रद्द करें",
