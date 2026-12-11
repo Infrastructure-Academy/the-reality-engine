@@ -11,6 +11,25 @@ import { isEnglishVoice, safeSpeechText } from "@/lib/speechSafety";
 
 // ─── Global Voice State ───
 const VOICE_KEY = "tre_voice_enabled";
+const VOICE_PROFILE_KEY = "tre_david_voice_profile";
+
+export type DavidVoiceProfileId = "technical" | "guide" | "reflective" | "experimental" | "accessibility";
+
+export type DavidVoiceProfile = {
+  id: DavidVoiceProfileId;
+  label: string;
+  purpose: string;
+  rate: number;
+  pitch: number;
+};
+
+export const DAVID_VOICE_PROFILES: readonly DavidVoiceProfile[] = [
+  { id: "technical", label: "David 1 · Technical", purpose: "Measured civil-engineering briefing", rate: 0.88, pitch: 0.98 },
+  { id: "guide", label: "David 2 · Guide", purpose: "Warm route and orientation", rate: 0.98, pitch: 1.05 },
+  { id: "reflective", label: "David 3 · Reflective", purpose: "Slower historical explanation", rate: 0.84, pitch: 1.08 },
+  { id: "experimental", label: "David 4 · Experimental", purpose: "Fast beta test voice", rate: 1.08, pitch: 1.0 },
+  { id: "accessibility", label: "David 5 · Accessibility", purpose: "Clear, slower playback", rate: 0.76, pitch: 1.1 },
+];
 
 let _voiceEnabled: boolean | null = null;
 
@@ -28,6 +47,26 @@ function isVoiceEnabled(): boolean {
 
 export function getVoiceEnabled(): boolean {
   return isVoiceEnabled();
+}
+
+function readVoiceProfile(): DavidVoiceProfileId {
+  if (typeof localStorage === "undefined") return "technical";
+  const stored = localStorage.getItem(VOICE_PROFILE_KEY) as DavidVoiceProfileId | null;
+  return DAVID_VOICE_PROFILES.some((profile) => profile.id === stored) ? stored! : "technical";
+}
+
+export function getVoiceProfile(): DavidVoiceProfileId {
+  return readVoiceProfile();
+}
+
+export function getVoiceProfileDefinition(id = readVoiceProfile()): DavidVoiceProfile {
+  return DAVID_VOICE_PROFILES.find((profile) => profile.id === id) ?? DAVID_VOICE_PROFILES[0];
+}
+
+export function setVoiceProfile(profile: DavidVoiceProfileId) {
+  const next = DAVID_VOICE_PROFILES.some((item) => item.id === profile) ? profile : "technical";
+  if (typeof localStorage !== "undefined") localStorage.setItem(VOICE_PROFILE_KEY, next);
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("tre-voice-profile-change", { detail: next }));
 }
 
 export function setVoiceEnabled(enabled: boolean) {
@@ -145,10 +184,12 @@ export function davidSpeak(text: string, options?: {
   const utterance = new SpeechSynthesisUtterance(safeText);
   if (voice && isEnglishVoice(voice)) utterance.voice = voice;
 
-  // DAVID voice profile: measured, warm and human. Keep pitch away from the
-  // low synthetic range that makes iPhone speech resemble a robotic assistant.
-  utterance.rate = Math.max(options?.rate ?? 0.94, 0.88);
-  utterance.pitch = Math.max(options?.pitch ?? 0.98, 0.95);
+  const profile = getVoiceProfileDefinition();
+
+  // Profiles are an explicit beta parameter of the same DAVID avatar. Keep
+  // pitch away from the low synthetic range that can sound robotic on iPhone.
+  utterance.rate = Math.max(options?.rate ?? profile.rate, 0.72);
+  utterance.pitch = Math.max(options?.pitch ?? profile.pitch, 0.95);
   utterance.volume = options?.volume ?? 0.9;
   utterance.lang = "en-GB";
 

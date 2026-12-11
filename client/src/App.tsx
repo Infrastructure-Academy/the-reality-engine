@@ -36,6 +36,7 @@ import ManusExhibition from "./pages/ManusExhibition";
 // iPhone Safari and leave a dark shell, so this face loads with the app.
 import IGOUmbrella from "./pages/IGOUmbrella";
 import EH3Standalone from "./pages/EH3Standalone";
+import EH3CollateralReel from "./pages/EH3CollateralReel";
 
 // ─── Lazy loaded (heavy pages, code-split) ───
 const FlightDeck = lazy(() => import("./pages/FlightDeck"));
@@ -116,6 +117,7 @@ function QuestRoutes() {
       <Switch>
         <Route path={"/"} component={Home} />
         <Route path={"/eh3"} component={EH3Standalone} />
+        <Route path={"/eh3/collateral"} component={EH3CollateralReel} />
         <Route path={"/explore"}>{() => <CaptureDoor page={ExplorerSelect} />}</Route>
         <Route path={"/explore/prologue"} component={Prologue} />
         <Route path={"/explore/spinner"}>{() => <CaptureDoor page={RelaySpinner} />}</Route>
