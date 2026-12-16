@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1900" viewBox="0 0 1400 1900">
+<rect width="1400" height="1900" fill="#071326"/>
+<style>
+.t{font-family:Arial,sans-serif;fill:#f5d98b}.w{fill:#fff}.line{stroke:#d8b45a;stroke-width:4;fill:none}.thin{stroke:#d8b45a;stroke-width:2;fill:none}.room{fill:#102746;stroke:#d8b45a;stroke-width:3}.support{fill:#132f4d;stroke:#d8b45a;stroke-width:3}.gold{fill:#d8b45a}.small{font-size:18px}.med{font-size:25px}.big{font-size:45px;font-weight:700}.bold{font-weight:700}
+</style>
+<rect x="35" y="35" width="1330" height="1830" rx="8" fill="none" stroke="#d8b45a" stroke-width="5"/>
+<text x="700" y="105" text-anchor="middle" class="t big">EXHIBITION GUIDE MAP</text>
+<text x="700" y="150" text-anchor="middle" class="t med">BLOCK A ARRIVAL + BLOCK B 12+1 RELAYS</text>
+<text x="700" y="188" text-anchor="middle" class="w small">EH3 · An Infrastructure Odyssey · labelled curved horseshoe plan · v0.6</text>
+
+<!-- horseshoe outer and inner arcs -->
+<path d="M150 1030 A550 550 0 0 1 1250 1030 L1250 1420 L150 1420 Z" class="line"/>
+<path d="M265 1030 A435 435 0 0 1 1135 1030 L1135 1190 L265 1190 Z" class="line"/>
+<path d="M285 1010 A415 415 0 0 1 1115 1010" class="thin"/>
+<text x="700" y="275" text-anchor="middle" class="t med bold">BLOCK B — CURVED HORSESHOE SEQUENTIAL LOOP</text>
+<text x="700" y="308" text-anchor="middle" class="w small">Twelve relay halls around CR-01 · sequential visitor route · egress doors shown diagrammatically</text>
+
+<!-- 12 rooms as labelled bands -->
+<g class="room">
+<path d="M160 1010 A540 540 0 0 1 207 790 L365 855 A370 370 0 0 0 335 1010 Z"/>
+<path d="M214 785 A540 540 0 0 1 335 590 L475 708 A370 370 0 0 0 365 855 Z"/>
+<path d="M342 585 A540 540 0 0 1 516 450 L595 610 A370 370 0 0 0 475 708 Z"/>
+<path d="M523 448 A540 540 0 0 1 700 420 L700 600 A370 370 0 0 0 595 610 Z"/>
+<path d="M707 420 A540 540 0 0 1 884 448 L805 610 A370 370 0 0 0 700 600 Z"/>
+<path d="M891 450 A540 540 0 0 1 1065 585 L932 708 A370 370 0 0 0 805 610 Z"/>
+<path d="M1072 590 A540 540 0 0 1 1186 785 L1035 855 A370 370 0 0 0 932 708 Z"/>
+<path d="M1193 790 A540 540 0 0 1 1240 1010 L1065 1010 A370 370 0 0 0 1035 855 Z"/>
+<path d="M1065 1020 L1240 1020 L1240 1190 L1065 1190 Z"/>
+<path d="M885 1020 L1055 1020 L1055 1190 L885 1190 Z"/>
+<path d="M345 1020 L515 1020 L515 1190 L345 1190 Z"/>
+<path d="M160 1020 L335 1020 L335 1190 L160 1190 Z"/>
+</g>
+<!-- labels -->
+<g class="t med bold" text-anchor="middle">
+<text x="250" y="890">1</text><text x="250" y="920" class="w small">FIRE</text>
+<text x="360" y="710">2</text><text x="360" y="740" class="w small">TREE</text>
+<text x="475" y="570">3</text><text x="475" y="600" class="w small">RIVER</text>
+<text x="610" y="515">4</text><text x="610" y="545" class="w small">HORSE</text>
+<text x="790" y="515">5</text><text x="790" y="545" class="w small">ROADS</text>
+<text x="925" y="570">6</text><text x="925" y="600" class="w small">SHIPS</text>
+<text x="1040" y="710">7</text><text x="1040" y="740" class="w small">LOOM</text>
+<text x="1150" y="890">8</text><text x="1150" y="920" class="w small">RAIL</text>
+<text x="1150" y="1090">9</text><text x="1150" y="1120" class="w small">ENGINE</text>
+<text x="970" y="1090">10</text><text x="970" y="1120" class="w small">AAA TRIAD</text>
+<text x="430" y="1090">11</text><text x="430" y="1120" class="w small">ORBIT</text>
+<text x="245" y="1090">12</text><text x="245" y="1120" class="w small">HUMAN NODES</text>
+</g>
+<!-- central court -->
+<circle cx="700" cy="850" r="190" fill="#0d2038" stroke="#d8b45a" stroke-width="4"/>
+<circle cx="700" cy="850" r="75" fill="#d8b45a" stroke="#fff" stroke-width="3"/>
+<text x="700" y="840" text-anchor="middle" class="t bold" font-size="22" fill="#071326">PLANETARY</text><text x="700" y="870" text-anchor="middle" class="t bold" font-size="22" fill="#071326">CORE</text>
+<text x="700" y="700" text-anchor="middle" class="t med bold">CR-01 · PLANETARY ENGINE / ZERO COURT</text>
+<!-- spokes -->
+<g class="thin">
+<path d="M700 775 L700 600"/><path d="M700 925 L700 1020"/><path d="M625 850 L360 850"/><path d="M775 850 L1040 850"/><path d="M650 800 L470 670"/><path d="M750 800 L930 670"/><path d="M650 900 L470 1030"/><path d="M750 900 L930 1030"/>
+</g>
+<text x="700" y="1010" text-anchor="middle" class="t med bold">6:00 STANDING GAP</text>
+<circle cx="700" cy="970" r="20" fill="#d8b45a"/>
+
+<!-- block A -->
+<rect x="150" y="1220" width="1100" height="330" class="support"/>
+<text x="700" y="1585" text-anchor="middle" class="t med bold">BLOCK A — ARRIVAL / CONCOURSE / ACCESSIBLE RETURN LOOP</text>
+<rect x="180" y="1260" width="220" height="200" class="room"/><text x="290" y="1320" text-anchor="middle" class="t med bold">13</text><text x="290" y="1355" text-anchor="middle" class="w small">EXT-01</text><text x="290" y="1380" text-anchor="middle" class="w small">ARRIVAL / ENTRY</text>
+<rect x="430" y="1260" width="220" height="200" class="room"/><text x="540" y="1320" text-anchor="middle" class="t med bold">14</text><text x="540" y="1355" text-anchor="middle" class="w small">UPLOAD-01</text><text x="540" y="1380" text-anchor="middle" class="w small">ORIENTATION</text>
+<rect x="730" y="1260" width="220" height="200" class="room"/><text x="840" y="1320" text-anchor="middle" class="t med bold">15</text><text x="840" y="1355" text-anchor="middle" class="w small">FIELD-01</text><text x="840" y="1380" text-anchor="middle" class="w small">SHARED MATRIX</text>
+<rect x="980" y="1260" width="220" height="200" class="room"/><text x="1090" y="1320" text-anchor="middle" class="t med bold">17</text><text x="1090" y="1355" text-anchor="middle" class="w small">CAFE-01</text><text x="1090" y="1380" text-anchor="middle" class="w small">COMPLETION</text>
+<rect x="650" y="1465" width="100" height="50" fill="#d8b45a"/><text x="700" y="1498" text-anchor="middle" font-size="13" fill="#071326" class="bold">DPM CONTROL GATE</text>
+<path d="M220 1515 L1180 1515" stroke="#d8b45a" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="700" y="1540" text-anchor="middle" class="w small">BLOCK A CONCOURSE · WAYFINDING · STEP-FREE ACCESSIBLE RETURN LOOP</text>
+<!-- legend -->
+<rect x="150" y="1650" width="1100" height="135" fill="#0d2038" stroke="#d8b45a" stroke-width="3"/>
+<text x="180" y="1690" class="t med bold">12+1 RELAYS</text>
+<text x="180" y="1725" class="w small">0 = Planetary Engine / Zero · 1–12 = relay halls · 13 = Fractal Connector / Torus completion state</text>
+<text x="180" y="1760" class="w small">This labelled plan supersedes the earlier rectangular block presentation as the experience diagram.</text>
+<text x="700" y="1830" text-anchor="middle" class="w small">Concept / pricing coordination drawing · verify survey, fire, access, MEP, structure, occupancy and cost before construction</text>
+</svg>
