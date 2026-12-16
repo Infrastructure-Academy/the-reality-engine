@@ -1,0 +1,17 @@
+item_id,work_package,description,quantity,unit,dimension_basis,rate_status,notes
+P01,Preliminaries,Survey and set-out of pilot envelope,1,lot,12.00 m x 9.00 m,TO BE RATED,Verify existing site and lease constraints
+P02,Enabling works,Clearance and protection,108,m2,12.00 m x 9.00 m,TO BE RATED,Existing-condition survey required
+P03,Partitions,Relay hall enclosure,20,m,6.00 m x 4.00 m room perimeter,TO BE RATED,Final wall build-up by design team
+P04,Doors and threshold,Single gate/threshold P01 TH-P01,1,each,Accessible threshold to R01-HALL,TO BE RATED,Fire/access hardware to be specified
+P05,Floor finishes,Pilot visitor and exhibit floor,108,m2,Overall planning envelope,TO BE RATED,Slip resistance and level access to be verified
+P06,Accessible route,Clear return route,1,lot,1.50 m clear route shown,TO BE RATED,Confirm turning circles and egress
+P07,Ceiling/lighting,General and exhibit lighting allowance,108,m2,Overall planning envelope,TO BE RATED,Lux and glare targets to be set by specialist
+P08,Power/data,Control, AV and visitor technology power/data,1,lot,CIR-01 + R01-HALL + W1-W5,TO BE RATED,Final load schedule required
+P09,Environmental,HVAC/environmental allowance,108,m2,Overall planning envelope,TO BE RATED,Temperature/sensory targets require engineering review
+P10,Exhibit fit-out,Five Web branch stations W1-W5,5,each,One station per branch,TO BE RATED,Equipment specification to be developed
+P11,Control,Selection/control point CIR-01 with DPM,1,each,Compact control station,TO BE RATED,Operator sightlines and guarding to be checked
+P12,Graphics/sensory,One named relay identity FIRE plus sensory treatment,1,lot,R01-HALL,TO BE RATED,Use approved sensory card when issued
+P13,Fire/life safety,Fire and evacuation coordination,1,lot,Pilot occupancy and route,TO BE RATED,Professional fire strategy required
+P14,Testing,Commissioning and operator walk-through,1,lot,Full pilot route,TO BE RATED,Include saved-progress and return test
+P15,Contingency,Contingency percentage,1,allowance,Apply to priced subtotal,TO BE RATED,Set by cost consultant
+TOTAL,Summary,Net planning area,108,m2,12.00 m x 9.00 m,NOT A COST,Area is a concept allowance pending measured survey
