@@ -11,6 +11,7 @@ declare module "three" {
   export class FogExp2 extends Node {}
   export class AmbientLight extends Node {}
   export class HemisphereLight extends Node {}
+  export class DirectionalLight extends Node {}
   export class PointLight extends Node {}
   export class SpotLight extends Node {}
   export class Mesh extends Node {}
@@ -29,6 +30,8 @@ declare module "three" {
   export class PlaneGeometry extends BufferGeometry {}
   export class CircleGeometry extends BufferGeometry {}
   export class RingGeometry extends BufferGeometry {}
+  export class Shape extends Node {}
+  export class ShapeGeometry extends BufferGeometry {}
   export class TorusGeometry extends BufferGeometry {}
   export class MeshLambertMaterial extends Node {}
   export class MeshBasicMaterial extends Node {}
