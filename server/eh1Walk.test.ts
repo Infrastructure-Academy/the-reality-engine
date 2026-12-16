@@ -70,6 +70,9 @@ describe("EH1 fire and tree walk", () => {
     expect(scene).not.toMatch(/\.mp4|image13|image17|image11/);
     expect(tabs).toContain('tab.labelKey !== "tab.board"');
     expect(tabs).toContain('labelKey: "tab.eh2"');
+    expect(tabs).toContain('{ path: "/eh3", labelKey: "tab.eh3", icon: Library }');
+    expect(tabs).not.toContain("explore/prologue");
+    expect(app).toContain('<BottomTabBar />');
     expect(source("client/src/i18n/en.ts")).toContain('"tab.exhibition": "EH1"');
   });
 });

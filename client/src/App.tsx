@@ -219,21 +219,23 @@ function AppShell() {
   const [location] = useLocation();
   const isEH3 = location === "/eh3";
 
-  if (isEH3) {
-    return <QuestRoutes />;
-  }
-
   return (
     <>
-      <NetworkBar />
-      <EyeOpenAnimation />
-      <div style={{ paddingTop: "calc(36px + env(safe-area-inset-top, 0px))" }}>
+      {isEH3 ? (
         <QuestRoutes />
-      </div>
+      ) : (
+        <>
+          <NetworkBar />
+          <EyeOpenAnimation />
+          <div style={{ paddingTop: "calc(36px + env(safe-area-inset-top, 0px))" }}>
+            <QuestRoutes />
+          </div>
+        </>
+      )}
       <BottomTabBar />
-      <InstallBanner />
-      <GamepadIndicator />
-      <DiscoveryHints />
+      {!isEH3 && <InstallBanner />}
+      {!isEH3 && <GamepadIndicator />}
+      {!isEH3 && <DiscoveryHints />}
     </>
   );
 }

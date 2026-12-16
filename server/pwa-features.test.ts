@@ -48,7 +48,7 @@ describe("PWA & Mobile Features", () => {
       const content = fs.readFileSync(path.join(clientDir, "src/components/BottomTabBar.tsx"), "utf-8");
       const tabMatches = content.match(/\{ path:/g);
       expect(tabMatches).toBeDefined();
-      expect(tabMatches!.length).toBe(8);
+      expect(tabMatches!.length).toBe(9);
       expect(content).toContain('path: "/"');
       expect(content).toContain('path: "/play/igo"');
       expect(content).toContain('path: "/explore"');
