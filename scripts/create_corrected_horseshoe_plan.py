@@ -3,8 +3,8 @@ from pathlib import Path
 
 out = Path('/home/ubuntu/the-reality-engine/docs/EH3-labelled-curved-horseshoe-plan-v0.7.svg')
 W,H=1600,1900
-cx,cy=800,850
-r1,r2=470,720
+cx,cy=800,900
+r1,r2=400,620
 labels=['FIRE','TREE','RIVER','HORSE','ROADS','SHIPS','LOOM','RAIL','ENGINE','AAA TRIAD','ORBIT','HUMAN NODES']
 # clockwise from lower-left (200 degrees) over the top to lower-right (-20 degrees)
 angles=[200-i*(220/12) for i in range(13)]
@@ -43,16 +43,17 @@ for i,label in enumerate(labels):
 parts += [f'<path d="M {pt(r1+35,200)[0]:.1f},{pt(r1+35,200)[1]:.1f} A {r1+35},{r1+35} 0 0 0 {pt(r1+35,-20)[0]:.1f},{pt(r1+35,-20)[1]:.1f}" class="route"/>',
           f'<path d="M {pt(r2+14,200)[0]:.1f},{pt(r2+14,200)[1]:.1f} A {r2+14},{r2+14} 0 0 0 {pt(r2+14,-20)[0]:.1f},{pt(r2+14,-20)[1]:.1f}" class="line"/>']
 # central court
-parts += ['<circle cx="800" cy="850" r="300" fill="#0b2038" stroke="#e0bc61" stroke-width="4"/>',
-          '<circle cx="800" cy="850" r="92" class="gold" stroke="#fff" stroke-width="3"/>',
-          txt(800,842,'PLANETARY','med bold'),txt(800,870,'CORE','med bold'),
-          txt(800,520,'CR-01 · PLANETARY ENGINE / ZERO COURT','sub'),
-          txt(800,555,'12 radial pillar doors · one selected threshold at a time','small')]
+parts += ['<circle cx="800" cy="900" r="300" fill="#0b2038" stroke="#e0bc61" stroke-width="4"/>',
+          '<circle cx="800" cy="900" r="92" class="gold" stroke="#fff" stroke-width="3"/>',
+          txt(800,892,'PLANETARY','med bold white'),txt(800,920,'CORE','med bold white'),
+          '<rect x="430" y="585" width="740" height="92" rx="12" fill="#071326" stroke="#e0bc61" stroke-width="2"/>',
+          txt(800,622,'CR-01 · PLANETARY ENGINE / ZERO COURT','sub'),
+          txt(800,654,'12 radial pillar doors · one selected threshold at a time','small')]
 # 12 spokes
 for i in range(12):
     m=(angles[i]+angles[i+1])/2
     x,y=pt(r1-35,m)
-    parts.append(f'<path d="M 800,850 L {x:.1f},{y:.1f}" class="thin"/>')
+    parts.append(f'<path d="M 800,900 L {x:.1f},{y:.1f}" class="thin"/>')
 # standing gap and presenter
 parts += ['<circle cx="800" cy="1125" r="22" class="gold"/>',txt(800,1170,'6:00 PRESENTER / STANDING GAP','med bold'),txt(800,1198,'clear control position; no room label conflict','tiny')]
 # block A
@@ -61,7 +62,7 @@ parts += ['<rect x="180" y="1260" width="1240" height="310" class="support"/>',t
 '<rect x="510" y="1305" width="250" height="180" class="room"/>',txt(635,1360,'UPLOAD-01','med bold'),txt(635,1393,'ORIENTATION / CONVERGENCE','small'),txt(635,1428,'2,000 sqft allowance','tiny'),
 '<rect x="840" y="1305" width="250" height="180" class="room"/>',txt(965,1360,'FIELD-01','med bold'),txt(965,1393,'SHARED MATRIX','small'),txt(965,1428,'3,000 sqft allowance','tiny'),
 '<rect x="1130" y="1305" width="250" height="180" class="room"/>',txt(1255,1360,'CAFE-01','med bold'),txt(1255,1393,'COMPLETION','small'),txt(1255,1428,'5,000 sqft allowance','tiny'),
-'<rect x="760" y="1490" width="80" height="45" class="gold"/>',txt(800,1518,'DPM CONTROL GATE','tiny'),
+'<rect x="660" y="1488" width="280" height="50" fill="#071326" stroke="#e0bc61" stroke-width="3"/>',txt(800,1520,'DPM CONTROL GATE','small bold'),
 '<path d="M 230,1535 L 1370,1535" class="route"/>',txt(800,1562,'1.50 m clear route · accessible return / wayfinding loop · verify turning circles and egress','tiny')]
 # dimensions and notes
 parts += ['<line x1="180" y1="1660" x2="1420" y2="1660" class="dim"/>',txt(800,1690,'FULL PLAN ENVELOPE DIMENSIONS TO BE INSERTED FROM SURVEY / LEASE BASIS — NOT INVENTED','tiny'),
