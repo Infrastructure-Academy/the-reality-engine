@@ -7,7 +7,7 @@ cx,cy=800,850
 r1,r2=470,720
 labels=['FIRE','TREE','RIVER','HORSE','ROADS','SHIPS','LOOM','RAIL','ENGINE','AAA TRIAD','ORBIT','HUMAN NODES']
 # clockwise from lower-left (200 degrees) over the top to lower-right (-20 degrees)
-angles=[200+i*(220/12) for i in range(13)]
+angles=[200-i*(220/12) for i in range(13)]
 
 def pt(r,a): return cx+r*cos(radians(a)), cy-r*sin(radians(a))
 def wedge(a,b):
@@ -16,7 +16,7 @@ def wedge(a,b):
     return f'M {x1:.1f},{y1:.1f} L {x2:.1f},{y2:.1f} A {r2},{r2} 0 {large} 0 {x3:.1f},{y3:.1f} L {x4:.1f},{y4:.1f} A {r1},{r1} 0 {large} 1 {x1:.1f},{y1:.1f} Z'
 
 def txt(x,y,s,cls='small',anchor='middle'):
-    return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" text-anchor="{anchor}">{s}</text>'
+    return f'<text x="{x:.1f}" y="{y:.1f}" class="t {cls}" text-anchor="{anchor}">{s}</text>'
 
 parts=[f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <rect width="1600" height="1900" fill="#071326"/>
