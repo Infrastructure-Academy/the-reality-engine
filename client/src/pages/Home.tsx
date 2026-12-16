@@ -1045,6 +1045,9 @@ export default function Home() {
             <div className="block sm:hidden">
               <SocialFollowButtons compact />
             </div>
+            <span data-testid="temporary-deployment-hello" className="hidden rounded border border-cyan-300/40 px-2 py-1 font-mono text-[9px] font-bold tracking-widest text-cyan-200 sm:inline-flex">
+              HELLO · DEPLOYMENT CHECK
+            </span>
             <span className="px-2.5 py-1 rounded text-[10px] font-bold tracking-widest uppercase bg-red-600 text-white animate-pulse">{t("common.beta")}</span>
             <LanguageToggle />
             <Link href="/play/igo">
@@ -1073,6 +1076,16 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {/* TEMPORARY DEPLOYMENT MARKER: remove after the live publish is confirmed. */}
+      <section data-testid="temporary-deployment-instruction" className="relative z-10 mx-auto w-full max-w-5xl px-3 py-5 sm:px-6">
+        <p className="mb-3 text-center font-mono text-[10px] uppercase tracking-[0.22em] text-cyan-200/80">Temporary deployment instruction · remove after publish</p>
+        <img
+          src="/assets/deployment/GROK_EH3_PUBLISH_INSTRUCTIONS.png"
+          alt="Grok publish and verify the EH3 navigation correction instructions"
+          className="mx-auto h-auto max-h-[80vh] w-auto max-w-full rounded-xl border border-cyan-200/25 object-contain shadow-2xl"
+        />
+      </section>
 
       {/* DAVID's immersive first chapter sits before the returning-player scoreboard. */}
       <ImmersiveOpening />
