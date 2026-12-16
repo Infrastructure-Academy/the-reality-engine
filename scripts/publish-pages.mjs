@@ -58,6 +58,15 @@ html = html.replace(/<script[^>]*src="[^"]*umami"[^>]*><\/script>\s*/gi, "");
 html = html.replace(/<script[^>]*>[^<]*__MANUS_HOST_DEV__[\s\S]*?<\/script>\s*/gi, "");
 fs.writeFileSync(indexPath, html);
 fs.copyFileSync(indexPath, path.join(docs, "404.html"));
+
+// GitHub Pages serves these named entry points with HTTP 200 instead of
+// requiring the host's 404 fallback. The React router still owns the URL.
+for (const route of ["portal", "portal/eh2-manus", "eh3"]) {
+  const routeDir = path.join(docs, route);
+  fs.mkdirSync(routeDir, { recursive: true });
+  fs.copyFileSync(indexPath, path.join(routeDir, "index.html"));
+}
+
 fs.writeFileSync(path.join(docs, ".nojekyll"), "");
 
 const manusDir = path.join(docs, "__manus__");
