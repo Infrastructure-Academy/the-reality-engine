@@ -2,7 +2,7 @@
 
 ## Visual correction
 
-This issue is a direct correction of v0.8. The v0.8 relay-spine diagram failed the simplest recognizability test: a young child could not immediately identify it as a horseshoe. v0.9 therefore uses an unmistakable open-bottom horseshoe geometry: relay halls form the continuous curved band, the Planetary Core sits inside the horseshoe, and Block A closes the lower arrival/concourse edge.
+This issue is a direct correction of v0.8. The v0.8 relay-spine diagram failed the simplest recognizability test: a young child could not immediately identify it as a horseshoe. v0.9 therefore uses an unmistakable horseshoe building envelope: relay halls form the continuous curved band, the Planetary Core sits inside the horseshoe, the side walls return down to Block A, and the Block A top wall closes the lower perimeter. The two A/B connection points are explicitly marked.
 
 The supplied Gemini image was used only as the visual acceptance test for what “horseshoe” must look like. The v0.9 plan is regenerated as editable vector geometry and is not a pixel copy of the supplied image.
 

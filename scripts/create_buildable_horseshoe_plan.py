@@ -36,6 +36,12 @@ text{{font-family:Arial,sans-serif;fill:#f6d98a}} .title{{font-size:38px;font-we
 # Outer horseshoe wall and inner circulation loop
 parts.append(f'<path d="M {pt(ro,200)[0]:.1f},{pt(ro,200)[1]:.1f} A {ro},{ro} 0 0 0 {pt(ro,-20)[0]:.1f},{pt(ro,-20)[1]:.1f}" class="walk"/>')
 parts.append(f'<path d="M {pt(ri+55,200)[0]:.1f},{pt(ri+55,200)[1]:.1f} A {ri+55},{ri+55} 0 0 0 {pt(ri+55,-20)[0]:.1f},{pt(ri+55,-20)[1]:.1f}" class="route"/>')
+# Building-envelope returns: the curved Block B walls physically connect down to the Block A top wall.
+parts += [f'<path d="M {pt(ro,200)[0]:.1f},{pt(ro,200)[1]:.1f} L 110,1435" class="walk"/>',
+          f'<path d="M {pt(ro,-20)[0]:.1f},{pt(ro,-20)[1]:.1f} L 1290,1435" class="walk"/>',
+          '<path d="M 110,1435 L 1290,1435" class="walk"/>',
+          '<rect x="82" y="1370" width="150" height="36" fill="#071326" stroke="#e0bc61" stroke-width="2"/>',text(157,1393,'A/B CONNECTION','tiny'),
+          '<rect x="1168" y="1370" width="150" height="36" fill="#071326" stroke="#e0bc61" stroke-width="2"/>',text(1243,1393,'A/B CONNECTION','tiny')]
 
 # Rooms as a connected horseshoe band with doors into the central circulation.
 for i,label in enumerate(labels):

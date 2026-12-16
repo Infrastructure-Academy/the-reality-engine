@@ -7,6 +7,8 @@
 | Central core | **Pass:** Planetary Core is visually central and separated from the hall band. |
 | 6:00 gap | **Pass:** marker and label are below the core inside the open horseshoe. |
 | Block A | **Pass:** arrival, upload, field, café/completion and DPM control gate are grouped in the lower band. |
+| Enclosed building perimeter | **Pass visually:** the outer horseshoe wall returns down both sides and meets the Block A top wall; A/B connection points are explicitly marked. |
+| A/B connection | **Pass visually:** the lower support block is no longer a detached box; the side returns and connection markers show how Block B enters Block A. |
 | Route | **Pass at concept level:** inner walking loop and lower accessible-return route are visible. |
 | Labels | **Pass after render inspection:** core annotation was moved below the radial linework; the current PNG reflects that correction. |
 | Construction status | **Not claimed:** measured survey, fire, access, occupancy, MEP, structure, acoustics, lighting and final cost remain open. |
