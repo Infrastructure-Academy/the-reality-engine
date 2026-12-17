@@ -5,6 +5,7 @@ import {
   HALLS,
   RADII,
   ROOMS,
+  ROTUNDA_COLUMNS,
   SPOKES,
   TELEPORT_ORDER,
   canStand,
@@ -73,6 +74,12 @@ describe("EH3 horseshoe plan", () => {
     const labels = TELEPORT_ORDER.map((state) => locationLabel(state)).join(" | ");
     expect(labels).not.toMatch(/pillar/i);
     expect(labels).not.toMatch(/\b16\b/);
+    expect(ROTUNDA_COLUMNS).toHaveLength(13);
+    for (const column of ROTUNDA_COLUMNS) {
+      const { r, phi } = polar(column.x, column.z);
+      expect(r).toBeLessThan(RADII.courtOuter);
+      expect(Math.abs(phi)).toBeLessThanOrEqual(Math.PI / 2 + 1e-6);
+    }
   });
 
   it("keeps the guided route on walkable floor from arrival to completion", () => {
