@@ -53,6 +53,7 @@ declare module "three" {
   export const RepeatWrapping: number;
   export const ClampToEdgeWrapping: number;
   export const DoubleSide: number;
+  export const BackSide: number;
   export const AdditiveBlending: number;
   export const ACESFilmicToneMapping: number;
   export const PCFSoftShadowMap: number;
