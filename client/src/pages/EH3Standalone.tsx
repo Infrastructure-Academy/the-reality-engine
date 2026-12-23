@@ -18,6 +18,13 @@ import { getVoiceProfile, setVoiceProfile, type DavidVoiceProfileId } from "@/ho
 const WALK_KEY = "eh3-horseshoe-walk-v01";
 const EYE = 1.65;
 
+function viewPitch(state: EH3TeleportState): number {
+  if (state === "ZERO_COURT") return 0.24;
+  if (state === "DPM_GATE") return 0.05;
+  if (state === "HALL_01") return 0.12;
+  return 0;
+}
+
 type SavedWalk = {
   sceneState?: EH3WalkState;
   cameraPosition?: { x: number; y: number; z: number };
@@ -54,21 +61,21 @@ function EH3WalkScene() {
     const mount = mountRef.current;
     if (!mount) return;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#09131d");
-    scene.fog = new THREE.Fog("#09131d", 16, 48);
-    const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 90);
+    scene.background = new THREE.Color("#07090e");
+    scene.fog = new THREE.Fog("#07090e", 20, 58);
+    const camera = new THREE.PerspectiveCamera(74, 1, 0.1, 90);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.45;
+    renderer.toneMappingExposure = 1.08;
     renderer.domElement.style.touchAction = "none";
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     mount.appendChild(renderer.domElement);
 
-    const { core } = buildHorseshoe(scene);
+    const rig = buildHorseshoe(scene);
     const start = DESTINATIONS.EXT_01;
     const savedPosition = saved.cameraPosition;
     const startX = savedPosition && canStand(savedPosition.x, savedPosition.z) ? savedPosition.x : start.x;
@@ -124,7 +131,7 @@ function EH3WalkScene() {
       const place = DESTINATIONS[state];
       camera.position.set(place.x, EYE, place.z);
       yaw = place.yaw;
-      pitch = 0;
+      pitch = viewPitch(state);
       guidedRef.current = false;
       moveRef.current = false;
       setGuided(false);
@@ -192,7 +199,7 @@ function EH3WalkScene() {
       }
       pitch = Math.max(-0.7, Math.min(0.7, pitch));
       camera.rotation.set(pitch, yaw, 0, "YXZ");
-      core.rotation.y += dt * 0.2;
+      rig.update(now / 1000);
       renderer.render(scene, camera);
       raf = requestAnimationFrame(tick);
     };
@@ -259,19 +266,21 @@ function EH3WalkScene() {
   return (
     <div className="fixed inset-0 z-20 overflow-hidden bg-[#02050b] text-[#f4eedc]" data-testid="eh3-scene">
       <div ref={mountRef} className="absolute inset-0" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-3 sm:p-6">
-        <div className="min-w-0">
-          <p className="font-mono text-[8px] uppercase tracking-[.22em] text-[#e1c76d] sm:text-[9px] sm:tracking-[.32em]">EH3 · curved horseshoe</p>
-          <h1 className="mt-1 font-serif text-lg leading-tight text-[#fff7df] sm:text-3xl">Halls 1–12</h1>
-          <p className="mt-1 max-w-[12rem] font-mono text-[10px] uppercase tracking-widest text-[#f1d579] sm:max-w-md" data-testid="eh3-location">{label}</p>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 px-2 pt-2 sm:px-6 sm:pt-5" data-testid="eh3-header">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className="font-mono text-[8px] uppercase leading-none tracking-[.16em] text-[#e1c76d] sm:text-[9px] sm:tracking-[.32em]">EH3 · curved horseshoe</p>
+            <h1 className="mt-1 font-serif text-base leading-none text-[#fff7df] sm:text-3xl sm:leading-tight">Halls 1–12</h1>
+            <p className="mt-1 max-w-[10.5rem] truncate font-mono text-[10px] uppercase leading-none tracking-widest text-[#f1d579] sm:max-w-md" data-testid="eh3-location" title={label}>{label}</p>
+          </div>
+          <a href="/eh3/collateral" className="pointer-events-auto shrink-0 rounded-full border border-[#d6b45e]/50 bg-[#050912]/80 px-3 py-2 font-mono text-[9px] uppercase tracking-widest text-[#e1c76d]">Collateral</a>
         </div>
-        <a href="/eh3/collateral" className="pointer-events-auto shrink-0 rounded-full border border-[#d6b45e]/50 bg-[#050912]/80 px-3 py-2 font-mono text-[9px] uppercase tracking-widest text-[#e1c76d]">Collateral</a>
       </div>
 
-      <div className="pointer-events-auto absolute left-2 top-[4.6rem] z-20 hidden max-h-[34vh] w-[min(22rem,calc(100%-11rem))] overflow-auto md:left-6 md:top-28 md:block">
+      <div className="pointer-events-auto absolute left-2 top-32 z-20 hidden max-h-[34vh] w-[min(22rem,calc(100%-14rem))] overflow-auto md:left-6 md:block">
         <DavidVoiceLab compact />
       </div>
-      <details className="pointer-events-auto absolute left-2 top-[4.6rem] z-20 w-[min(15rem,calc(100%-8.5rem))] rounded-xl border border-cyan-200/20 bg-black/45 p-2 md:hidden">
+      <details className="pointer-events-auto absolute left-2 top-[4.25rem] z-20 w-[min(10.25rem,calc(100%-7.75rem))] rounded-xl border border-cyan-200/20 bg-black/45 p-2 sm:top-[7.25rem] md:hidden" data-testid="eh3-voice">
         <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-widest text-cyan-100">Voice lab</summary>
         <div className="mt-2 max-h-[30vh] overflow-auto">
           <DavidVoiceLab compact />

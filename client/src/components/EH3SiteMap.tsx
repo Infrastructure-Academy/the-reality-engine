@@ -114,7 +114,7 @@ export function EH3SiteMap({ walkState, onTeleport, planSignal = 0 }: EH3SiteMap
   return (
     <>
       <div
-        className="pointer-events-auto absolute right-2 top-[4.6rem] z-20 w-[104px] rounded-2xl border border-[#d6b45e]/45 bg-[#050912]/82 p-1.5 text-left shadow-[0_8px_30px_rgba(0,0,0,.28)] sm:right-4 sm:top-24 sm:w-[156px] sm:p-2"
+        className="pointer-events-auto absolute right-2 top-[4.25rem] z-20 w-[100px] rounded-2xl border border-[#d6b45e]/45 bg-[#050912]/82 p-1.5 text-left shadow-[0_8px_30px_rgba(0,0,0,.28)] sm:right-4 sm:top-[7.25rem] sm:w-[140px] sm:p-2 md:top-32 md:w-[156px]"
         aria-label={`Site map. Current location: ${label}`}
         data-testid="eh3-site-map"
       >

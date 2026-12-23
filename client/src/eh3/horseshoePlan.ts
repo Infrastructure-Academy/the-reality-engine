@@ -12,6 +12,10 @@
  * planetary core toward halls 1–12 and stop inside the court. Foot-inch
  * strings from those sheets are not used; these metres are a playable
  * reading of the shared order only.
+ *
+ * Rotunda columns below are the domed-court colonnade from the 16 December
+ * interior. They are not those A-101 pillar markers, and they do not settle
+ * the pillar conflict.
  */
 
 export type Point = { x: number; z: number };
@@ -128,6 +132,21 @@ export function arcPoint(phi: number, radius: number): Point {
   return { x: Math.sin(phi) * radius, z: -Math.cos(phi) * radius };
 }
 
+/** Shaft clearance for the domed-court colonnade. Not an A-101 pillar size. */
+export const ROTUNDA_COLUMN_RADIUS = 0.32;
+
+/**
+ * Even ring of columns inside the court, from the west diameter to the east.
+ * This is the rotunda interior. It is not a reading of either A-101 pillar sheet.
+ */
+export const ROTUNDA_COLUMNS: readonly Point[] = Array.from({ length: 13 }, (_, index) =>
+  arcPoint(-Math.PI / 2 + index * SPAN, 7.05),
+);
+
+function hitsRotundaColumn(x: number, z: number): boolean {
+  return ROTUNDA_COLUMNS.some((column) => Math.hypot(x - column.x, z - column.z) < ROTUNDA_COLUMN_RADIUS);
+}
+
 export function polar(x: number, z: number): { r: number; phi: number } {
   return { r: Math.hypot(x, -z), phi: Math.atan2(x, -z) };
 }
@@ -155,6 +174,7 @@ function inRadialWall(phi: number, r: number): boolean {
 export function isWalkable(x: number, z: number): boolean {
   if (inRect(x, z, PODIUM)) return false;
   if (Math.hypot(x, z) < RADII.coreBlock) return false;
+  if (hitsRotundaColumn(x, z)) return false;
   if (OPENINGS.some((rect) => inRect(x, z, rect))) return true;
   if (Object.values(ROOMS).some((rect) => inRect(x, z, rect))) return true;
   if (inRect(x, z, GATE)) return true;
@@ -297,7 +317,7 @@ export const DESTINATIONS: Record<EH3TeleportState, Destination> = {
   DPM_GATE: { state: "DPM_GATE", x: 0, z: 6.5, yaw: 0 },
   PODIUM: { state: "PODIUM", x: -1.5, z: 1.62, yaw: 0 },
   PLANETARY_CORE: { state: "PLANETARY_CORE", x: 2.15, z: -2.15, yaw: Math.atan2(-2.15, 2.15) },
-  ZERO_COURT: { state: "ZERO_COURT", x: 0, z: -5.4, yaw: Math.PI },
+  ZERO_COURT: { state: "ZERO_COURT", x: Math.sin(0.06) * 4.7, z: -Math.cos(0.06) * 4.7, yaw: Math.PI + 0.06 },
   HALL_01: destinationForHall(0),
   HALL_02: destinationForHall(1),
   HALL_03: destinationForHall(2),
@@ -317,8 +337,10 @@ export const DESTINATIONS: Record<EH3TeleportState, Destination> = {
 
 function destinationForHall(index: number): Destination {
   const hall = HALLS[index];
-  const point = arcPoint(hall.phi, 16.7);
-  return { state: hall.state, x: point.x, z: point.z, yaw: hall.phi };
+  const point = arcPoint(hall.phi, index === 0 ? 15.35 : 16.7);
+  // Camera yaw is not the walk vector. Hall 01 looks out across the fire pit.
+  const yaw = index === 0 ? -hall.phi : hall.phi;
+  return { state: hall.state, x: point.x, z: point.z, yaw };
 }
 
 export const SPOKES: readonly { hall: number; inner: Point; outer: Point }[] = HALLS.map((hall) => ({
