@@ -19,9 +19,10 @@ const WALK_KEY = "eh3-horseshoe-walk-v01";
 const EYE = 1.65;
 
 function viewPitch(state: EH3TeleportState): number {
-  if (state === "ZERO_COURT") return 0.24;
-  if (state === "DPM_GATE") return 0.05;
-  if (state === "HALL_01") return 0.12;
+  if (state === "ZERO_COURT") return 0.16;
+  if (state === "DPM_GATE") return 0.06;
+  if (state === "UPLOAD_01") return 0.03;
+  if (state === "HALL_01") return -0.02;
   return 0;
 }
 
@@ -61,14 +62,14 @@ function EH3WalkScene() {
     const mount = mountRef.current;
     if (!mount) return;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#07090e");
-    scene.fog = new THREE.Fog("#07090e", 20, 58);
-    const camera = new THREE.PerspectiveCamera(74, 1, 0.1, 90);
+    scene.background = new THREE.Color("#0b1220");
+    scene.fog = new THREE.Fog("#0b1220", 26, 78);
+    const camera = new THREE.PerspectiveCamera(82, 1, 0.1, 90);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.22;
     renderer.domElement.style.touchAction = "none";
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
