@@ -117,7 +117,7 @@ export const PODIUM: Rect = { x0: -0.5, x1: 0.5, z0: 0.38, z1: 1.28 };
 /** Door and porch openings that bridge walls. Order is not spatial authority. */
 export const OPENINGS: readonly Rect[] = [
   { x0: -11.35, x1: -9.7, z0: 5.15, z1: 7.45 },
-  { x0: -3.15, x1: -1.55, z0: 4.7, z1: 7.2 },
+  { x0: -3.15, x1: -1.55, z0: 3.55, z1: 7.55 },
   { x0: 1.55, x1: 3.15, z0: 4.7, z1: 7.2 },
   { x0: 9.7, x1: 11.35, z0: 5.15, z1: 7.45 },
   { x0: -18.2, x1: -13.6, z0: 7.75, z1: 9.05 },
@@ -240,7 +240,7 @@ export function zoneAt(x: number, z: number): EH3WalkState {
     if (x >= 10.5) return "CAFE_01";
     if (x > 2) return "FIELD_01";
   }
-  if (inRect(x, z, GATE) || (Math.abs(x) <= 2.1 && z > -0.5 && z < 2.2)) return z < 2.15 ? "ZERO_COURT" : "DPM_GATE";
+  if (inRect(x, z, GATE) || (Math.abs(x) <= 2.1 && z > -0.5 && z < 2.2)) return z < 4.55 ? "ZERO_COURT" : "DPM_GATE";
   if (z >= CONCOURSE.z0) return "CONCOURSE";
   return "ZERO_COURT";
 }
@@ -313,11 +313,13 @@ export type Destination = Point & { yaw: number; state: EH3TeleportState };
 
 export const DESTINATIONS: Record<EH3TeleportState, Destination> = {
   EXT_01: { state: "EXT_01", x: -15.8, z: 6.3, yaw: 0 },
-  UPLOAD_01: { state: "UPLOAD_01", x: -6.4, z: 6.3, yaw: 0 },
-  DPM_GATE: { state: "DPM_GATE", x: 0, z: 6.5, yaw: 0 },
+  UPLOAD_01: { state: "UPLOAD_01", x: -4.55, z: 5.95, yaw: -1.12 },
+  // Approach from the concourse so the orientation room and the DPM arch share the view.
+  DPM_GATE: { state: "DPM_GATE", x: -1.15, z: 7.7, yaw: -0.48 },
   PODIUM: { state: "PODIUM", x: -1.5, z: 1.62, yaw: 0 },
   PLANETARY_CORE: { state: "PLANETARY_CORE", x: 2.15, z: -2.15, yaw: Math.atan2(-2.15, 2.15) },
-  ZERO_COURT: { state: "ZERO_COURT", x: Math.sin(0.06) * 4.7, z: -Math.cos(0.06) * 4.7, yaw: Math.PI + 0.06 },
+  // North side of the court, looking south across the console, well, globe, colonnade and dome.
+  ZERO_COURT: { state: "ZERO_COURT", x: 0.2, z: -6.45, yaw: Math.PI },
   HALL_01: destinationForHall(0),
   HALL_02: destinationForHall(1),
   HALL_03: destinationForHall(2),
