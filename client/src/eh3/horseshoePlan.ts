@@ -313,13 +313,13 @@ export type Destination = Point & { yaw: number; state: EH3TeleportState };
 
 export const DESTINATIONS: Record<EH3TeleportState, Destination> = {
   EXT_01: { state: "EXT_01", x: -15.8, z: 6.3, yaw: 0 },
-  UPLOAD_01: { state: "UPLOAD_01", x: -4.55, z: 5.95, yaw: -1.12 },
-  // Approach from the concourse so the orientation room and the DPM arch share the view.
-  DPM_GATE: { state: "DPM_GATE", x: -1.15, z: 7.7, yaw: -0.48 },
+  UPLOAD_01: { state: "UPLOAD_01", x: -5.15, z: 6.35, yaw: -0.92 },
+  // West edge of the gate, looking through the DPM arch with the orientation room on the left.
+  DPM_GATE: { state: "DPM_GATE", x: -1.42, z: 8.48, yaw: -0.36 },
   PODIUM: { state: "PODIUM", x: -1.5, z: 1.62, yaw: 0 },
   PLANETARY_CORE: { state: "PLANETARY_CORE", x: 2.15, z: -2.15, yaw: Math.atan2(-2.15, 2.15) },
   // North side of the court, looking south across the console, well, globe, colonnade and dome.
-  ZERO_COURT: { state: "ZERO_COURT", x: 0.2, z: -6.45, yaw: Math.PI },
+  ZERO_COURT: { state: "ZERO_COURT", x: -0.42, z: 3.92, yaw: 0.04 },
   HALL_01: destinationForHall(0),
   HALL_02: destinationForHall(1),
   HALL_03: destinationForHall(2),
@@ -339,7 +339,7 @@ export const DESTINATIONS: Record<EH3TeleportState, Destination> = {
 
 function destinationForHall(index: number): Destination {
   const hall = HALLS[index];
-  const point = arcPoint(hall.phi, index === 0 ? 15.35 : 16.7);
+  const point = arcPoint(hall.phi, index === 0 ? 15.05 : 16.7);
   // Camera yaw is not the walk vector. Hall 01 looks out across the fire pit.
   const yaw = index === 0 ? -hall.phi : hall.phi;
   return { state: hall.state, x: point.x, z: point.z, yaw };

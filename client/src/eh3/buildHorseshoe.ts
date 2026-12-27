@@ -77,21 +77,35 @@ function canvasTexture(draw: (ctx: CanvasRenderingContext2D, width: number, heig
 
 function stoneFloorTexture() {
   return canvasTexture((ctx, width, height) => {
-    ctx.fillStyle = "#2c313a";
+    ctx.fillStyle = "#171c24";
     ctx.fillRect(0, 0, width, height);
-    for (let i = 0; i < 3200; i++) {
+    const tile = 128;
+    for (let y = 0; y < height; y += tile) {
+      for (let x = 0; x < width; x += tile) {
+        const shade = 22 + ((x * 13 + y * 7) % 18);
+        ctx.fillStyle = `rgb(${shade}, ${shade + 4}, ${shade + 10})`;
+        ctx.fillRect(x + 2, y + 2, tile - 4, tile - 4);
+        ctx.fillStyle = "rgba(255,255,255,0.03)";
+        ctx.fillRect(x + 8, y + 8, tile - 28, 10);
+      }
+    }
+    for (let i = 0; i < 4200; i++) {
       const x = (i * 73) % width;
       const y = (i * 41) % height;
-      const shade = 38 + (i * 17) % 36;
-      ctx.fillStyle = `rgba(${shade + 6}, ${shade + 8}, ${shade + 14}, 0.35)`;
-      ctx.fillRect(x, y, 3 + (i % 6), 2 + (i % 4));
+      const shade = 28 + (i * 17) % 30;
+      ctx.fillStyle = `rgba(${shade + 8}, ${shade + 10}, ${shade + 16}, 0.28)`;
+      ctx.fillRect(x, y, 2 + (i % 5), 2 + (i % 3));
     }
-    ctx.strokeStyle = "rgba(196, 164, 92, 0.08)";
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 18; i++) {
+    ctx.strokeStyle = "rgba(18, 22, 30, 0.85)";
+    ctx.lineWidth = 3;
+    for (let i = 0; i <= width; i += tile) {
       ctx.beginPath();
-      ctx.moveTo(0, (height / 18) * i);
-      ctx.lineTo(width, (height / 18) * i + 8);
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, height);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, i);
+      ctx.lineTo(width, i);
       ctx.stroke();
     }
   }, 1024, 1024);
@@ -99,26 +113,27 @@ function stoneFloorTexture() {
 
 function cofferTexture() {
   return canvasTexture((ctx, width, height) => {
-    ctx.fillStyle = "#6a6258";
+    ctx.fillStyle = "#3a414c";
     ctx.fillRect(0, 0, width, height);
-    const cols = 18;
-    const rows = 8;
+    const cols = 14;
+    const rows = 6;
     const cw = width / cols;
     const ch = height / rows;
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
         const x = col * cw;
         const y = row * ch;
-        ctx.fillStyle = "#4a443c";
-        ctx.fillRect(x + 7, y + 7, cw - 14, ch - 14);
-        ctx.fillStyle = "#5c564c";
+            ctx.fillStyle = "#6a7380";
+        ctx.fillRect(x + 2, y + 2, cw - 4, ch - 4);
+        ctx.fillStyle = "#2a313c";
         ctx.fillRect(x + 14, y + 14, cw - 28, ch - 28);
-        ctx.strokeStyle = "#d4b46a";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(x + 5, y + 5, cw - 10, ch - 10);
-        ctx.strokeStyle = "rgba(255, 226, 160, 0.45)";
+        ctx.fillStyle = "#3c4552";
+        ctx.fillRect(x + 22, y + 22, cw - 44, ch - 44);
+        ctx.fillStyle = "rgba(255, 214, 150, 0.28)";
+        ctx.fillRect(x + 22, y + 22, cw - 44, 8);
+        ctx.strokeStyle = "rgba(168, 132, 64, 0.28)";
         ctx.lineWidth = 2;
-        ctx.strokeRect(x + 12, y + 12, cw - 24, ch - 24);
+        ctx.strokeRect(x + 10, y + 10, cw - 20, ch - 20);
       }
     }
   }, 1536, 768);
@@ -126,18 +141,40 @@ function cofferTexture() {
 
 function fluteTexture() {
   return canvasTexture((ctx, width, height) => {
-    ctx.fillStyle = "#1b2433";
+    ctx.fillStyle = "#141a24";
     ctx.fillRect(0, 0, width, height);
-    for (let i = 0; i < 16; i++) {
-      const x = (i / 16) * width;
-      const groove = ctx.createLinearGradient(x, 0, x + width / 16, 0);
-      groove.addColorStop(0, "#121826");
-      groove.addColorStop(0.45, "#2a3548");
-      groove.addColorStop(1, "#151c2a");
+    for (let i = 0; i < 20; i++) {
+      const x = (i / 20) * width;
+      const groove = ctx.createLinearGradient(x, 0, x + width / 20, 0);
+      groove.addColorStop(0, "#07090e");
+      groove.addColorStop(0.42, "#3a4558");
+      groove.addColorStop(1, "#0a0e14");
       ctx.fillStyle = groove;
-      ctx.fillRect(x, 0, width / 16, height);
+      ctx.fillRect(x, 0, width / 20, height);
     }
   }, 256, 512);
+}
+
+function stoneWallTexture() {
+  return canvasTexture((ctx, width, height) => {
+    ctx.fillStyle = "#2c3138";
+    ctx.fillRect(0, 0, width, height);
+    for (let i = 0; i < 2800; i++) {
+      const x = (i * 61) % width;
+      const y = (i * 37) % height;
+      const shade = 36 + (i * 11) % 28;
+      ctx.fillStyle = `rgba(${shade}, ${shade + 2}, ${shade + 6}, 0.35)`;
+      ctx.fillRect(x, y, 4 + (i % 7), 3 + (i % 5));
+    }
+    ctx.strokeStyle = "rgba(18, 20, 24, 0.45)";
+    ctx.lineWidth = 2;
+    for (let y = 0; y < height; y += 64) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+    }
+  }, 1024, 1024);
 }
 
 function plaque(lines: string[], width = 2.6) {
@@ -244,26 +281,33 @@ function paintContinent(ctx: CanvasRenderingContext2D, points: [number, number][
 function earthTexture() {
   return canvasTexture((ctx, width, height) => {
     const ocean = ctx.createLinearGradient(0, 0, 0, height);
-    ocean.addColorStop(0, "#7a4a10");
-    ocean.addColorStop(0.5, "#a86a18");
-    ocean.addColorStop(1, "#6a3c0c");
+    ocean.addColorStop(0, "#3e2408");
+    ocean.addColorStop(0.5, "#5a3410");
+    ocean.addColorStop(1, "#321c06");
     ctx.fillStyle = ocean;
     ctx.fillRect(0, 0, width, height);
-    const land = "#fff4cc";
-    const landDeep = "#f0c86a";
-    const sx = width / 1024;
-    const sy = height / 512;
-    const scale = (points: [number, number][]) => points.map(([x, y]) => [x * sx, y * sy] as [number, number]);
-    paintContinent(ctx, scale([[150, 150], [250, 110], [340, 140], [370, 210], [330, 290], [250, 330], [170, 300], [130, 230]]), land);
-    paintContinent(ctx, scale([[250, 330], [310, 350], [340, 430], [300, 500], [240, 470], [220, 390]]), landDeep);
-    paintContinent(ctx, scale([[470, 120], [560, 100], [610, 150], [580, 210], [500, 220], [450, 170]]), land);
-    paintContinent(ctx, scale([[500, 220], [590, 210], [640, 280], [610, 390], [540, 450], [480, 390], [460, 300]]), landDeep);
-    paintContinent(ctx, scale([[620, 120], [760, 100], [900, 140], [960, 210], [900, 280], [760, 300], [640, 250], [600, 180]]), land);
-    paintContinent(ctx, scale([[780, 300], [870, 310], [900, 370], [840, 410], [770, 370]]), landDeep);
-    paintContinent(ctx, scale([[880, 390], [960, 380], [990, 430], [930, 470], [870, 440]]), land);
-    paintContinent(ctx, scale([[40, 470], [980, 470], [980, 500], [40, 500]]), "#fff6d4");
-    ctx.strokeStyle = "rgba(255, 236, 180, 0.28)";
-    ctx.lineWidth = 2;
+    const project = (lon: number, lat: number): [number, number] => [
+      ((lon + 180) / 360) * width,
+      ((90 - lat) / 180) * height,
+    ];
+    const land = (points: [number, number][], fill: string) => {
+      paintContinent(ctx, points.map(([lon, lat]) => project(lon, lat)), fill);
+    };
+    const gold = "#ffe7a8";
+    const goldDeep = "#f0c56a";
+    const ice = "#fff4d0";
+    land([[-168, 66], [-153, 70], [-140, 70], [-128, 71], [-105, 73], [-88, 73], [-80, 68], [-68, 62], [-64, 58], [-56, 52], [-64, 46], [-70, 42], [-74, 40], [-76, 35], [-81, 31], [-81, 25], [-90, 29], [-97, 26], [-97, 16], [-105, 20], [-110, 24], [-114, 28], [-117, 32], [-122, 36], [-124, 40], [-124, 48], [-130, 54], [-136, 58], [-148, 60], [-158, 58], [-165, 64]], gold);
+    land([[-80, 9], [-77, 8], [-72, 12], [-62, 11], [-60, 8], [-52, 4], [-50, 0], [-44, -2], [-35, -5], [-35, -8], [-39, -16], [-39, -22], [-42, -23], [-48, -28], [-52, -33], [-58, -38], [-62, -40], [-65, -45], [-68, -52], [-68, -55], [-72, -52], [-74, -48], [-73, -42], [-72, -36], [-71, -30], [-71, -18], [-76, -14], [-79, -6], [-80, -2], [-79, 2]], goldDeep);
+    land([[-17, 21], [-16, 15], [-16, 12], [-13, 8], [-8, 4], [-5, 5], [5, 4], [9, 4], [9, -1], [12, -6], [13, -12], [12, -17], [14, -22], [18, -29], [20, -34], [26, -34], [28, -33], [32, -29], [33, -26], [35, -22], [40, -16], [40, -10], [43, -1], [51, 12], [43, 12], [43, 11], [39, 15], [37, 18], [33, 28], [32, 31], [25, 32], [20, 32], [10, 33], [10, 37], [3, 36], [-2, 35], [-6, 35], [-9, 31], [-13, 28], [-17, 21]], gold);
+    land([[-10, 36], [-9, 39], [-9, 43], [-8, 43], [-2, 43], [-1, 46], [-4, 48], [-5, 50], [1, 51], [2, 51], [4, 52], [7, 53], [8, 54], [8, 57], [10, 58], [12, 56], [12, 55], [14, 54], [19, 54], [21, 56], [24, 58], [22, 60], [21, 63], [25, 65], [28, 70], [25, 71], [20, 70], [16, 69], [12, 66], [10, 64], [5, 62], [5, 59], [8, 58], [6, 53], [4, 52], [0, 51], [-5, 50], [-5, 48], [-1, 46], [-2, 43], [-8, 44], [-9, 42], [-9, 37], [-6, 36]], goldDeep);
+    land([[-24, 65], [-22, 66], [-18, 66], [-14, 65], [-13, 65], [-16, 64], [-20, 63], [-23, 64]], goldDeep);
+    land([[28, 41], [32, 36], [36, 36], [36, 32], [34, 31], [32, 31], [35, 28], [34, 28], [33, 30], [35, 33], [36, 36], [40, 37], [44, 38], [48, 38], [48, 30], [50, 27], [56, 27], [57, 25], [60, 25], [62, 25], [66, 25], [68, 24], [70, 21], [72, 21], [73, 16], [77, 8], [80, 10], [80, 13], [82, 16], [80, 16], [87, 21], [89, 22], [92, 21], [92, 16], [94, 16], [98, 8], [100, 7], [102, 2], [104, 1], [109, 2], [109, 7], [105, 10], [109, 14], [109, 12], [106, 10], [109, 16], [108, 18], [106, 20], [109, 21], [110, 20], [108, 16], [109, 13], [117, 23], [120, 23], [122, 30], [122, 37], [126, 35], [128, 35], [129, 37], [128, 38], [130, 42], [132, 43], [135, 45], [140, 46], [142, 47], [142, 52], [143, 53], [142, 59], [156, 60], [163, 60], [170, 66], [180, 68], [180, 65], [170, 60], [162, 58], [160, 55], [156, 51], [142, 47], [140, 42], [135, 35], [132, 34], [128, 33], [126, 34], [122, 31], [120, 26], [118, 24], [110, 20], [109, 14], [105, 10], [100, 6], [98, 8], [97, 16], [94, 16], [92, 21], [88, 22], [80, 15], [77, 8], [73, 16], [70, 21], [66, 25], [62, 25], [57, 26], [52, 27], [48, 30], [44, 38], [40, 41], [36, 36], [32, 36], [28, 41]], gold);
+    land([[68, 24], [72, 21], [73, 16], [77, 8], [80, 10], [80, 15], [82, 17], [80, 16], [87, 21], [80, 22], [73, 20], [70, 22]], goldDeep);
+    land([[113, -22], [114, -28], [115, -34], [118, -35], [123, -34], [129, -32], [134, -33], [137, -35], [140, -38], [147, -38], [150, -37], [153, -28], [153, -25], [146, -19], [145, -15], [142, -11], [136, -12], [132, -12], [129, -14], [125, -14], [122, -18], [114, -20]], goldDeep);
+    land([[-45, 60], [-43, 60], [-22, 70], [-20, 76], [-22, 82], [-40, 83], [-55, 82], [-68, 76], [-60, 70], [-52, 66]], ice);
+    land([[-180, -72], [-120, -74], [-60, -72], [0, -70], [60, -72], [120, -74], [180, -72], [180, -90], [-180, -90]], ice);
+    ctx.strokeStyle = "rgba(255, 226, 150, 0.18)";
+    ctx.lineWidth = 1.4;
     for (let i = 1; i < 8; i++) {
       ctx.beginPath();
       ctx.moveTo(0, (height / 8) * i);
@@ -282,24 +326,22 @@ function earthTexture() {
 function flameTexture() {
   return canvasTexture((ctx, width, height) => {
     ctx.clearRect(0, 0, width, height);
-    const tongues: [number, number, number][] = [
-      [0.5, 0.08, 0.22],
-      [0.34, 0.28, 0.16],
-      [0.66, 0.24, 0.15],
-      [0.42, 0.18, 0.12],
-      [0.58, 0.16, 0.12],
+    const tongues: [number, number, number, number][] = [
+      [0.5, 0.18, 0.22, 0.78],
+      [0.34, 0.34, 0.16, 0.62],
+      [0.66, 0.3, 0.15, 0.64],
+      [0.46, 0.42, 0.12, 0.5],
+      [0.56, 0.38, 0.13, 0.54],
     ];
-    tongues.forEach(([cx, tip, spread]) => {
-      const glow = ctx.createRadialGradient(width * cx, height * 0.82, 4, width * cx, height * 0.55, width * spread * 1.8);
-      glow.addColorStop(0, "rgba(255, 252, 230, 0.98)");
-      glow.addColorStop(0.25, "rgba(255, 196, 70, 0.92)");
-      glow.addColorStop(0.6, "rgba(255, 96, 18, 0.62)");
-      glow.addColorStop(1, "rgba(90, 16, 0, 0)");
+    tongues.forEach(([cx, cy, rx, ry]) => {
+      const glow = ctx.createRadialGradient(width * cx, height * (cy + ry * 0.35), 2, width * cx, height * cy, width * rx * 1.8);
+      glow.addColorStop(0, "rgba(255, 250, 220, 0.95)");
+      glow.addColorStop(0.28, "rgba(255, 186, 64, 0.82)");
+      glow.addColorStop(0.62, "rgba(255, 96, 18, 0.42)");
+      glow.addColorStop(1, "rgba(80, 12, 0, 0)");
       ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.moveTo(width * cx, height * tip);
-      ctx.bezierCurveTo(width * (cx + spread), height * 0.38, width * (cx + spread * 0.8), height * 0.78, width * cx, height * 0.98);
-      ctx.bezierCurveTo(width * (cx - spread * 0.8), height * 0.78, width * (cx - spread), height * 0.38, width * cx, height * tip);
+      ctx.ellipse(width * cx, height * cy, width * rx, height * ry, 0, 0, Math.PI * 2);
       ctx.fill();
     });
   }, 256, 384);
@@ -462,19 +504,24 @@ function addVisitor(scene: THREE.Scene, x: number, z: number, yaw: number, coat:
   group.rotation.y = yaw;
   const cloth = new THREE.MeshStandardMaterial({ color: coat, roughness: 0.72, metalness: 0.04 });
   const skin = new THREE.MeshStandardMaterial({ color: 0xc4a07a, roughness: 0.62 });
-  const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.78, 8), cloth);
-  legs.position.y = 0.39;
-  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.62, 10), cloth);
-  torso.position.y = 1.05;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), skin);
-  head.position.y = 1.5;
-  const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.52, 6), cloth);
-  armL.position.set(-0.2, 1.02, 0);
-  armL.rotation.z = 0.18;
+  const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.78, 8), cloth);
+  legL.position.set(-0.07, 0.39, 0);
+  const legR = legL.clone();
+  legR.position.x = 0.07;
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.58, 12), cloth);
+  torso.position.y = 1.08;
+  const shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), cloth);
+  shoulders.scale.set(1.15, 0.55, 0.7);
+  shoulders.position.y = 1.32;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), skin);
+  head.position.y = 1.52;
+  const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.5, 8), cloth);
+  armL.position.set(-0.2, 1.05, 0);
+  armL.rotation.z = 0.16;
   const armR = armL.clone();
   armR.position.x = 0.2;
-  armR.rotation.z = -0.18;
-  group.add(legs, torso, head, armL, armR);
+  armR.rotation.z = -0.16;
+  group.add(legL, legR, torso, shoulders, head, armL, armR);
   scene.add(group);
 }
 
@@ -486,12 +533,12 @@ function addColumn(scene: THREE.Scene, x: number, z: number, stone: THREE.Materi
   fluteMap.wrapT = THREE.RepeatWrapping;
   const columnStone = new THREE.MeshStandardMaterial({
     map: fluteMap,
-    color: 0x6e7684,
+    color: 0x4a5364,
     roughness: 0.42,
-    metalness: 0.08,
+    metalness: 0.1,
   });
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.33, 4.2, 32), columnStone);
-  shaft.position.y = 2.38;
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 4.35, 36), columnStone);
+  shaft.position.y = 2.42;
   group.add(shaft);
   const base = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.5, 0.26, 24), gold);
   base.position.y = 0.13;
@@ -636,21 +683,38 @@ function addDisplayCase(
   artefact: THREE.Material,
 ) {
   const display = new THREE.Group();
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.78, 0.46), gold);
-  plinth.position.y = 0.39;
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.88, 1.15, 0.08), gold);
-  frame.position.set(0, 1.38, -0.2);
-  const cabinet = new THREE.Mesh(new THREE.BoxGeometry(0.82, 1.08, 0.4), glass);
-  cabinet.position.y = 1.36;
-  const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.03, 0.3), gold);
-  shelf.position.y = 1.18;
-  const relic = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), artefact);
-  relic.position.set(-0.12, 1.32, 0);
-  const relicB = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 0.2, 8), artefact);
-  relicB.position.set(0.16, 1.32, 0.02);
-  const relicC = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.1), artefact);
-  relicC.position.set(0.02, 1.55, 0);
-  display.add(plinth, frame, cabinet, shelf, relic, relicB, relicC);
+  const recess = new THREE.Mesh(
+    new THREE.BoxGeometry(1.18, 1.72, 0.18),
+    new THREE.MeshStandardMaterial({ color: 0x14181e, roughness: 0.62, metalness: 0.06, emissive: 0x2a2418, emissiveIntensity: 0.35 }),
+  );
+  recess.position.set(0, 1.42, -0.16);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.22, 1.78, 0.05), gold);
+  frame.position.set(0, 1.42, -0.08);
+  const cabinet = new THREE.Mesh(
+    new THREE.BoxGeometry(1.08, 1.58, 0.42),
+    new THREE.MeshStandardMaterial({
+      color: 0xd7efe8,
+      roughness: 0.06,
+      metalness: 0.12,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+    }),
+  );
+  cabinet.position.set(0, 1.4, 0.12);
+  const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.03, 0.28), gold);
+  shelf.position.set(0, 1.18, 0.1);
+  const shelfHigh = shelf.clone();
+  shelfHigh.position.y = 1.62;
+  const relic = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), artefact);
+  relic.position.set(-0.22, 1.32, 0.12);
+  const relicB = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 0.22, 10), artefact);
+  relicB.position.set(0.18, 1.32, 0.12);
+  const relicC = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1), artefact);
+  relicC.position.set(-0.04, 1.76, 0.1);
+  const relicD = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.1), artefact);
+  relicD.position.set(0.22, 1.76, 0.1);
+  display.add(recess, frame, cabinet, shelf, shelfHigh, relic, relicB, relicC, relicD);
   display.position.set(Math.sin(angle) * radius, 0, Math.cos(angle) * radius);
   display.quaternion.setFromUnitVectors(
     new THREE.Vector3(0, 0, 1),
@@ -672,77 +736,94 @@ function addFireHall(
   const inward = new THREE.Vector3(-center.x, 0, -center.z).normalize();
   group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), inward);
 
+  const wallMap = stoneWallTexture();
+  wallMap.wrapS = THREE.RepeatWrapping;
+  wallMap.wrapT = THREE.RepeatWrapping;
+  wallMap.repeat.set(4, 2);
   const hallStone = new THREE.MeshStandardMaterial({
-    color: 0x6a6258,
-    roughness: 0.78,
+    map: wallMap,
+    color: 0x8e8a82,
+    roughness: 0.82,
     metalness: 0.04,
     side: THREE.BackSide,
   });
   const hallStoneFront = hallStone.clone();
   hallStoneFront.side = THREE.DoubleSide;
+  const floorMap = stoneFloorTexture();
+  floorMap.wrapS = THREE.RepeatWrapping;
+  floorMap.wrapT = THREE.RepeatWrapping;
+  floorMap.repeat.set(3, 3);
 
   const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(2.18, 56),
-    new THREE.MeshStandardMaterial({ color: 0x4a453e, roughness: 0.34, metalness: 0.08 }),
+    new THREE.CircleGeometry(2.52, 64),
+    new THREE.MeshStandardMaterial({ map: floorMap, color: 0x9aa0a8, roughness: 0.22, metalness: 0.28 }),
   );
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = 0.03;
   group.add(floor);
 
-  const drum = new THREE.Mesh(new THREE.CylinderGeometry(2.22, 2.22, 3.7, 56, 1, true), hallStone);
-  drum.position.y = 1.85;
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(2.56, 2.56, 3.85, 64, 1, true), hallStone);
+  drum.position.y = 1.92;
   group.add(drum);
   const vault = new THREE.Mesh(
-    new THREE.SphereGeometry(2.22, 36, 20, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.SphereGeometry(2.56, 40, 22, 0, Math.PI * 2, 0, Math.PI / 2),
     hallStone,
   );
-  vault.scale.y = 0.52;
-  vault.position.y = 3.55;
+  vault.scale.y = 0.48;
+  vault.position.y = 3.72;
   group.add(vault);
 
-  for (let i = 0; i < 12; i++) {
-    const angle = (i / 12) * Math.PI * 2;
-    const rib = new THREE.Mesh(new THREE.TorusGeometry(2.08, 0.045, 6, 24, Math.PI), gold);
+  for (let i = 0; i < 10; i++) {
+    const angle = (i / 10) * Math.PI * 2;
+    const rib = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.035, 6, 28, Math.PI), gold);
     rib.rotation.y = angle;
-    rib.position.y = 3.55;
+    rib.position.y = 3.72;
     group.add(rib);
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.4, 0.24), hallStoneFront);
-    pier.position.set(Math.sin(angle) * 2.1, 1.7, Math.cos(angle) * 2.1);
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.55, 0.28), hallStoneFront);
+    pier.position.set(Math.sin(angle) * 2.42, 1.78, Math.cos(angle) * 2.42);
     pier.rotation.y = angle;
     group.add(pier);
-    const arch = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.045, 8, 18, Math.PI), gold);
-    arch.position.set(Math.sin(angle) * 2.05, 2.55, Math.cos(angle) * 2.05);
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.05, 8, 20, Math.PI), gold);
+    arch.position.set(Math.sin(angle) * 2.38, 2.62, Math.cos(angle) * 2.38);
     arch.rotation.y = angle + Math.PI / 2;
     group.add(arch);
+    const cove = new THREE.Mesh(
+      new THREE.TorusGeometry(2.34, 0.025, 6, 20, Math.PI / 5),
+      new THREE.MeshStandardMaterial({ color: 0xe8c878, emissive: 0xffc56a, emissiveIntensity: 1.1, metalness: 0.4, roughness: 0.3 }),
+    );
+    cove.rotation.x = Math.PI / 2;
+    cove.rotation.z = angle;
+    cove.position.y = 3.42;
+    group.add(cove);
   }
 
-  const pitStone = new THREE.MeshStandardMaterial({ color: 0x7a7268, roughness: 0.9, metalness: 0.03 });
-  const step = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.58, 0.16, 40), pitStone);
-  step.position.y = 0.09;
-  const pit = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.22, 0.38, 36), pitStone);
-  pit.position.y = 0.3;
-  const lip = new THREE.Mesh(new THREE.TorusGeometry(1.14, 0.09, 8, 40), pitStone);
+  const pitStone = new THREE.MeshStandardMaterial({ map: wallMap, color: 0x9a9488, roughness: 0.92, metalness: 0.04 });
+  const step = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.74, 0.18, 48), pitStone);
+  step.position.y = 0.1;
+  const pit = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.34, 0.42, 40), pitStone);
+  pit.position.y = 0.34;
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(1.24, 0.1, 10, 48), pitStone);
   lip.rotation.x = Math.PI / 2;
-  lip.position.y = 0.5;
+  lip.position.y = 0.56;
   const bowl = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.82, 0.94, 0.14, 28),
-    new THREE.MeshStandardMaterial({ color: 0x2a221c, roughness: 0.92, emissive: 0x8a320c, emissiveIntensity: 0.7 }),
+    new THREE.CylinderGeometry(0.92, 1.04, 0.16, 32),
+    new THREE.MeshStandardMaterial({ color: 0x241810, roughness: 0.94, emissive: 0x8a320c, emissiveIntensity: 0.85 }),
   );
-  bowl.position.y = 0.48;
+  bowl.position.y = 0.52;
   group.add(step, pit, lip, bowl);
 
-  const logMat = new THREE.MeshStandardMaterial({ color: 0x4a2c18, roughness: 0.88, emissive: 0x6a2208, emissiveIntensity: 0.35 });
-  const ember = new THREE.MeshStandardMaterial({ color: 0xff7a22, emissive: 0xff5a10, emissiveIntensity: 1.4, roughness: 0.6 });
-  [[-0.28, 0.08, 0.4], [0.24, -0.14, -0.55], [0.02, 0.28, 1.15], [-0.08, -0.22, 0.2], [0.18, 0.16, 2.1]].forEach(([x, z, rot]) => {
-    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.98, 10), logMat);
+  const logMat = new THREE.MeshStandardMaterial({ color: 0x3a2416, roughness: 0.9, emissive: 0x6a2208, emissiveIntensity: 0.4 });
+  const ember = new THREE.MeshStandardMaterial({ color: 0xff7a22, emissive: 0xff5a10, emissiveIntensity: 1.6, roughness: 0.55 });
+  [[-0.32, 0.1, 0.35], [0.28, -0.16, -0.6], [0.04, 0.3, 1.2], [-0.1, -0.26, 0.15], [0.2, 0.18, 2.05], [-0.18, 0.02, 1.7]].forEach(([x, z, rot]) => {
+    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.1, 1.12, 12), logMat);
     log.rotation.z = Math.PI / 2;
     log.rotation.y = rot;
-    log.position.set(x, 0.6, z);
+    log.position.set(x, 0.66, z);
     group.add(log);
   });
-  for (let i = 0; i < 8; i++) {
-    const coal = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), ember);
-    coal.position.set(Math.cos(i) * 0.28, 0.54, Math.sin(i * 1.7) * 0.24);
+  for (let i = 0; i < 12; i++) {
+    const coal = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), ember);
+    coal.position.set(Math.cos(i * 0.9) * 0.34, 0.58, Math.sin(i * 1.5) * 0.3);
     group.add(coal);
   }
 
@@ -755,9 +836,9 @@ function addFireHall(
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
   });
-  [[0, 0, 0.95, 1.35], [-0.22, 0.12, 0.62, 1.05], [0.2, -0.1, 0.66, 1.1], [0.06, 0.2, 0.48, 0.86], [-0.1, -0.16, 0.44, 0.8]].forEach(([x, z, w, h]) => {
+  [[0, 0, 1.35, 1.85], [-0.28, 0.16, 0.95, 1.45], [0.26, -0.14, 0.98, 1.5], [0.1, 0.24, 0.72, 1.2], [-0.14, -0.2, 0.68, 1.15], [0.02, -0.04, 0.55, 0.95]].forEach(([x, z, w, h]) => {
     const flame = new THREE.Mesh(new THREE.PlaneGeometry(w, h), flameMat);
-    flame.position.set(x, 0.62 + h / 2, z);
+    flame.position.set(x, 0.72 + h / 2, z);
     flames.push(flame);
     group.add(flame);
     const cross = flame.clone();
@@ -765,61 +846,63 @@ function addFireHall(
     flames.push(cross);
     group.add(cross);
   });
+  const flameBody = new THREE.MeshBasicMaterial({ color: 0xff7a22, transparent: true, opacity: 0.9 });
+  const flameCore = new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.94 });
+  [[0, 0.95, 0.22], [-0.18, 0.72, 0.16], [0.2, 0.68, 0.15], [0.04, 0.55, 0.12], [-0.08, 0.48, 0.1]].forEach(([x, h, r], index) => {
+    const tongue = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), index === 0 ? flameCore : flameBody);
+    tongue.position.set(x, 0.62 + h / 2, (index - 2) * 0.06);
+    flames.push(tongue);
+    group.add(tongue);
+  });
 
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(1.35, 0.11, 14, 56),
-    new THREE.MeshStandardMaterial({ color: 0xe0bc72, emissive: 0xffc56a, emissiveIntensity: 1.7, metalness: 0.55, roughness: 0.24 }),
-  );
+  const brass = new THREE.MeshStandardMaterial({ color: 0xb8893e, emissive: 0x8a5a18, emissiveIntensity: 0.42, metalness: 0.82, roughness: 0.28 });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.11, 16, 64), brass);
   ring.rotation.x = Math.PI / 2;
-  ring.position.y = 3.22;
+  ring.position.y = 3.28;
   group.add(ring);
-  const ringGlow = new THREE.Mesh(
-    new THREE.TorusGeometry(1.35, 0.2, 10, 48),
-    new THREE.MeshBasicMaterial({ color: 0xffd089, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }),
+  const ringLip = new THREE.Mesh(
+    new THREE.TorusGeometry(1.55, 0.035, 10, 56),
+    new THREE.MeshStandardMaterial({ color: 0xc4964a, emissive: 0x8a5a18, emissiveIntensity: 0.35, metalness: 0.7, roughness: 0.28 }),
   );
-  ringGlow.rotation.x = Math.PI / 2;
-  ringGlow.position.y = 3.22;
-  group.add(ringGlow);
-  const ringInner = new THREE.Mesh(
-    new THREE.CircleGeometry(1.22, 40),
-    new THREE.MeshBasicMaterial({ color: 0xffe2b0, transparent: true, opacity: 0.18 }),
-  );
-  ringInner.rotation.x = Math.PI / 2;
-  ringInner.position.y = 3.2;
-  group.add(ringInner);
+  ringLip.rotation.x = Math.PI / 2;
+  ringLip.position.y = 3.18;
+  group.add(ringLip);
+  const hanger = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 8), gold);
+  hanger.position.y = 3.62;
+  group.add(hanger);
 
   const rail = new THREE.Mesh(
-    new THREE.TorusGeometry(1.78, 0.032, 8, 48),
-    new THREE.MeshStandardMaterial({ color: 0xd4b06a, metalness: 0.62, roughness: 0.28, emissive: 0x6a4814, emissiveIntensity: 0.35 }),
+    new THREE.TorusGeometry(1.92, 0.034, 8, 56),
+    new THREE.MeshStandardMaterial({ color: 0xd4b06a, metalness: 0.68, roughness: 0.26, emissive: 0x6a4814, emissiveIntensity: 0.28 }),
   );
   rail.rotation.x = Math.PI / 2;
-  rail.position.y = 0.82;
+  rail.position.y = 0.86;
   group.add(rail);
-  for (let i = 0; i < 16; i++) {
-    const angle = (i / 16) * Math.PI * 2;
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.74, 8), gold);
-    post.position.set(Math.cos(angle) * 1.78, 0.44, Math.sin(angle) * 1.78);
+  for (let i = 0; i < 18; i++) {
+    const angle = (i / 18) * Math.PI * 2;
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.78, 8), gold);
+    post.position.set(Math.cos(angle) * 1.92, 0.46, Math.sin(angle) * 1.92);
     group.add(post);
   }
 
   const panels: ["hearth" | "flame" | "tools", number][] = [
-    ["hearth", 0.7],
-    ["flame", 1.85],
-    ["tools", 3.05],
-    ["hearth", 4.25],
-    ["flame", 5.35],
+    ["hearth", 0.55],
+    ["flame", 1.7],
+    ["tools", 2.85],
+    ["hearth", 4.15],
+    ["flame", 5.25],
   ];
   panels.forEach(([kind, angle]) => {
     const panel = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.05, 0.72),
+      new THREE.PlaneGeometry(1.15, 0.78),
       new THREE.MeshStandardMaterial({
         map: hallPanelTexture(kind),
         emissive: 0x4a2810,
-        emissiveIntensity: 0.4,
-        roughness: 0.45,
+        emissiveIntensity: 0.55,
+        roughness: 0.42,
       }),
     );
-    panel.position.set(Math.sin(angle) * 2.08, 1.85, Math.cos(angle) * 2.08);
+    panel.position.set(Math.sin(angle) * 2.4, 1.95, Math.cos(angle) * 2.4);
     panel.quaternion.setFromUnitVectors(
       new THREE.Vector3(0, 0, 1),
       new THREE.Vector3(-Math.sin(angle), 0, -Math.cos(angle)),
@@ -827,32 +910,41 @@ function addFireHall(
     group.add(panel);
   });
 
-  const artefact = new THREE.MeshStandardMaterial({ color: 0xc4a574, roughness: 0.5 });
-  [0.35, 1.15, 2.05, 3.55, 4.45, 5.25].forEach((angle) => addDisplayCase(group, angle, 1.92, gold, glass, artefact));
+  const artefact = new THREE.MeshStandardMaterial({ color: 0xc4a574, roughness: 0.48, metalness: 0.12 });
+  [0.28, 1.05, 1.95, 3.45, 4.35, 5.2].forEach((angle) => addDisplayCase(group, angle, 2.18, gold, glass, artefact));
 
-  const title = wallPlaque(["HALL 01 — FIRE", "PYROTECHNOLOGY & THE FIRST HARNESS"], 1.7, 0.58);
-  title.position.set(-1.25, 2.15, -1.55);
-  title.rotation.y = 0.7;
+  const title = wallPlaque(["HALL 01 — FIRE", "PYROTECHNOLOGY & THE FIRST HARNESS"], 1.85, 0.62);
+  title.position.set(-1.42, 2.28, -1.72);
+  title.rotation.y = 0.72;
   group.add(title);
 
-  const floorLabel = floorWords("HALL 01 — FIRE", 2.2, 0.42);
-  floorLabel.position.set(-0.15, 0.07, 1.55);
+  const floorLabel = floorWords("HALL 01 — FIRE", 2.4, 0.42);
+  floorLabel.position.set(-0.2, 0.07, 1.72);
   floorLabel.rotation.x = -Math.PI / 2;
   group.add(floorLabel);
+  const floorSub = floorWords("PHASE 1: NATURAL FORCES UNLEASHED", 2.6, 0.28);
+  floorSub.position.set(-0.2, 0.07, 1.98);
+  floorSub.rotation.x = -Math.PI / 2;
+  group.add(floorSub);
 
   scene.add(group);
 
-  const visitorA = arcPoint(phi + 0.12, 17.85);
-  const visitorB = arcPoint(phi - 0.11, 17.7);
+  const visitorA = arcPoint(phi + 0.12, 16.55);
+  const visitorB = arcPoint(phi - 0.13, 16.7);
+  const visitorC = arcPoint(phi + 0.15, 17.35);
   addVisitor(scene, visitorA.x, visitorA.z, phi + 0.8, 0x3a4558);
   addVisitor(scene, visitorB.x, visitorB.z, phi - 0.6, 0x6a4a32);
+  addVisitor(scene, visitorC.x, visitorC.z, phi + 1.4, 0x2c3848);
 
-  const light = new THREE.PointLight(0xff8a32, 8.4, 12, 2);
-  light.position.set(center.x, 1.45, center.z);
+  const light = new THREE.PointLight(0xff8a32, 8.2, 12, 2);
+  light.position.set(center.x, 1.35, center.z);
   scene.add(light);
-  const fill = new THREE.PointLight(0xffd7a0, 3.2, 10, 2);
+  const fill = new THREE.PointLight(0xffe6cc, 5.4, 12, 2);
   fill.position.set(center.x, 3.05, center.z);
   scene.add(fill);
+  const wallWash = new THREE.PointLight(0xf0e2cc, 3.6, 9, 2);
+  wallWash.position.set(center.x, 2.2, center.z);
+  scene.add(wallWash);
   return { flames, light };
 }
 
@@ -863,22 +955,23 @@ function buildDome(scene: THREE.Scene, stone: THREE.Material, gold: THREE.Materi
   const cofferMap = cofferTexture();
   cofferMap.wrapS = THREE.RepeatWrapping;
   cofferMap.wrapT = THREE.ClampToEdgeWrapping;
+  cofferMap.repeat.set(1.4, 1);
   const domeStone = new THREE.MeshStandardMaterial({
     map: cofferMap,
-    color: 0xe4dccb,
-    emissive: 0x2a2418,
-    emissiveIntensity: 0.12,
+    color: 0xe4e0d6,
+    emissive: 0x3a342c,
+    emissiveIntensity: 0.28,
     side: THREE.BackSide,
-    roughness: 0.62,
+    roughness: 0.7,
     metalness: 0.04,
   });
   const shell = new THREE.Mesh(
-    new THREE.SphereGeometry(DOME_RADIUS, 72, 36, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.SphereGeometry(DOME_RADIUS, 80, 40, 0, Math.PI * 2, 0, Math.PI / 2),
     domeStone,
   );
   dome.add(shell);
 
-  const onShell = (lat: number, phi: number, inset = 0.18) => {
+  const onShell = (lat: number, phi: number, inset = 0.16) => {
     const radius = DOME_RADIUS - inset;
     return new THREE.Vector3(
       Math.cos(phi) * Math.cos(lat) * radius,
@@ -886,44 +979,45 @@ function buildDome(scene: THREE.Scene, stone: THREE.Material, gold: THREE.Materi
       Math.sin(phi) * Math.cos(lat) * radius,
     );
   };
-  [0.18, 0.38, 0.58, 0.78, 0.98].forEach((lat) => {
-    const ringR = Math.cos(lat) * (DOME_RADIUS - 0.2);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.04, 8, 80), gold);
+  const ribMat = new THREE.MeshStandardMaterial({ color: 0x5a5348, roughness: 0.58, metalness: 0.08 });
+  [0.22, 0.4, 0.58, 0.76].forEach((lat) => {
+    const ringR = Math.cos(lat) * (DOME_RADIUS - 0.18);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.028, 8, 80), ribMat);
     ring.rotation.x = Math.PI / 2;
-    ring.position.y = Math.sin(lat) * (DOME_RADIUS - 0.16);
+    ring.position.y = Math.sin(lat) * (DOME_RADIUS - 0.14);
     dome.add(ring);
   });
-  for (let meridian = 0; meridian < 24; meridian++) {
-    const phi = (meridian / 24) * Math.PI * 2;
-    let previous = onShell(0.08, phi);
-    for (let step = 1; step <= 7; step++) {
-      const next = onShell(0.08 + step * 0.16, phi);
-      dome.add(strut(previous, next, 0.026, gold));
+  for (let meridian = 0; meridian < 16; meridian++) {
+    const phi = (meridian / 16) * Math.PI * 2;
+    let previous = onShell(0.08, phi, 0.2);
+    for (let step = 1; step <= 6; step++) {
+      const next = onShell(0.08 + step * 0.12, phi, 0.2);
+      dome.add(strut(previous, next, 0.018, ribMat));
       previous = next;
     }
   }
 
   const oculus = new THREE.Group();
-  oculus.position.y = DOME_RADIUS - 0.22;
-  const oculusRing = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.07, 10, 40), goldBright);
+  oculus.position.y = DOME_RADIUS - 0.18;
+  const oculusRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.06, 10, 48), goldBright);
   oculusRing.rotation.x = Math.PI / 2;
   oculus.add(oculusRing);
-  for (let i = 0; i < 8; i++) {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.035, 0.035), goldBright);
-    bar.rotation.y = (i / 8) * Math.PI;
+  for (let i = 0; i < 12; i++) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(2.28, 0.028, 0.028), goldBright);
+    bar.rotation.y = (i / 12) * Math.PI;
     oculus.add(bar);
   }
-  [0.38, 0.7].forEach((radius) => {
-    const inner = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.025, 8, 28), goldBright);
+  [0.32, 0.62, 0.92].forEach((radius) => {
+    const inner = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.02, 8, 36), goldBright);
     inner.rotation.x = Math.PI / 2;
     oculus.add(inner);
   });
   const oculusGlow = new THREE.Mesh(
-    new THREE.CircleGeometry(1.0, 32),
-    new THREE.MeshBasicMaterial({ color: 0xfff1c8, transparent: true, opacity: 0.55 }),
+    new THREE.CircleGeometry(1.12, 36),
+    new THREE.MeshBasicMaterial({ color: 0xfff4d2, transparent: true, opacity: 0.72 }),
   );
   oculusGlow.rotation.x = Math.PI / 2;
-  oculusGlow.position.y = 0.04;
+  oculusGlow.position.y = 0.05;
   oculus.add(oculusGlow);
   dome.add(oculus);
   scene.add(dome);
@@ -934,6 +1028,10 @@ function buildDome(scene: THREE.Scene, stone: THREE.Material, gold: THREE.Materi
   );
   drum.position.y = DOME_SPRING - 0.22;
   scene.add(drum);
+  const springCove = new THREE.Mesh(new THREE.TorusGeometry(DOME_RADIUS - 0.2, 0.035, 8, 64), goldBright);
+  springCove.rotation.x = Math.PI / 2;
+  springCove.position.y = DOME_SPRING + 0.08;
+  scene.add(springCove);
 }
 
 function addInteractiveTable(scene: THREE.Scene, x: number, z: number, kind: "route" | "map", gold: THREE.Material, navy: THREE.Material) {
@@ -1010,26 +1108,28 @@ function addOrientationRoom(scene: THREE.Scene, gold: THREE.Material, goldBright
 
 function addDpmGate(scene: THREE.Scene, gold: THREE.Material, goldBright: THREE.Material, navy: THREE.Material) {
   const arch = new THREE.Group();
-  const pier = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.55, 0.7), navy);
-  pier.position.set(-2.35, 1.78, 0);
+  const pier = new THREE.Mesh(new THREE.BoxGeometry(0.62, 3.7, 0.78), navy);
+  pier.position.set(-2.42, 1.85, 0);
   const pierRight = pier.clone();
-  pierRight.position.x = 2.35;
-  const trim = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.62, 0.78), goldBright);
-  trim.position.set(-2.02, 1.81, 0.02);
+  pierRight.position.x = 2.42;
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.78, 0.86), goldBright);
+  trim.position.set(-2.08, 1.89, 0.04);
   const trimRight = trim.clone();
-  trimRight.position.x = 2.02;
-  const crown = new THREE.Mesh(new THREE.TorusGeometry(2.08, 0.14, 12, 40, Math.PI), goldBright);
+  trimRight.position.x = 2.08;
+  const crown = new THREE.Mesh(new THREE.TorusGeometry(2.14, 0.08, 12, 48, Math.PI), goldBright);
   crown.rotation.z = Math.PI;
-  crown.position.set(0, 3.52, 0.02);
-  const innerCrown = new THREE.Mesh(new THREE.TorusGeometry(1.86, 0.05, 8, 36, Math.PI), gold);
+  crown.position.set(0, 3.62, 0.04);
+  const innerCrown = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.055, 10, 40, Math.PI), gold);
   innerCrown.rotation.z = Math.PI;
-  innerCrown.position.set(0, 3.52, 0.08);
-  const header = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.62, 0.28), navy);
-  header.position.set(0, 4.28, 0.08);
-  const headerTrim = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.08, 0.32), goldBright);
-  headerTrim.position.set(0, 4.62, 0.08);
+  innerCrown.position.set(0, 3.62, 0.1);
+  const header = new THREE.Mesh(new THREE.BoxGeometry(5.7, 0.7, 0.32), navy);
+  header.position.set(0, 4.42, 0.1);
+  const headerTrim = new THREE.Mesh(new THREE.BoxGeometry(5.82, 0.08, 0.36), goldBright);
+  headerTrim.position.set(0, 4.8, 0.1);
+  const headerBase = new THREE.Mesh(new THREE.BoxGeometry(5.82, 0.06, 0.36), goldBright);
+  headerBase.position.set(0, 4.06, 0.1);
   const titleTex = canvasTexture((ctx) => {
-    ctx.fillStyle = "#142033";
+    ctx.fillStyle = "#101a2c";
     ctx.fillRect(0, 0, 1024, 160);
     ctx.strokeStyle = "#e4c56a";
     ctx.lineWidth = 8;
@@ -1041,25 +1141,38 @@ function addDpmGate(scene: THREE.Scene, gold: THREE.Material, goldBright: THREE.
     ctx.fillText("DPM CONTROL GATE", 512, 84);
   }, 1024, 160);
   const title = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.4, 0.46),
+    new THREE.PlaneGeometry(3.6, 0.48),
     new THREE.MeshBasicMaterial({ map: titleTex }),
   );
-  title.position.set(0, 4.28, 0.24);
-  const leftPanel = new THREE.Mesh(new THREE.BoxGeometry(0.85, 3.45, 0.16), navy);
-  leftPanel.position.set(-3.15, 1.72, 0);
+  title.position.set(0, 4.42, 0.28);
+  const leftPanel = new THREE.Mesh(new THREE.BoxGeometry(0.95, 3.6, 0.18), navy);
+  leftPanel.position.set(-3.28, 1.8, 0);
   const rightPanel = leftPanel.clone();
-  rightPanel.position.x = 3.15;
+  rightPanel.position.x = 3.28;
+  const panelTrim = (x: number) => {
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(1.02, 3.68, 0.04), gold);
+    frame.position.set(x, 1.8, 0.1);
+    return frame;
+  };
   const lattice = (x: number) => {
     const group = new THREE.Group();
+    for (let i = 0; i < 6; i++) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.028, 2.9, 0.028), gold);
+      bar.position.set(x, 1.75, -0.3 + i * 0.12);
+      group.add(bar);
+    }
     for (let i = 0; i < 5; i++) {
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.03, 2.8, 0.03), gold);
-      bar.position.set(x, 1.7, -0.28 + i * 0.14);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.028, 0.7), gold);
+      bar.position.set(x, 0.7 + i * 0.55, 0);
       group.add(bar);
     }
     return group;
   };
-  arch.add(pier, pierRight, trim, trimRight, crown, innerCrown, header, headerTrim, title, leftPanel, rightPanel, lattice(-3.15), lattice(3.15));
-  arch.position.set(0, 0, 2.12);
+  arch.add(
+    pier, pierRight, trim, trimRight, crown, innerCrown, header, headerTrim, headerBase, title,
+    leftPanel, rightPanel, panelTrim(-3.28), panelTrim(3.28), lattice(-3.28), lattice(3.28),
+  );
+  arch.position.set(0, 0, 5.15);
   scene.add(arch);
 }
 
@@ -1068,12 +1181,16 @@ export function buildHorseshoe(scene: THREE.Scene): HorseshoeRig {
   floorMap.wrapS = THREE.RepeatWrapping;
   floorMap.wrapT = THREE.RepeatWrapping;
   floorMap.repeat.set(6, 6);
-  const courtFloor = new THREE.MeshStandardMaterial({ map: floorMap, color: 0xc4c0b6, roughness: 0.26, metalness: 0.05 });
-  const aisleFloor = new THREE.MeshStandardMaterial({ color: 0x3a342e, roughness: 0.4, metalness: 0.06 });
-  const hallFloor = new THREE.MeshStandardMaterial({ color: 0x4a433c, roughness: 0.42, metalness: 0.06 });
-  const blockFloor = new THREE.MeshStandardMaterial({ map: floorMap, color: 0x8d97a8, roughness: 0.24, metalness: 0.08 });
-  const stone = new THREE.MeshStandardMaterial({ color: 0x8a8478, roughness: 0.62, metalness: 0.03 });
-  const navy = new THREE.MeshStandardMaterial({ color: 0x243552, roughness: 0.42, metalness: 0.08 });
+  const wallMap = stoneWallTexture();
+  wallMap.wrapS = THREE.RepeatWrapping;
+  wallMap.wrapT = THREE.RepeatWrapping;
+  wallMap.repeat.set(3, 2);
+  const courtFloor = new THREE.MeshStandardMaterial({ map: floorMap, color: 0xd0d6de, roughness: 0.18, metalness: 0.28 });
+  const aisleFloor = new THREE.MeshStandardMaterial({ map: floorMap, color: 0x8a9098, roughness: 0.28, metalness: 0.16 });
+  const hallFloor = new THREE.MeshStandardMaterial({ map: floorMap, color: 0x8e949c, roughness: 0.26, metalness: 0.18 });
+  const blockFloor = new THREE.MeshStandardMaterial({ map: floorMap, color: 0x9aa6b8, roughness: 0.18, metalness: 0.22 });
+  const stone = new THREE.MeshStandardMaterial({ map: wallMap, color: 0x6e7682, roughness: 0.68, metalness: 0.06 });
+  const navy = new THREE.MeshStandardMaterial({ color: 0x1c314c, roughness: 0.46, metalness: 0.1 });
   const gold = new THREE.MeshStandardMaterial({ color: 0xc4a15a, emissive: 0x4a3010, emissiveIntensity: 0.28, metalness: 0.45, roughness: 0.32 });
   const goldBright = new THREE.MeshStandardMaterial({ color: 0xe8cc78, emissive: 0x8a5a16, emissiveIntensity: 0.45, metalness: 0.42, roughness: 0.26 });
   const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x161c26, roughness: 0.88, metalness: 0.05, side: THREE.DoubleSide });
@@ -1082,7 +1199,8 @@ export function buildHorseshoe(scene: THREE.Scene): HorseshoeRig {
     roughness: 0.04,
     metalness: 0.08,
     transparent: true,
-    opacity: 0.26,
+    opacity: 0.18,
+    depthWrite: false,
   });
 
   const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 48), new THREE.MeshStandardMaterial({ color: 0x07090e, roughness: 1 }));
@@ -1184,35 +1302,41 @@ export function buildHorseshoe(scene: THREE.Scene): HorseshoeRig {
   // Architectural colonnade of the rotunda. The A-101 pillar sheets still disagree,
   // so those pillar markers are not placed.
   ROTUNDA_COLUMNS.forEach((column) => addColumn(scene, column.x, column.z, stone, gold, goldBright));
-  const entablature = new THREE.Mesh(new THREE.TorusGeometry(7.05, 0.09, 8, 56, Math.PI), gold);
+  const entablature = new THREE.Mesh(
+    new THREE.TorusGeometry(7.05, 0.035, 8, 72),
+    new THREE.MeshStandardMaterial({ color: 0x3a3328, roughness: 0.5, metalness: 0.18 }),
+  );
   entablature.rotation.x = Math.PI / 2;
-  entablature.rotation.z = Math.PI;
   entablature.position.y = 4.82;
   scene.add(entablature);
+  const corniceGold = new THREE.Mesh(new THREE.TorusGeometry(7.05, 0.012, 6, 72), goldBright);
+  corniceGold.rotation.x = Math.PI / 2;
+  corniceGold.position.y = 4.88;
+  scene.add(corniceGold);
 
   addDpmGate(scene, gold, goldBright, navy);
   addOrientationRoom(scene, gold, goldBright, navy);
 
   const map = earthTexture();
   const globe = new THREE.Mesh(
-    new THREE.SphereGeometry(1.28, 96, 64),
+    new THREE.SphereGeometry(1.32, 96, 64),
     new THREE.MeshStandardMaterial({
       map,
       emissiveMap: map,
-      emissive: 0xffe2a0,
-      emissiveIntensity: 0.62,
-      roughness: 0.48,
-      metalness: 0.04,
+      emissive: 0xf0c56a,
+      emissiveIntensity: 0.28,
+      roughness: 0.46,
+      metalness: 0.06,
     }),
   );
-  globe.position.set(0, 2.85, 0);
+  globe.position.set(0, 2.95, 0);
   scene.add(globe);
   const glow = new THREE.Mesh(
-    new THREE.SphereGeometry(1.42, 32, 24),
+    new THREE.SphereGeometry(1.52, 32, 24),
     new THREE.MeshBasicMaterial({
       color: 0xffc56a,
       transparent: true,
-      opacity: 0.08,
+      opacity: 0.1,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     }),
@@ -1248,17 +1372,30 @@ export function buildHorseshoe(scene: THREE.Scene): HorseshoeRig {
   wellGlow.rotation.x = -Math.PI / 2;
   wellGlow.position.y = 0.04;
   scene.add(wellGlow);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.07, 8, 48), gold);
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(1.52, 0.07, 8, 48),
+    new THREE.MeshStandardMaterial({ color: 0x3a4048, roughness: 0.45, metalness: 0.2 }),
+  );
   rim.rotation.x = Math.PI / 2;
   rim.position.y = 0.08;
   scene.add(rim);
-  const rail = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.03, 8, 48), goldBright);
+  const rimGold = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.018, 8, 48), goldBright);
+  rimGold.rotation.x = Math.PI / 2;
+  rimGold.position.y = 0.14;
+  scene.add(rimGold);
+  const rail = new THREE.Mesh(
+    new THREE.TorusGeometry(1.68, 0.022, 8, 48),
+    new THREE.MeshStandardMaterial({ color: 0xc4a15a, metalness: 0.7, roughness: 0.28 }),
+  );
   rail.rotation.x = Math.PI / 2;
   rail.position.y = 0.98;
   scene.add(rail);
   for (let postIndex = 0; postIndex < 20; postIndex++) {
     const angle = (postIndex / 20) * Math.PI * 2;
-    const baluster = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.9, 6), gold);
+    const baluster = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.018, 0.018, 0.9, 6),
+      new THREE.MeshStandardMaterial({ color: 0x8a7040, metalness: 0.55, roughness: 0.35 }),
+    );
     baluster.position.set(Math.cos(angle) * 1.68, 0.52, Math.sin(angle) * 1.68);
     scene.add(baluster);
     const pane = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.82), glass);
@@ -1285,23 +1422,29 @@ export function buildHorseshoe(scene: THREE.Scene): HorseshoeRig {
   });
 
   const consoleDesk = new THREE.Group();
-  const desk = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.62, 0.7), navy);
-  desk.position.y = 0.34;
-  const deskTop = new THREE.Mesh(new THREE.BoxGeometry(2.28, 0.07, 0.82), gold);
-  deskTop.position.y = 0.68;
+  const desk = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.42, 0.7, 28, 1, false, Math.PI * 0.15, Math.PI * 0.7), navy);
+  desk.position.y = 0.36;
+  const deskTop = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.48, 0.08, 28, 1, false, Math.PI * 0.15, Math.PI * 0.7), navy);
+  deskTop.position.y = 0.74;
   const screen = new THREE.Mesh(
-    new THREE.BoxGeometry(0.95, 0.38, 0.04),
+    new THREE.BoxGeometry(0.92, 0.34, 0.04),
     new THREE.MeshStandardMaterial({
       map: diagramTexture("map"),
       emissive: 0x14555c,
-      emissiveIntensity: 0.75,
-      roughness: 0.28,
+      emissiveIntensity: 0.85,
+      roughness: 0.26,
     }),
   );
   screen.position.set(0, 0.92, 0.18);
-  screen.rotation.x = -0.42;
-  consoleDesk.add(desk, deskTop, screen);
-  consoleDesk.position.set(0.15, 0, -4.55);
+  screen.rotation.x = -0.55;
+  const lamp = new THREE.Mesh(
+    new THREE.SphereGeometry(0.06, 12, 10),
+    new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffc56a, emissiveIntensity: 1.4 }),
+  );
+  lamp.position.set(0, 1.18, -0.08);
+  consoleDesk.add(desk, deskTop, screen, lamp);
+  consoleDesk.position.set(-0.15, 0, 2.55);
+  consoleDesk.rotation.y = Math.PI;
   scene.add(consoleDesk);
 
   [
@@ -1314,10 +1457,10 @@ export function buildHorseshoe(scene: THREE.Scene): HorseshoeRig {
   ].forEach(([x, z, yaw, coat]) => addVisitor(scene, x, z, yaw, coat));
 
   const wayfinding = floorWords("UPLOAD-01 ORIENTATION  →  WAYFINDING", 5.6, 0.62);
-  placeFloorText(wayfinding, -0.55, 6.55, -0.2);
+  placeFloorText(wayfinding, -0.35, 8.55, 0.05);
   scene.add(wayfinding);
   const concourseHere = floorWords("BLOCK A CONCOURSE  →", 4.6, 0.5);
-  placeFloorText(concourseHere, -0.7, 6.05, -0.2);
+  placeFloorText(concourseHere, -0.45, 8.15, 0.05);
   scene.add(concourseHere);
   const concourseLoop = floorWords("BLOCK A CONCOURSE", 6.2, 0.5);
   placeFloorText(concourseLoop, 0, 9.95, Math.PI);
@@ -1395,18 +1538,21 @@ export function buildHorseshoe(scene: THREE.Scene): HorseshoeRig {
     scene.add(sign);
   });
 
-  scene.add(new THREE.HemisphereLight(0xf0e6d2, 0x6a5840, 1.55));
-  scene.add(new THREE.AmbientLight(0xd8c8a8, 0.62));
-  const fill = new THREE.DirectionalLight(0xffe6c4, 1.15);
+  scene.add(new THREE.HemisphereLight(0xf0e4cc, 0x2c3038, 1.25));
+  scene.add(new THREE.AmbientLight(0xb8a890, 0.55));
+  const fill = new THREE.DirectionalLight(0xffe6c4, 0.55);
   fill.position.set(-4, 16, 8);
   scene.add(fill);
-  const globeLight = new THREE.PointLight(0xffc56a, 10, 22, 2);
-  globeLight.position.set(0, 3.0, 0);
+  const globeLight = new THREE.PointLight(0xffc56a, 14, 24, 2);
+  globeLight.position.set(0, 3.1, 0);
   scene.add(globeLight);
-  const oculusLight = new THREE.PointLight(0xffe1a8, 12, 28, 2);
-  oculusLight.position.set(0, 7.2, 0);
+  const oculusLight = new THREE.PointLight(0xffe1a8, 28, 36, 2);
+  oculusLight.position.set(0, 7.4, 0);
   scene.add(oculusLight);
-  const courtFill = new THREE.PointLight(0xffe0b0, 6, 18, 2);
+  const domeWash = new THREE.PointLight(0xffe6c0, 10, 20, 2);
+  domeWash.position.set(0, 5.6, -1.2);
+  scene.add(domeWash);
+  const courtFill = new THREE.PointLight(0xffe0b0, 4.2, 18, 2);
   courtFill.position.set(0, 3.8, -2.2);
   scene.add(courtFill);
   [-1.2, -0.6, 0, 0.6, 1.2].forEach((phi) => {
@@ -1424,12 +1570,18 @@ export function buildHorseshoe(scene: THREE.Scene): HorseshoeRig {
   const gateLight = new THREE.PointLight(0xf0d48a, 4.2, 16, 2);
   gateLight.position.set(0, 3.6, 4.4);
   scene.add(gateLight);
-  const uploadLight = new THREE.PointLight(0xb9d7ff, 3.1, 12, 2);
+  const uploadLight = new THREE.PointLight(0xc5dcff, 9.2, 16, 2);
   uploadLight.position.set(-6.4, 3.2, 5.2);
   scene.add(uploadLight);
-  const uploadWarm = new THREE.PointLight(0xf0d48a, 2.4, 10, 2);
+  const uploadWarm = new THREE.PointLight(0xf0d48a, 6.4, 14, 2);
   uploadWarm.position.set(-7.2, 2.7, 4.2);
   scene.add(uploadWarm);
+  const uploadFill = new THREE.PointLight(0xd6e6ff, 6.8, 14, 2);
+  uploadFill.position.set(-4.2, 2.6, 5.8);
+  scene.add(uploadFill);
+  const gateRoomLight = new THREE.PointLight(0xf3e0b0, 5.2, 12, 2);
+  gateRoomLight.position.set(-2.4, 2.8, 5.6);
+  scene.add(gateRoomLight);
 
   return {
     update(time: number) {

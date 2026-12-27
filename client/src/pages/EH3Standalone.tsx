@@ -19,11 +19,18 @@ const WALK_KEY = "eh3-horseshoe-walk-v01";
 const EYE = 1.65;
 
 function viewPitch(state: EH3TeleportState): number {
-  if (state === "ZERO_COURT") return 0.16;
-  if (state === "DPM_GATE") return 0.02;
-  if (state === "UPLOAD_01") return 0.03;
-  if (state === "HALL_01") return -0.05;
+  if (state === "ZERO_COURT") return 0.06;
+  if (state === "DPM_GATE") return 0.08;
+  if (state === "UPLOAD_01") return 0.0;
+  if (state === "HALL_01") return 0.02;
   return 0;
+}
+
+function viewFov(state: EH3WalkState): number {
+  if (state === "ZERO_COURT") return 78;
+  if (state === "DPM_GATE" || state === "UPLOAD_01") return 76;
+  if (state === "HALL_01") return 74;
+  return 64;
 }
 
 type SavedWalk = {
@@ -62,8 +69,8 @@ function EH3WalkScene() {
     const mount = mountRef.current;
     if (!mount) return;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#1a1814");
-    scene.fog = new THREE.Fog("#2a261f", 42, 110);
+    scene.background = new THREE.Color("#0c1016");
+    scene.fog = new THREE.Fog("#12161e", 36, 96);
     const camera = new THREE.PerspectiveCamera(64, 1, 0.1, 90);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
@@ -119,12 +126,20 @@ function EH3WalkScene() {
       }));
     };
 
+    const applyFov = (state: EH3WalkState) => {
+      const next = viewFov(state);
+      if (camera.fov === next) return;
+      camera.fov = next;
+      camera.updateProjectionMatrix();
+    };
+
     const applyZone = (x: number, z: number) => {
       const zone = zoneAt(x, z);
       if (zone === walkStateRef.current) return;
       walkStateRef.current = zone;
       setWalkState(zone);
       setHint(locationHint(zone));
+      applyFov(zone);
       saveWalk(zone);
     };
 
@@ -142,6 +157,7 @@ function EH3WalkScene() {
       walkStateRef.current = zone;
       setWalkState(zone);
       setHint(locationHint(zone));
+      applyFov(zone);
       saveWalk(zone);
     };
     teleportRef.current = teleportTo;
