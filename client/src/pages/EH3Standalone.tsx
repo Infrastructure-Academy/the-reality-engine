@@ -19,19 +19,19 @@ const WALK_KEY = "eh3-horseshoe-walk-v01";
 const EYE = 1.65;
 
 function viewPitch(state: EH3TeleportState): number {
-  if (state === "ZERO_COURT") return 0.32;
-  if (state === "DPM_GATE") return 0.08;
+  if (state === "ZERO_COURT") return 0.14;
+  if (state === "DPM_GATE") return 0.06;
   if (state === "UPLOAD_01") return 0.02;
-  if (state === "HALL_01") return 0.08;
+  if (state === "HALL_01") return 0.02;
   return 0;
 }
 
 function viewFov(state: EH3WalkState, aspect: number): number {
   const portrait = aspect < 0.85;
-  if (state === "ZERO_COURT") return portrait ? 102 : 86;
-  if (state === "DPM_GATE") return portrait ? 100 : 82;
+  if (state === "ZERO_COURT") return portrait ? 84 : 60;
+  if (state === "DPM_GATE") return portrait ? 128 : 86;
   if (state === "UPLOAD_01") return portrait ? 90 : 76;
-  if (state === "HALL_01") return portrait ? 94 : 74;
+  if (state === "HALL_01") return portrait ? 96 : 82;
   return portrait ? 80 : 64;
 }
 
@@ -78,7 +78,7 @@ function EH3WalkScene() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 0.96;
     renderer.domElement.style.touchAction = "none";
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
@@ -297,10 +297,7 @@ function EH3WalkScene() {
         </div>
       </div>
 
-      <div className="pointer-events-auto absolute left-2 top-32 z-20 hidden max-h-[34vh] w-[min(22rem,calc(100%-14rem))] overflow-auto md:left-6 md:block">
-        <DavidVoiceLab compact />
-      </div>
-      <details className="pointer-events-auto absolute left-2 top-[4.25rem] z-20 w-[min(10.25rem,calc(100%-7.75rem))] rounded-xl border border-cyan-200/20 bg-black/45 p-2 sm:top-[7.25rem] md:hidden" data-testid="eh3-voice">
+      <details className="pointer-events-auto absolute left-2 top-[4.25rem] z-20 w-[min(10.25rem,calc(100%-7.75rem))] rounded-xl border border-cyan-200/20 bg-black/45 p-2 sm:top-[7.25rem] md:left-6 md:w-[min(16rem,calc(100%-18rem))]" data-testid="eh3-voice">
         <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-widest text-cyan-100">Voice lab</summary>
         <div className="mt-2 max-h-[30vh] overflow-auto">
           <DavidVoiceLab compact />
