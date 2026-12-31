@@ -18,20 +18,28 @@ import { getVoiceProfile, setVoiceProfile, type DavidVoiceProfileId } from "@/ho
 const WALK_KEY = "eh3-horseshoe-walk-v01";
 const EYE = 1.65;
 
-function viewPitch(state: EH3TeleportState): number {
-  if (state === "ZERO_COURT") return 0.14;
-  if (state === "DPM_GATE") return 0.06;
+function viewPitch(state: EH3TeleportState, aspect = 1): number {
+  const portrait = aspect < 0.85;
+  if (state === "ZERO_COURT") return portrait ? 0.4 : 0.48;
+  if (state === "DPM_GATE") return 0.04;
   if (state === "UPLOAD_01") return 0.02;
-  if (state === "HALL_01") return 0.02;
+  if (state === "HALL_01") return portrait ? 0.02 : 0.04;
   return 0;
+}
+
+function viewYaw(state: EH3TeleportState, aspect: number, yaw: number): number {
+  const portrait = aspect < 0.85;
+  if (state === "ZERO_COURT" && portrait) return -0.02;
+  if (state === "DPM_GATE" && portrait) return -0.22;
+  return yaw;
 }
 
 function viewFov(state: EH3WalkState, aspect: number): number {
   const portrait = aspect < 0.85;
-  if (state === "ZERO_COURT") return portrait ? 84 : 60;
-  if (state === "DPM_GATE") return portrait ? 128 : 86;
+  if (state === "ZERO_COURT") return portrait ? 104 : 80;
+  if (state === "DPM_GATE") return portrait ? 108 : 80;
   if (state === "UPLOAD_01") return portrait ? 90 : 76;
-  if (state === "HALL_01") return portrait ? 96 : 82;
+  if (state === "HALL_01") return portrait ? 84 : 72;
   return portrait ? 80 : 64;
 }
 
@@ -149,8 +157,8 @@ function EH3WalkScene() {
     const teleportTo = (state: EH3TeleportState) => {
       const place = DESTINATIONS[state];
       camera.position.set(place.x, EYE, place.z);
-      yaw = place.yaw;
-      pitch = viewPitch(state);
+      yaw = viewYaw(state, camera.aspect, place.yaw);
+      pitch = viewPitch(state, camera.aspect);
       guidedRef.current = false;
       moveRef.current = false;
       setGuided(false);
