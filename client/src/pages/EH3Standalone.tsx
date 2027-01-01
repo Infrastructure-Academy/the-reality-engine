@@ -20,26 +20,26 @@ const EYE = 1.65;
 
 function viewPitch(state: EH3TeleportState, aspect = 1): number {
   const portrait = aspect < 0.85;
-  if (state === "ZERO_COURT") return portrait ? 0.4 : 0.48;
-  if (state === "DPM_GATE") return 0.04;
+  if (state === "ZERO_COURT") return portrait ? 0.28 : 0.24;
+  if (state === "DPM_GATE") return 0.01;
   if (state === "UPLOAD_01") return 0.02;
-  if (state === "HALL_01") return portrait ? 0.02 : 0.04;
+  if (state === "HALL_01") return portrait ? 0.0 : 0.02;
   return 0;
 }
 
 function viewYaw(state: EH3TeleportState, aspect: number, yaw: number): number {
   const portrait = aspect < 0.85;
-  if (state === "ZERO_COURT" && portrait) return -0.02;
-  if (state === "DPM_GATE" && portrait) return -0.22;
+  if (state === "ZERO_COURT" && portrait) return 0;
+  if (state === "DPM_GATE" && portrait) return -0.24;
   return yaw;
 }
 
 function viewFov(state: EH3WalkState, aspect: number): number {
   const portrait = aspect < 0.85;
-  if (state === "ZERO_COURT") return portrait ? 104 : 80;
-  if (state === "DPM_GATE") return portrait ? 108 : 80;
+  if (state === "ZERO_COURT") return portrait ? 104 : 82;
+  if (state === "DPM_GATE") return portrait ? 108 : 82;
   if (state === "UPLOAD_01") return portrait ? 90 : 76;
-  if (state === "HALL_01") return portrait ? 84 : 72;
+  if (state === "HALL_01") return portrait ? 90 : 80;
   return portrait ? 80 : 64;
 }
 

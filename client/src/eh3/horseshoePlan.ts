@@ -318,12 +318,12 @@ export type Destination = Point & { yaw: number; state: EH3TeleportState };
 export const DESTINATIONS: Record<EH3TeleportState, Destination> = {
   EXT_01: { state: "EXT_01", x: -15.8, z: 6.3, yaw: 0 },
   UPLOAD_01: { state: "UPLOAD_01", x: -6.85, z: 3.95, yaw: 0.15 },
-  // Inside Upload-01, on the sightline through the DPM control gate toward the globe.
-  DPM_GATE: { state: "DPM_GATE", x: -6.55, z: 7.48, yaw: -0.28 },
+  // Inside Upload-01, looking across the orientation hall through the DPM control gate toward the globe.
+  DPM_GATE: { state: "DPM_GATE", x: -6.55, z: 7.48, yaw: -0.3 },
   PODIUM: { state: "PODIUM", x: -1.5, z: 1.62, yaw: 0 },
   PLANETARY_CORE: { state: "PLANETARY_CORE", x: 2.15, z: -2.15, yaw: Math.atan2(-2.15, 2.15) },
-  // Centred on the south approach, looking north across the well, globe, colonnade and dome.
-  ZERO_COURT: { state: "ZERO_COURT", x: 0.34, z: 3.38, yaw: -0.22 },
+  // South approach, looking north across the court floor, well, globe, colonnade and dome.
+  ZERO_COURT: { state: "ZERO_COURT", x: 0.02, z: 3.48, yaw: 0.0 },
   HALL_01: destinationForHall(0),
   HALL_02: destinationForHall(1),
   HALL_03: destinationForHall(2),
