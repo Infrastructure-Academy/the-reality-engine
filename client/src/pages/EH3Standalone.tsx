@@ -18,12 +18,29 @@ import { getVoiceProfile, setVoiceProfile, type DavidVoiceProfileId } from "@/ho
 const WALK_KEY = "eh3-horseshoe-walk-v01";
 const EYE = 1.65;
 
-function viewPitch(state: EH3TeleportState): number {
-  if (state === "ZERO_COURT") return 0.16;
-  if (state === "DPM_GATE") return 0.02;
-  if (state === "UPLOAD_01") return 0.03;
-  if (state === "HALL_01") return -0.05;
+function viewPitch(state: EH3TeleportState, aspect = 1): number {
+  const portrait = aspect < 0.85;
+  if (state === "ZERO_COURT") return portrait ? 0.28 : 0.24;
+  if (state === "DPM_GATE") return 0.01;
+  if (state === "UPLOAD_01") return 0.02;
+  if (state === "HALL_01") return portrait ? 0.0 : 0.02;
   return 0;
+}
+
+function viewYaw(state: EH3TeleportState, aspect: number, yaw: number): number {
+  const portrait = aspect < 0.85;
+  if (state === "ZERO_COURT" && portrait) return 0;
+  if (state === "DPM_GATE" && portrait) return -0.24;
+  return yaw;
+}
+
+function viewFov(state: EH3WalkState, aspect: number): number {
+  const portrait = aspect < 0.85;
+  if (state === "ZERO_COURT") return portrait ? 104 : 82;
+  if (state === "DPM_GATE") return portrait ? 108 : 82;
+  if (state === "UPLOAD_01") return portrait ? 90 : 76;
+  if (state === "HALL_01") return portrait ? 90 : 80;
+  return portrait ? 80 : 64;
 }
 
 type SavedWalk = {
@@ -62,14 +79,14 @@ function EH3WalkScene() {
     const mount = mountRef.current;
     if (!mount) return;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#1a1814");
-    scene.fog = new THREE.Fog("#2a261f", 42, 110);
+    scene.background = new THREE.Color("#0c1016");
+    scene.fog = new THREE.Fog("#12161e", 36, 96);
     const camera = new THREE.PerspectiveCamera(64, 1, 0.1, 90);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 0.96;
     renderer.domElement.style.touchAction = "none";
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
@@ -96,12 +113,20 @@ function EH3WalkScene() {
     let last = performance.now();
     const keys = new Set<string>();
 
+    const applyFov = (state: EH3WalkState) => {
+      const next = viewFov(state, camera.aspect);
+      if (camera.fov === next) return;
+      camera.fov = next;
+      camera.updateProjectionMatrix();
+    };
+
     const resize = () => {
       const width = Math.max(mount.clientWidth, 1);
       const height = Math.max(mount.clientHeight, 1);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
+      applyFov(walkStateRef.current);
     };
     const observer = new ResizeObserver(resize);
     observer.observe(mount);
@@ -125,14 +150,15 @@ function EH3WalkScene() {
       walkStateRef.current = zone;
       setWalkState(zone);
       setHint(locationHint(zone));
+      applyFov(zone);
       saveWalk(zone);
     };
 
     const teleportTo = (state: EH3TeleportState) => {
       const place = DESTINATIONS[state];
       camera.position.set(place.x, EYE, place.z);
-      yaw = place.yaw;
-      pitch = viewPitch(state);
+      yaw = viewYaw(state, camera.aspect, place.yaw);
+      pitch = viewPitch(state, camera.aspect);
       guidedRef.current = false;
       moveRef.current = false;
       setGuided(false);
@@ -142,6 +168,7 @@ function EH3WalkScene() {
       walkStateRef.current = zone;
       setWalkState(zone);
       setHint(locationHint(zone));
+      applyFov(zone);
       saveWalk(zone);
     };
     teleportRef.current = teleportTo;
@@ -278,10 +305,7 @@ function EH3WalkScene() {
         </div>
       </div>
 
-      <div className="pointer-events-auto absolute left-2 top-32 z-20 hidden max-h-[34vh] w-[min(22rem,calc(100%-14rem))] overflow-auto md:left-6 md:block">
-        <DavidVoiceLab compact />
-      </div>
-      <details className="pointer-events-auto absolute left-2 top-[4.25rem] z-20 w-[min(10.25rem,calc(100%-7.75rem))] rounded-xl border border-cyan-200/20 bg-black/45 p-2 sm:top-[7.25rem] md:hidden" data-testid="eh3-voice">
+      <details className="pointer-events-auto absolute left-2 top-[4.25rem] z-20 w-[min(10.25rem,calc(100%-7.75rem))] rounded-xl border border-cyan-200/20 bg-black/45 p-2 sm:top-[7.25rem] md:left-6 md:w-[min(16rem,calc(100%-18rem))]" data-testid="eh3-voice">
         <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-widest text-cyan-100">Voice lab</summary>
         <div className="mt-2 max-h-[30vh] overflow-auto">
           <DavidVoiceLab compact />

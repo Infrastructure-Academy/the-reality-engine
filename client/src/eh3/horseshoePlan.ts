@@ -117,7 +117,7 @@ export const PODIUM: Rect = { x0: -0.5, x1: 0.5, z0: 0.38, z1: 1.28 };
 /** Door and porch openings that bridge walls. Order is not spatial authority. */
 export const OPENINGS: readonly Rect[] = [
   { x0: -11.35, x1: -9.7, z0: 5.15, z1: 7.45 },
-  { x0: -3.15, x1: -1.55, z0: 3.55, z1: 7.55 },
+  { x0: -3.15, x1: -1.55, z0: 2.22, z1: 8.0 },
   { x0: 1.55, x1: 3.15, z0: 4.7, z1: 7.2 },
   { x0: 9.7, x1: 11.35, z0: 5.15, z1: 7.45 },
   { x0: -18.2, x1: -13.6, z0: 7.75, z1: 9.05 },
@@ -230,7 +230,11 @@ export function zoneAt(x: number, z: number): EH3WalkState {
   if (r <= RADII.courtOuter && Math.abs(phi) <= Math.PI / 2) return "ZERO_COURT";
 
   if (inRect(x, z, ROOMS.ext)) return "EXT_01";
-  if (inRect(x, z, ROOMS.upload)) return "UPLOAD_01";
+  if (inRect(x, z, ROOMS.upload)) {
+    // South-east of Upload-01, looking through the DPM control gate toward the court.
+    if (x >= -9.35 && z >= 5.7) return "DPM_GATE";
+    return "UPLOAD_01";
+  }
   if (inRect(x, z, ROOMS.field)) return "FIELD_01";
   if (inRect(x, z, ROOMS.cafe)) return "CAFE_01";
   if (inRect(x, z, CONCOURSE)) return "CONCOURSE";
@@ -240,7 +244,7 @@ export function zoneAt(x: number, z: number): EH3WalkState {
     if (x >= 10.5) return "CAFE_01";
     if (x > 2) return "FIELD_01";
   }
-  if (inRect(x, z, GATE) || (Math.abs(x) <= 2.1 && z > -0.5 && z < 2.2)) return z < 4.55 ? "ZERO_COURT" : "DPM_GATE";
+  if (inRect(x, z, GATE) || (Math.abs(x) <= 2.1 && z > -0.5 && z < 2.2)) return z < 7.15 ? "ZERO_COURT" : "DPM_GATE";
   if (z >= CONCOURSE.z0) return "CONCOURSE";
   return "ZERO_COURT";
 }
@@ -313,13 +317,13 @@ export type Destination = Point & { yaw: number; state: EH3TeleportState };
 
 export const DESTINATIONS: Record<EH3TeleportState, Destination> = {
   EXT_01: { state: "EXT_01", x: -15.8, z: 6.3, yaw: 0 },
-  UPLOAD_01: { state: "UPLOAD_01", x: -4.55, z: 5.95, yaw: -1.12 },
-  // Approach from the concourse so the orientation room and the DPM arch share the view.
-  DPM_GATE: { state: "DPM_GATE", x: -1.15, z: 7.7, yaw: -0.48 },
+  UPLOAD_01: { state: "UPLOAD_01", x: -6.85, z: 3.95, yaw: 0.15 },
+  // Inside Upload-01, looking across the orientation hall through the DPM control gate toward the globe.
+  DPM_GATE: { state: "DPM_GATE", x: -6.55, z: 7.48, yaw: -0.3 },
   PODIUM: { state: "PODIUM", x: -1.5, z: 1.62, yaw: 0 },
   PLANETARY_CORE: { state: "PLANETARY_CORE", x: 2.15, z: -2.15, yaw: Math.atan2(-2.15, 2.15) },
-  // North side of the court, looking south across the console, well, globe, colonnade and dome.
-  ZERO_COURT: { state: "ZERO_COURT", x: 0.2, z: -6.45, yaw: Math.PI },
+  // South approach, looking north across the court floor, well, globe, colonnade and dome.
+  ZERO_COURT: { state: "ZERO_COURT", x: 0.02, z: 3.48, yaw: 0.0 },
   HALL_01: destinationForHall(0),
   HALL_02: destinationForHall(1),
   HALL_03: destinationForHall(2),
@@ -339,7 +343,7 @@ export const DESTINATIONS: Record<EH3TeleportState, Destination> = {
 
 function destinationForHall(index: number): Destination {
   const hall = HALLS[index];
-  const point = arcPoint(hall.phi, index === 0 ? 15.35 : 16.7);
+  const point = arcPoint(hall.phi, index === 0 ? 14.88 : 16.7);
   // Camera yaw is not the walk vector. Hall 01 looks out across the fire pit.
   const yaw = index === 0 ? -hall.phi : hall.phi;
   return { state: hall.state, x: point.x, z: point.z, yaw };
